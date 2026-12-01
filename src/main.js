@@ -1,104 +1,279 @@
-import { translations } from './i18n.js';
-import { initTerminal } from './terminal.js';
+const copy = {
+  en: {
+    pageTitle: 'Asman Rahmanov — Aspaloyy',
+    metaDescription: 'Asman Rahmanov is an independent app developer in Bishkek. See Calculator and Span It, both available on Google Play.',
+    ogDescription: 'Two mobile apps by Asman Rahmanov, available on Google Play.',
+    skipLink: 'Skip to content',
+    navAria: 'Main navigation',
+    themeLabel: 'Color theme',
+    themeSystem: 'System',
+    themeLight: 'Light',
+    themeDark: 'Dark',
+    navWork: 'Work',
+    navAbout: 'About',
+    navContact: 'Contact',
+    heroLocation: 'Independent developer in Bishkek, Kyrgyzstan',
+    heroTitle: 'I make mobile apps you can download today.',
+    heroDescription: 'I’m Asman Rahmanov. Calculator and Span It are my released apps, both available on Google Play.',
+    heroPrimary: 'See the apps',
+    heroSecondary: 'Get in touch',
+    visualAria: 'Screens from Calculator and Span It',
+    visualLabel: 'Available on Google Play',
+    visualCount: 'Two apps',
+    visualPlay: 'In play',
+    spanTitleAlt: 'Span It title screen under a bright moon',
+    spanPlayAlt: 'A round of Span It in progress',
+    calculatorImageAlt: 'Calculator’s keypad with scientific functions',
+    visualStoreLink: 'Browse the apps',
+    calculatorTitle: 'Calculator',
+    calculatorImageAlt: 'Calculator’s keypad with scientific functions',
+    calculatorListAria: 'Calculator features',
+    calculatorKind: 'Tools',
+    calculatorDescription: 'A scientific calculator for everyday arithmetic and engineering functions.',
+    storeLink: 'View on Google Play',
+    calculatorFeature1: 'Trigonometry and powers',
+    calculatorFeature2: 'Calculation history',
+    calculatorFeature3: 'Smart parentheses',
+    calculatorFeature4: 'Dark theme',
+    spanTitle: 'Span It',
+    spanImageAlt: 'A round of Span It in progress',
+    spanListAria: 'Span It features',
+    spanKind: 'Arcade',
+    spanDescription: 'A one-touch arcade game built around timing: tap at the right moment and keep the run going.',
+    spanFeature1: 'One-finger controls',
+    spanFeature2: 'Reaction and timing',
+    spanFeature3: 'Quick arcade rounds',
+    workEyebrow: 'Published work',
+    workTitle: 'Two apps in the store.',
+    aboutEyebrow: 'A little about me',
+    aboutTitle: 'Small Android apps, made in Bishkek.',
+    aboutDescription: 'I’m Asman Rahmanov, an independent developer based in Bishkek, Kyrgyzstan. I make mobile tools and games, and publish them under the name Aspaloyy.',
+    developerPageLink: 'Google Play developer page',
+    contactEyebrow: 'Contact',
+    contactTitle: 'For app questions or a note, email me.',
+    emailLabel: 'Email',
+    footerLocation: 'Bishkek, Kyrgyzstan',
+    menuOpen: 'Open navigation',
+    menuClose: 'Close navigation',
+    switchToRussian: 'Switch to Russian',
+    switchToEnglish: 'Switch to English',
+  },
+  ru: {
+    pageTitle: 'Асман Рахманов — Aspaloyy',
+    metaDescription: 'Асман Рахманов — независимый разработчик из Бишкека. Calculator и Span It доступны в Google Play.',
+    ogDescription: 'Два мобильных приложения Асмана Рахманова уже доступны в Google Play.',
+    skipLink: 'Перейти к содержимому',
+    navAria: 'Основная навигация',
+    themeLabel: 'Цветовая тема',
+    themeSystem: 'Система',
+    themeLight: 'Светлая',
+    themeDark: 'Тёмная',
+    navWork: 'Работы',
+    navAbout: 'Обо мне',
+    navContact: 'Контакты',
+    heroLocation: 'Независимый разработчик из Бишкека, Кыргызстана',
+    heroTitle: 'Делаю приложения, которые уже можно скачать.',
+    heroDescription: 'Я Асман Рахманов. Calculator и Span It — мои выпущенные приложения, оба доступны в Google Play.',
+    heroPrimary: 'Посмотреть приложения',
+    heroSecondary: 'Связаться',
+    visualAria: 'Экраны приложений Calculator и Span It',
+    visualLabel: 'Доступны в Google Play',
+    visualCount: 'Два приложения',
+    visualPlay: 'Игра',
+    spanTitleAlt: 'Стартовый экран Span It с яркой луной',
+    spanPlayAlt: 'Игровой раунд Span It',
+    calculatorImageAlt: 'Клавиатура Calculator с научными функциями',
+    visualStoreLink: 'Все приложения',
+    calculatorTitle: 'Calculator',
+    calculatorImageAlt: 'Клавиатура Calculator с научными функциями',
+    calculatorListAria: 'Возможности Calculator',
+    calculatorKind: 'Инструмент',
+    calculatorDescription: 'Научный калькулятор для обычных и инженерных вычислений.',
+    storeLink: 'Открыть в Google Play',
+    calculatorFeature1: 'Тригонометрия и степени',
+    calculatorFeature2: 'История вычислений',
+    calculatorFeature3: 'Умные скобки',
+    calculatorFeature4: 'Тёмная тема',
+    spanTitle: 'Span It',
+    spanImageAlt: 'Игровой раунд Span It',
+    spanListAria: 'Возможности Span It',
+    spanKind: 'Аркада',
+    spanDescription: 'Аркада на одно касание и точный тайминг: нажми вовремя и продолжай игру.',
+    spanFeature1: 'Управление одним пальцем',
+    spanFeature2: 'Реакция и тайминг',
+    spanFeature3: 'Короткие раунды',
+    workEyebrow: 'Выпущенные приложения',
+    workTitle: 'Два приложения в магазине.',
+    aboutEyebrow: 'Коротко обо мне',
+    aboutTitle: 'Небольшие приложения для Android из Бишкека.',
+    aboutDescription: 'Я Асман Рахманов, независимый разработчик из Бишкека. Делаю мобильные инструменты и игры и публикую их под именем Aspaloyy.',
+    developerPageLink: 'Страница разработчика в Google Play',
+    contactEyebrow: 'Контакты',
+    contactTitle: 'Есть вопрос по приложениям? Напишите мне.',
+    emailLabel: 'Почта',
+    footerLocation: 'Бишкек, Кыргызстан',
+    menuOpen: 'Открыть навигацию',
+    menuClose: 'Закрыть навигацию',
+    switchToRussian: 'Переключить на русский',
+    switchToEnglish: 'Переключить на английский',
+  },
+};
 
-let currentLang = localStorage.getItem('aspaloyy_lang') || 'ru';
+const languageToggle = document.getElementById('language-toggle');
+const themeSelect = document.getElementById('theme-select');
+const menuToggle = document.getElementById('menu-toggle');
+const siteNav = document.getElementById('site-nav');
+const year = document.getElementById('year');
 
-function updateContent() {
-  const t = translations[currentLang];
-  
-  // Nav
-  document.querySelectorAll('[data-i18n="nav.about"]').forEach(el => el.textContent = t.nav.about);
-  document.querySelectorAll('[data-i18n="nav.projects"]').forEach(el => el.textContent = t.nav.projects);
-  document.querySelectorAll('[data-i18n="nav.stack"]').forEach(el => el.textContent = t.nav.stack);
-  document.querySelectorAll('[data-i18n="nav.contact"]').forEach(el => el.textContent = t.nav.contact);
+document.documentElement.classList.add('js');
 
-  // Hero
-  document.querySelector('[data-i18n="hero.status"]').textContent = t.hero.status;
-  document.querySelector('[data-i18n="hero.title"]').textContent = t.hero.title;
-  document.querySelector('[data-i18n="hero.subtitle"]').textContent = t.hero.subtitle;
-  document.querySelector('[data-i18n="hero.description"]').textContent = t.hero.description;
-
-  // Projects
-  document.querySelector('[data-i18n="projects.title"]').textContent = t.projects.title;
-  document.querySelectorAll('[data-i18n="projects.badge"]').forEach(el => el.textContent = t.projects.badge);
-
-  const projectsContainer = document.getElementById('projects-container');
-  if (projectsContainer) {
-    projectsContainer.innerHTML = t.projects.items.map(p => `
-      <article class="group p-6 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSubtle hover:border-indigo-500/50 transition-all duration-300 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                  <h3 class="font-bold text-white text-base group-hover:text-indigo-300 transition-colors">
-                      ${p.name}
-                  </h3>
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">${p.tag}</span>
-              </div>
-              <p class="text-zinc-400 text-sm leading-relaxed">
-                  ${p.desc}
-              </p>
-          </div>
-          <div class="pt-4 border-t border-borderSubtle flex items-center justify-between text-xs font-mono">
-              <span class="text-zinc-500">${p.tech}</span>
-              <a href="https://github.com/aspaloyy" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-                  ${t.projects.source}
-              </a>
-          </div>
-      </article>
-    `).join('');
+function getInitialLanguage() {
+  try {
+    const savedLanguage = localStorage.getItem('aspaloyy-language');
+    if (savedLanguage === 'en' || savedLanguage === 'ru') return savedLanguage;
+  } catch {
+    // The page still works when local storage is unavailable.
   }
 
-  // Stack
-  document.querySelector('[data-i18n="stack.title"]').textContent = t.stack.title;
-  const stackContainer = document.getElementById('stack-container');
-  if (stackContainer) {
-    const cats = [t.stack.languages, t.stack.architecture, t.stack.storage, t.stack.infrastructure];
-    stackContainer.innerHTML = cats.map(cat => `
-      <div class="p-4 rounded-xl bg-surface border border-borderSubtle space-y-2">
-          <div class="text-indigo-400 font-semibold">${cat.title}</div>
-          <div class="text-zinc-300 space-y-1">
-              ${cat.items.map(i => `<div>${i}</div>`).join('')}
-          </div>
-      </div>
-    `).join('');
-  }
-
-  // Principles
-  document.querySelector('[data-i18n="principles.title"]').textContent = t.principles.title;
-  document.querySelector('[data-i18n="p1.title"]').textContent = t.principles.p1.title;
-  document.querySelector('[data-i18n="p1.desc"]').textContent = t.principles.p1.desc;
-  document.querySelector('[data-i18n="p2.title"]').textContent = t.principles.p2.title;
-  document.querySelector('[data-i18n="p2.desc"]').textContent = t.principles.p2.desc;
-  document.querySelector('[data-i18n="p3.title"]').textContent = t.principles.p3.title;
-  document.querySelector('[data-i18n="p3.desc"]').textContent = t.principles.p3.desc;
-
-  // Contact
-  document.querySelector('[data-i18n="contact.title"]').textContent = t.contact.title;
-  document.querySelector('[data-i18n="contact.desc"]').textContent = t.contact.desc;
-  document.querySelector('[data-i18n="contact.tgBtn"]').textContent = t.contact.tgBtn;
-  document.querySelector('[data-i18n="contact.emailBtn"]').textContent = t.contact.emailBtn;
-
-  // Footer
-  document.querySelector('[data-i18n="footer.rights"]').textContent = t.footer.rights;
-  document.querySelector('[data-i18n="footer.location"]').textContent = t.footer.location;
-  document.querySelector('[data-i18n="footer.note"]').textContent = t.footer.note;
-
-  const langToggle = document.getElementById('lang-toggle');
-  if (langToggle) {
-    langToggle.textContent = currentLang === 'ru' ? 'EN' : 'RU';
-  }
-
-  initTerminal(currentLang);
+  return navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  updateContent();
+let activeLanguage = getInitialLanguage();
 
-  const langToggle = document.getElementById('lang-toggle');
-  if (langToggle) {
-    langToggle.addEventListener('click', () => {
-      currentLang = currentLang === 'ru' ? 'en' : 'ru';
-      localStorage.setItem('aspaloyy_lang', currentLang);
-      updateContent();
-    });
+const themePreferenceKey = 'aspaloyy-theme';
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getInitialThemePreference() {
+  try {
+    const savedTheme = localStorage.getItem(themePreferenceKey);
+    if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') {
+      return savedTheme;
+    }
+  } catch {
+    // The theme selector still works when local storage is unavailable.
   }
-});
+
+  return 'system';
+}
+
+function applyTheme(preference) {
+  const effectiveTheme = preference === 'system'
+    ? (systemTheme.matches ? 'dark' : 'light')
+    : preference;
+
+  document.documentElement.dataset.theme = effectiveTheme;
+  document.documentElement.dataset.themePreference = preference;
+
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = effectiveTheme === 'dark' ? '#10111f' : '#f3f4fa';
+  if (themeSelect) themeSelect.value = preference;
+}
+
+function applyLanguage(language) {
+  const content = copy[language];
+  activeLanguage = language;
+  document.documentElement.lang = language;
+  document.title = content.pageTitle;
+
+  document.querySelectorAll('[data-copy]').forEach((element) => {
+    const key = element.dataset.copy;
+    if (content[key]) element.textContent = content[key];
+  });
+
+  document.querySelectorAll('[data-copy-alt]').forEach((element) => {
+    const key = element.dataset.copyAlt;
+    if (content[key]) element.alt = content[key];
+  });
+
+  document.querySelectorAll('[data-copy-aria]').forEach((element) => {
+    const key = element.dataset.copyAria;
+    if (content[key]) element.setAttribute('aria-label', content[key]);
+  });
+
+  const description = document.querySelector('meta[name="description"]');
+  const ogDescription = document.querySelector('meta[property="og:description"]');
+  if (description) description.content = content.metaDescription;
+  if (ogDescription) ogDescription.content = content.ogDescription;
+
+  if (languageToggle) {
+    languageToggle.textContent = language === 'en' ? 'RU' : 'EN';
+    languageToggle.setAttribute(
+      'aria-label',
+      language === 'en' ? content.switchToRussian : content.switchToEnglish,
+    );
+  }
+
+  updateMenuLabel();
+}
+
+function updateMenuLabel() {
+  if (!menuToggle) return;
+  const content = copy[activeLanguage];
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-label', isOpen ? content.menuClose : content.menuOpen);
+}
+
+function setMenuOpen(isOpen) {
+  if (!menuToggle || !siteNav) return;
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  siteNav.dataset.open = String(isOpen);
+  updateMenuLabel();
+}
+
+if (languageToggle) {
+  languageToggle.addEventListener('click', () => {
+    const nextLanguage = activeLanguage === 'en' ? 'ru' : 'en';
+    applyLanguage(nextLanguage);
+    try {
+      localStorage.setItem('aspaloyy-language', nextLanguage);
+    } catch {
+      // Language switching remains available for this visit.
+    }
+  });
+}
+
+if (themeSelect) {
+  themeSelect.addEventListener('change', () => {
+    const preference = ['system', 'light', 'dark'].includes(themeSelect.value)
+      ? themeSelect.value
+      : 'system';
+    applyTheme(preference);
+    try {
+      localStorage.setItem(themePreferenceKey, preference);
+    } catch {
+      // Theme switching remains available for this visit.
+    }
+  });
+
+  systemTheme.addEventListener('change', () => {
+    if (document.documentElement.dataset.themePreference === 'system') {
+      applyTheme('system');
+    }
+  });
+}
+
+if (menuToggle && siteNav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  siteNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+
+  window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => {
+    if (event.matches) setMenuOpen(false);
+  });
+}
+
+if (year) year.textContent = String(new Date().getFullYear());
+applyTheme(getInitialThemePreference());
+applyLanguage(activeLanguage);
