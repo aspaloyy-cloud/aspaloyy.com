@@ -484,6 +484,37 @@ figure {
   background: var(--violet-dark);
   color: white;
 }
+.project-manas {
+  background: #392a23;
+  color: #f5e9dc;
+}
+
+.project-manas .project-kind {
+  color: #edb36e;
+}
+
+.project-manas .project-description {
+  color: #dfcfc2;
+}
+
+.project-manas .project-link {
+  color: #f0ad5e;
+  text-decoration-color: rgb(240 173 94 / 45%);
+}
+
+.project-manas .feature-list li {
+  border-color: rgb(255 255 255 / 18%);
+  color: #f0e5dc;
+}
+
+.project-manas .feature-list li::before {
+  background: #f0ad5e;
+}
+
+.project-shot-manas img {
+  aspect-ratio: 16 / 9;
+  border-color: #261b17;
+}
 
 .project-kind {
   margin-bottom: 0.5rem;
