@@ -1,4 +1,4 @@
-const APP_VERSION = '20261209-5';
+const APP_VERSION = '20261209-9';
 const versionedUrl = (path) => {
   const url = new URL(path, location.href);
   url.searchParams.set('v', APP_VERSION);
@@ -319,6 +319,12 @@ class GodotSceneRenderer {
         this.selectTab(element);
         window.dispatchEvent(new CustomEvent('manas-tab-change', { detail: String(node.name || '').replace(/-Button$/, '') }));
       });
+    } else if (node.type === 'TextureButton' && node.name === 'Profile-Button') {
+      element.addEventListener('click',()=>{
+        const profileTab=this.nodeElements.get('VBoxContainer/Nav-Bar/HBoxContainer/Profile-Button');
+        if(profileTab)this.selectTab(profileTab);
+        window.dispatchEvent(new CustomEvent('manas-tab-change',{detail:'Profile'}));
+      });
     }
     if (node.type === 'Button' && node.properties?.text === 'Продолжить') {
       element.id = 'godot-continue';
@@ -424,6 +430,7 @@ function animationDuration(animation) {
 let currentRenderer;
 let questionBank = [];
 let questionBankReady = false;
+let questionBankError = false;
 let quizRound = [];
 let questionIndex = 0;
 let correctCount = 0;
@@ -433,8 +440,13 @@ let quizOptions = [];
 let memoryProgress = {};
 
 function readProgress() {
-  try { const value=JSON.parse(localStorage.getItem('manas-quiz-progress')||'null');return value&&typeof value==='object'?value:memoryProgress; }
-  catch { return memoryProgress; }
+  let progress=memoryProgress;
+  try { const value=JSON.parse(localStorage.getItem('manas-quiz-progress')||'null');if(value&&typeof value==='object')progress=value; }
+  catch { /* Keep this tab playable when browser storage is unavailable. */ }
+  if(!progress.roundSessions||typeof progress.roundSessions!=='object')progress.roundSessions={};
+  if(validSession(progress.session))progress.roundSessions[String(progress.session.round.length)]??=progress.session;
+  memoryProgress=progress;
+  return progress;
 }
 function writeProgress(progress) { memoryProgress=progress;try { localStorage.setItem('manas-quiz-progress', JSON.stringify(progress)); } catch { /* The quiz remains playable without persistence. */ } }
 function validSession(session) {
@@ -448,8 +460,14 @@ function validSession(session) {
     validOptions && (session.selectedAnswer === null || options.includes(session.selectedAnswer));
 }
 function activeSession(progress = readProgress()) { return validSession(progress.session) ? progress.session : null; }
+function roundSession(size,progress=readProgress()) {
+  const saved=progress.roundSessions?.[String(size)];
+  if(validSession(saved))return saved;
+  const current=activeSession(progress);
+  return current?.round.length===Number(size)?current:null;
+}
 function updateHomeProgress() {
-  const progress = readProgress(), session = activeSession(progress);
+  const progress = readProgress(), session = roundSession(10,progress);
   const answered = session ? Math.min(session.index + (typeof session.selectedAnswer === 'string' ? 1 : 0), session.round.length) : 0;
   const total = session?.round.length || 0;
   const percent = total ? Math.round(answered / total * 100) : 0;
@@ -461,17 +479,26 @@ function updateHomeProgress() {
     bar.setAttribute('aria-valuenow', String(percent));
   }
   const subtitle = document.querySelector('#scene-host [data-godot-name="Label2"]');
-  if (subtitle) subtitle.textContent = session ? `Отвечено ${answered} из ${total}` : !questionBankReady ? 'Загрузка вопросов…' : questionBank.length ? `${questionBank.length} вопросов · 10 в тесте` : 'Вопросы пока недоступны';
+  if (subtitle) subtitle.textContent = session ? `Отвечено ${answered} из ${total}` : !questionBankReady ? questionBankError ? 'Не удалось загрузить вопросы' : 'Загрузка вопросов…' : questionBank.length ? `${questionBank.length} вопросов · 10 в тесте` : 'Вопросы пока недоступны';
   const continueButton = document.querySelector('#scene-host #godot-continue');
   if (continueButton) {
-    continueButton.textContent = session ? 'Продолжить тест' : !questionBankReady ? 'Загрузка…' : questionBank.length ? 'Начать тест' : 'Вопросы недоступны';
+    continueButton.textContent = session ? 'Продолжить тест' : !questionBankReady ? questionBankError ? 'Повторить загрузку' : 'Загрузка…' : questionBank.length ? 'Начать тест' : 'Вопросы недоступны';
     continueButton.disabled = !questionBankReady || questionBank.length === 0;
+    if(questionBankError)continueButton.disabled=false;
   }
+  document.querySelectorAll('#scene-host [data-round-size]').forEach(button=>{
+    const size=Number(button.dataset.roundSize),saved=roundSession(size,progress);
+    const done=saved?Math.min(saved.index+(typeof saved.selectedAnswer==='string'?1:0),saved.round.length):0;
+    button.textContent=saved?`Улантуу · ${done}/${saved.round.length} →`:button.dataset.startLabel;
+  });
 }
 function saveSession() {
   if (!quizRound.length) return;
   const progress = readProgress();
-  progress.session = { round: quizRound, index: questionIndex, correct: correctCount, selectedAnswer, options: quizOptions };
+  const session={ round: quizRound, index: questionIndex, correct: correctCount, selectedAnswer, options: quizOptions };
+  progress.roundSessions[String(quizRound.length)]=session;
+  progress.session=session;
+  progress.lastRoundSize=quizRound.length;
   writeProgress(progress);
   updateHomeProgress();
 }
@@ -483,7 +510,12 @@ function saveProgress(roundSize, score) {
   const percent = Math.round(score / roundSize * 100);
   progress.best = Math.max(progress.best || 0, percent);
   progress.attempts = [{ score, total: roundSize, percent, completedAt: new Date().toISOString() }, ...(Array.isArray(progress.attempts) ? progress.attempts : [])].slice(0,30);
-  progress.session = null;
+  delete progress.roundSessions[String(roundSize)];
+  if(Number(progress.lastRoundSize)===roundSize){
+    const remaining=Object.keys(progress.roundSessions).at(-1);
+    progress.lastRoundSize=remaining?Number(remaining):null;
+  }
+  progress.session=progress.lastRoundSize?progress.roundSessions[String(progress.lastRoundSize)]||null:null;
   writeProgress(progress);
   updateHomeProgress();
 }
@@ -533,15 +565,15 @@ function chooseAnswer(button,isCorrect,rightAnswer) {
   saveSession();
 }
 
-function startQuiz(resume = true) {
+function startQuiz(resume = true, roundSize = 10) {
   if(!questionBank.length)return;
-  const saved = resume ? activeSession() : null;
+  const saved = resume ? roundSize===null?activeSession():roundSession(roundSize) : null;
   if (saved) {
     quizRound=saved.round;questionIndex=saved.index;correctCount=saved.correct;
     selectedAnswer=typeof saved.selectedAnswer==='string'?saved.selectedAnswer:null;
     quizOptions=Array.isArray(saved.options)?saved.options:[];
   } else {
-    quizRound=shuffle([...questionBank]).slice(0,Math.min(10,questionBank.length));questionIndex=0;correctCount=0;
+    quizRound=shuffle([...questionBank]).slice(0,Math.min(roundSize,questionBank.length));questionIndex=0;correctCount=0;
     selectedAnswer=null;quizOptions=[];
   }
   document.querySelector('#quizCard').hidden=false;document.querySelector('#quizResult').hidden=true;
@@ -560,9 +592,12 @@ function finishQuiz() {
 document.querySelector('#nextQuestion').addEventListener('click',()=>{questionIndex++;if(questionIndex>=quizRound.length)finishQuiz();else{selectedAnswer=null;quizOptions=[];renderQuestion()}});
 document.querySelector('#exitQuiz').addEventListener('click',()=>{saveSession();document.querySelector('#quizScreen').hidden=true});
 document.querySelector('#returnHome').addEventListener('click',()=>{document.querySelector('#quizScreen').hidden=true});
-document.querySelector('#playAgain').addEventListener('click',()=>startQuiz(false));
+document.querySelector('#playAgain').addEventListener('click',()=>startQuiz(false,quizRound.length));
 document.querySelector('#quizScreen').addEventListener('click',(event)=>{if(event.target.closest('#godot-continue'))startQuiz()});
-window.addEventListener('manas-start-quiz',startQuiz);
+window.addEventListener('manas-start-quiz',()=>{
+  if(questionBankError)loadQuestionBank().then(()=>{if(questionBankReady)startQuiz(true,10)});
+  else startQuiz(true,10);
+});
 
 function makeElement(tag, className, text) {
   const element=document.createElement(tag);
@@ -578,6 +613,20 @@ function addStatCard(parent,label,value) {
   const card=makeElement('article','app-stat-card');
   card.append(makeElement('span','app-stat-label',label),makeElement('strong','app-stat-value',String(value)));
   parent.append(card);
+}
+function hideUnbuiltPlaceholders(renderer) {
+  for(const node of renderer.model.nodes||[]){
+    if(node.type==='PanelContainer'&&!(node.children||[]).length){
+      renderer.nodeElements.get(node.path)?.setAttribute('hidden','');
+    }
+  }
+  for(const node of renderer.model.nodes||[]){
+    if(!['HFlowContainer','GridContainer'].includes(node.type))continue;
+    const children=node.children||[];
+    if(children.length&&children.every(child=>child.type==='PanelContainer'&&!(child.children||[]).length)){
+      renderer.nodeElements.get(node.path)?.setAttribute('hidden','');
+    }
+  }
 }
 function showAppTab(tab) {
   if(!currentRenderer)return;
@@ -664,6 +713,7 @@ async function loadScene(file, supplementalFile = null, transition = null) {
   ]);
   const host=file.includes('splash-screen')?document.querySelector('#splash-host'):document.querySelector('#scene-host');
   const renderer=new GodotSceneRenderer(host,model,supplemental||{});renderer.build();currentRenderer=renderer;
+  if(file.includes('main-menu'))hideUnbuiltPlaceholders(renderer);
   renderer.playAutoplay((animationName)=>{
     const finishedConnection=(model.connections||[]).find(connection=>connection.signal==='animation_finished'&&connection.method==='_on_animation_player_animation_finished');
     if(finishedConnection&&file.includes('splash-screen')){
@@ -675,13 +725,22 @@ async function loadScene(file, supplementalFile = null, transition = null) {
 }
 
 async function boot() {
-  const questions=fetch(versionedUrl('./questions.json')).then(response=>{if(!response.ok)throw new Error(`questions.json: ${response.status}`);return response.json()}).then(data=>{questionBank=Array.isArray(data)?data:[data];questionBankReady=true}).catch(error=>console.error('Question data could not be loaded',error));
+  const questions=loadQuestionBank();
   await loadScene('./scenes/splash-screen.json');
   await questions;
   updateHomeProgress();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
   }
+}
+async function loadQuestionBank() {
+  questionBankReady=false;questionBankError=false;updateHomeProgress();
+  try{
+    const response=await fetch(versionedUrl('./questions.json'));
+    if(!response.ok)throw new Error(`questions.json: ${response.status}`);
+    const data=await response.json();
+    questionBank=Array.isArray(data)?data:[data];questionBankReady=true;
+  }catch(error){questionBankError=true;console.error('Question data could not be loaded',error);}
+  updateHomeProgress();
 }
 boot().catch(error=>{console.error(error);document.querySelector('#splash-host').hidden=true;document.querySelector('#scene-host').textContent='Не удалось загрузить сцену Godot.'});

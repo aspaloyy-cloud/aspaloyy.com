@@ -1,4 +1,4 @@
-const VERSION = '20261209-5';
+const VERSION = '20261209-9';
 const CACHE = `manas-quiz-native-${VERSION}`;
 const ASSETS = [
   './', './index.html', './app.js', './style.css', './questions.json', './manifest.webmanifest',
@@ -23,12 +23,16 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(Promise.all([
-    caches.keys().then(keys => Promise.all(
+  event.waitUntil((async () => {
+    await Promise.all([
+      caches.keys().then(keys => Promise.all(
       keys.filter(key => key.startsWith('manas-quiz-') && key !== CACHE).map(key => caches.delete(key)),
-    )),
-    self.clients.claim(),
-  ]));
+      )),
+      self.clients.claim(),
+    ]);
+    const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    await Promise.all(clients.map(client=>typeof client.navigate==='function'?client.navigate(client.url).catch(()=>undefined):undefined));
+  })());
 });
 
 self.addEventListener('fetch', event => {

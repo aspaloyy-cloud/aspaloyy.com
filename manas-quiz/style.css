@@ -11,9 +11,11 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .godot-VBoxContainer{flex-direction:column}
 .godot-HBoxContainer,.godot-HFlowContainer{flex-direction:row}
 .godot-HFlowContainer{flex-wrap:wrap;align-content:flex-start}
+.godot-HFlowContainer[data-godot-name="PanelContainer"]>.godot-PanelContainer:not([hidden]){flex:0 1 min(720px,100%);max-width:100%}
 .godot-ScrollContainer{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#59483d transparent}
 .godot-MarginContainer{display:flex;flex-direction:column;min-width:0}
 .godot-PanelContainer,.godot-Panel{overflow:hidden}
+.godot-Panel[data-godot-name="Nav-Bar"]{padding-bottom:env(safe-area-inset-bottom,0px)}
 .godot-Panel{position:relative}
 .godot-ColorRect{pointer-events:none}
 .godot-TextureRect{display:block;object-fit:contain;pointer-events:none}
@@ -29,7 +31,7 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .godot-animation-player{display:none!important}
 #splash-host{position:fixed;z-index:50;inset:0;background:#1a1613}
 #splash-host[hidden]{display:none}
-.quiz-screen{position:fixed;z-index:40;inset:0;overflow:auto;padding:20px;background:#1a1613;color:#eee2d9}
+.quiz-screen{position:fixed;z-index:40;inset:0;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:#1a1613;color:#eee2d9;overscroll-behavior:contain}
 .quiz-screen[hidden]{display:none}
 .quiz-top{display:flex;align-items:center;gap:12px;height:60px;font:16px ZeroCool,Georgia,serif}
 .quiz-top button{width:44px;height:44px;border:0;border-radius:14px;background:#42352e;font:25px system-ui;cursor:pointer}
@@ -89,3 +91,4 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .app-primary-action{min-height:52px;padding:12px 18px;border:0;border-radius:14px;background:#ce8941;color:#000;font:16px system-ui,sans-serif;cursor:pointer}
 .app-primary-action:focus-visible,.app-search:focus-visible,.app-question-entry summary:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 @media(max-width:600px){.app-tab-view{padding:16px}.app-view-title{font-size:25px}.app-stats-grid{gap:8px}.app-stat-card{min-height:100px;padding:12px}.app-stat-value{font-size:22px}.app-attempt{grid-template-columns:28px minmax(0,1fr);gap:6px 10px}.app-attempt-score{grid-column:2}.app-attempt-date{font-size:13px}}
+.godot-node[hidden]{display:none!important}
