@@ -1,4 +1,4 @@
-const APP_VERSION = '20261209-3';
+const APP_VERSION = '20261209-4';
 const versionedUrl = (path) => {
   const url = new URL(path, location.href);
   url.searchParams.set('v', APP_VERSION);

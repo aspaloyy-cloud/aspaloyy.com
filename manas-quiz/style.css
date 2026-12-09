@@ -53,4 +53,8 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .quiz-result{text-align:center}
 .result-medal{font-size:46px}
 .result-home{margin-top:12px;border:0;background:transparent;color:#c4a99b;cursor:pointer}
+@media(max-width:600px){
+  .godot-HFlowContainer[data-godot-name="Grid"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+  .godot-HFlowContainer[data-godot-name="Grid"]>.godot-PanelContainer{min-width:0!important;min-height:0!important;aspect-ratio:1/1}
+}
 @media(prefers-reduced-motion:reduce){.godot-node,.tab-indicator{scroll-behavior:auto}}
