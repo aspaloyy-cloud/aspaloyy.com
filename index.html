@@ -1,301 +1,37 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-theme-preference="system">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f3f4fa" />
-    <meta name="color-scheme" content="light dark" />
-    <meta
-      name="description"
-      content="Asman Rahmanov is an independent app developer in Bishkek. See Calculator and Span It, both available on Google Play."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Asman Rahmanov — Aspaloyy" />
-    <meta
-      property="og:description"
-      content="Two mobile apps by Asman Rahmanov, available on Google Play."
-    />
-    <meta property="og:url" content="https://aspaloyy.com/" />
-    <title>Asman Rahmanov — Aspaloyy</title>
-    <script>
-      (() => {
-        let preference = "system";
-        try {
-          const saved = localStorage.getItem("aspaloyy-theme");
-          if (saved === "light" || saved === "dark" || saved === "system") preference = saved;
-        } catch {}
-        const systemIsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme =
-          preference === "system" ? (systemIsDark ? "dark" : "light") : preference;
-        document.documentElement.dataset.themePreference = preference;
-      })();
-    </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/src/style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" src="/src/main.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main" data-copy="skipLink">Skip to content</a>
-
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="Aspaloyy, home">
-          <span class="brand-mark" aria-hidden="true">a</span>
-          <span>aspaloyy</span>
-        </a>
-
-        <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-copy-aria="navAria" data-open="false">
-          <a href="#work" data-copy="navWork">Work</a>
-          <a href="#about" data-copy="navAbout">About</a>
-          <a href="#contact" data-copy="navContact">Contact</a>
-        </nav>
-
-        <div class="header-actions">
-          <select
-            class="theme-select"
-            id="theme-select"
-            aria-label="Theme"
-            data-copy-aria="themeLabel"
-          >
-            <option value="system" data-copy="themeSystem" selected>System</option>
-            <option value="light" data-copy="themeLight">Light</option>
-            <option value="dark" data-copy="themeDark">Dark</option>
-          </select>
-          <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to Russian">
-            RU
-          </button>
-          <button
-            class="menu-toggle"
-            id="menu-toggle"
-            type="button"
-            aria-controls="site-nav"
-            aria-expanded="false"
-            aria-label="Open navigation"
-          >
-            <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="location-line">
-              <span data-copy="heroLocation">Independent developer in Bishkek, Kyrgyzstan</span>
-            </p>
-            <h1 id="hero-title" data-copy="heroTitle">I make mobile apps you can download today.</h1>
-            <p class="hero-description" data-copy="heroDescription">
-              I’m Asman Rahmanov. Calculator and Span It are my released apps, both available on Google Play.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#work" data-copy="heroPrimary">See the apps</a>
-              <a class="text-link" href="mailto:aspaloyy@gmail.com" data-copy="heroSecondary">Get in touch</a>
-            </div>
-          </div>
-
-          <div class="hero-visual" role="group" aria-label="Screens from Calculator and Span It" data-copy-aria="visualAria">
-            <div class="visual-heading">
-              <span data-copy="visualLabel">Available on Google Play</span>
-              <span class="visual-count" data-copy="visualCount">Two apps</span>
-            </div>
-            <div class="screen-row">
-              <figure class="screen screen-span screen-span-title">
-                <img
-                  src="/images/span-it-screen-1.jpg"
-                  alt="Span It title screen under a bright moon"
-                  width="526"
-                  height="936"
-                  fetchpriority="high"
-                  data-copy-alt="spanTitleAlt"
-                />
-                <figcaption>Span It</figcaption>
-              </figure>
-              <figure class="screen screen-span screen-span-play">
-                <img
-                  src="/images/span-it-screen-2.jpg"
-                  alt="A round of Span It in progress"
-                  width="526"
-                  height="936"
-                  data-copy-alt="spanPlayAlt"
-                />
-                <figcaption data-copy="visualPlay">In play</figcaption>
-              </figure>
-              <figure class="screen screen-calculator">
-                <img
-                  src="/images/calculator-screen-1.jpg"
-                  alt="Calculator's scientific keypad"
-                  width="526"
-                  height="936"
-                  data-copy-alt="calculatorImageAlt"
-                />
-                <figcaption>Calculator</figcaption>
-              </figure>
-            </div>
-            <a
-              class="store-link"
-              href="https://play.google.com/store/apps/dev?id=8055300163983735296"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-copy="visualStoreLink">Browse the apps</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="work-section section-wrap" id="work" aria-labelledby="work-title">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow" data-copy="workEyebrow">Published work</p>
-            <h2 id="work-title" data-copy="workTitle">Two apps in the store.</h2>
-          </div>
-
-          <div class="project-list">
-            <article class="project project-calculator">
-              <div class="project-intro">
-                <p class="project-kind" data-copy="calculatorKind">Tools</p>
-                <h3 data-copy="calculatorTitle">Calculator</h3>
-                <p class="project-description" data-copy="calculatorDescription">
-                  A scientific calculator for everyday arithmetic and engineering functions.
-                </p>
-                <a
-                  class="project-link"
-                  href="https://play.google.com/store/apps/details?id=com.aspaloyy.calculator"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span data-copy="storeLink">View on Google Play</span>
-                </a>
-              </div>
-              <ul class="feature-list" aria-label="Calculator features" data-copy-aria="calculatorListAria">
-                <li data-copy="calculatorFeature1">Trigonometry and powers</li>
-                <li data-copy="calculatorFeature2">Calculation history</li>
-                <li data-copy="calculatorFeature3">Smart parentheses</li>
-                <li data-copy="calculatorFeature4">Dark theme</li>
-              </ul>
-              <figure class="project-shot project-shot-calculator">
-                <img
-                  src="/images/calculator-screen-1.jpg"
-                  alt="Calculator's keypad with scientific functions"
-                  width="526"
-                  height="936"
-                  loading="lazy"
-                  data-copy-alt="calculatorImageAlt"
-                />
-              </figure>
-            </article>
-
-            <article class="project project-span">
-              <div class="project-intro">
-                <p class="project-kind" data-copy="spanKind">Arcade</p>
-                <h3 data-copy="spanTitle">Span It</h3>
-                <p class="project-description" data-copy="spanDescription">
-                  A one-touch arcade game built around timing: tap at the right moment and keep the run going.
-                </p>
-                <a
-                  class="project-link"
-                  href="https://play.google.com/store/apps/details?id=com.aspaloyy.spanit"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span data-copy="storeLink">View on Google Play</span>
-                </a>
-              </div>
-              <ul class="feature-list" aria-label="Span It features" data-copy-aria="spanListAria">
-                <li data-copy="spanFeature1">One-finger controls</li>
-                <li data-copy="spanFeature2">Reaction and timing</li>
-                <li data-copy="spanFeature3">Quick arcade rounds</li>
-              </ul>
-              <figure class="project-shot project-shot-span">
-                <img
-                  src="/images/span-it-screen-2.jpg"
-                  alt="A round of Span It in progress"
-                  width="526"
-                  height="936"
-                  loading="lazy"
-                  data-copy-alt="spanImageAlt"
-                />
-              </figure>
-            </article>
-            <article class="project project-manas">
-              <div class="project-intro">
-                <p class="project-kind" data-copy="manasQuizKind">Browser quiz</p>
-                <h3 data-copy="manasQuizTitle">Manas Quiz</h3>
-                <p class="project-description" data-copy="manasQuizDescription">A phone-friendly quiz built from 160 Kyrgyz-language questions about the Manas epic. No app download needed.</p>
-                <a class="project-link" href="/manas-quiz/"><span data-copy="manasQuizLink">Open the quiz</span></a>
-              </div>
-              <ul class="feature-list">
-                <li data-copy="manasFeature1">160 questions from the source file</li>
-                <li data-copy="manasFeature2">10-question rounds and marathon</li>
-                <li data-copy="manasFeature3">Progress saved on this device</li>
-              </ul>
-              <figure class="project-shot project-shot-manas">
-                <a href="/manas-quiz/" aria-label="Open Manas Quiz">
-                  <img src="/images/manas-quiz-home.jpeg" alt="Manas Quiz home screen" width="1920" height="1080" loading="lazy" />
-                </a>
-              </figure>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
-        <div class="container about-grid">
-          <p class="eyebrow" data-copy="aboutEyebrow">A little about me</p>
-          <div class="about-copy">
-            <h2 id="about-title" data-copy="aboutTitle">Small Android apps, made in Bishkek.</h2>
-            <p data-copy="aboutDescription">
-              I’m Asman Rahmanov, an independent developer based in Bishkek, Kyrgyzstan. I make mobile tools and games, and publish them under the name Aspaloyy.
-            </p>
-            <a
-              class="text-link"
-              href="https://play.google.com/store/apps/dev?id=8055300163983735296"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-copy="developerPageLink">Google Play developer page</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
-        <div class="container contact-inner">
-          <div class="contact-copy">
-            <p class="eyebrow" data-copy="contactEyebrow">Contact</p>
-            <h2 id="contact-title" data-copy="contactTitle">For app questions or a note, email me.</h2>
-          </div>
-          <div class="contact-links">
-            <a class="contact-email" href="mailto:aspaloyy@gmail.com">
-              <span data-copy="emailLabel">Email</span>
-              <strong>aspaloyy@gmail.com</strong>
-            </a>
-            <a href="https://t.me/aspaloyy" target="_blank" rel="noopener noreferrer">
-              <span>Telegram</span>
-              <strong>@aspaloyy</strong>
-            </a>
-            <a href="https://github.com/aspaloyy" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
-              <strong>@aspaloyy</strong>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <a class="footer-brand" href="#top">Aspaloyy</a>
-        <p><span data-copy="footerLocation">Bishkek, Kyrgyzstan</span><span aria-hidden="true"> / </span><span>© <span id="year">2026</span> Asman Rahmanov</span></p>
-      </div>
-    </footer>
-  </body>
-</html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141d"><meta name="description" content="Приложения и игры Aspaloyy: Manas Quiz, Span It и Calculator.">
+  <meta property="og:title" content="Aspaloyy — игры и приложения"><meta property="og:description" content="Открой приложения и игры Aspaloyy."><meta property="og:url" content="https://aspaloyy.com/">
+  <title>Aspaloyy — игры и приложения</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">К каталогу</a>
+  <header class="store-header"><div class="store-width header-row">
+    <a class="brand" href="#top" aria-label="Aspaloyy"><span class="brand-mark">a</span><span>aspaloyy</span></a>
+    <nav class="store-nav" aria-label="Навигация"><a href="#catalog" data-copy="navStore">Магазин</a><a href="#about" data-copy="navAbout">О проекте</a></nav>
+    <div class="header-actions"><label class="search-box"><span aria-hidden="true">⌕</span><input id="catalog-search" type="search" placeholder="Поиск игр и приложений" data-placeholder="searchPlaceholder" aria-label="Поиск"></label><button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">EN</button></div>
+  </div></header>
+  <main id="top" class="store-width">
+    <section class="feature" aria-labelledby="feature-title">
+      <div class="feature-backdrop" aria-hidden="true"></div>
+      <div class="feature-copy"><p class="eyebrow"><span class="live-dot"></span><span data-copy="featureLabel">В браузере · Кыргыз тилинде</span></p><h1 id="feature-title">Манас<br><em data-copy="featureAccent">таануу</em></h1><p class="feature-description" data-copy="featureDescription">Викторина по эпосу «Манас», созданная по вашему проекту Godot. Открывается сразу в браузере.</p><div class="feature-meta"><span>160 <small data-copy="questions">вопросов</small></span><span class="meta-divider"></span><span data-copy="noInstall">Без установки</span><span class="meta-divider"></span><span>iPhone · Android</span></div><a class="button button-primary" href="/manas-quiz/"><span data-copy="playNow">Играть сейчас</span><span aria-hidden="true">↗</span></a></div>
+      <div class="feature-art"><div class="phone-frame"><div class="phone-screen"><img src="/manas-quiz/assets/BG-Card-Engraving.png" alt="" class="phone-engraving"><div class="phone-top"><span>САЛАМ, ДОС!</span><span class="phone-avatar">●</span></div><div class="phone-card"><span class="phone-kicker">БИЛИМ ДЕҢГЭЭЛИ</span><div class="phone-meter"><i></i><b>50%</b></div><span class="phone-action">УЛАНТУУ <span>→</span></span></div><div class="phone-card phone-empty"></div><div class="phone-card phone-empty"></div><div class="phone-nav"><img src="/manas-quiz/assets/Home-Pressed.png" alt=""><img src="/manas-quiz/assets/Glossary.png" alt=""><img src="/manas-quiz/assets/Rating.png" alt=""><img src="/manas-quiz/assets/Statistic.png" alt=""><img src="/manas-quiz/assets/icon.png" alt=""></div></div></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="feature-stamp"><strong>MANAS</strong><span>KYRGYZ EPIC<br>QUIZ</span></div></div>
+    </section>
+    <section id="catalog" class="catalog-section"><div class="catalog-heading"><div><p class="eyebrow" data-copy="catalogEyebrow">БИБЛИОТЕКА ASPALOYY</p><h2 data-copy="catalogTitle">Выбирай и запускай</h2></div><span class="catalog-count" id="catalog-count">4 продукта</span></div>
+      <div class="filter-row" role="group" aria-label="Фильтр каталога"><button class="filter-chip active" data-filter="all" data-copy="filterAll">Все</button><button class="filter-chip" data-filter="game" data-copy="filterGames">Игры</button><button class="filter-chip" data-filter="app" data-copy="filterApps">Приложения</button><button class="filter-chip" data-filter="web" data-copy="filterWeb">В браузере</button></div>
+      <div class="product-grid" id="product-grid">
+        <article class="product-card product-manas" data-kind="game web" data-search="manas quiz манас викторина манас таануу">
+          <a class="product-image manas-image" href="/manas-quiz/" aria-label="Открыть Manas Quiz"><img src="/manas-quiz/assets/BG-Card-Engraving.png" alt=""><img class="product-logo" src="/manas-quiz/assets/Aspalloy LLC logo.png" alt="Aspaloyy"></a><div class="product-details"><div class="product-title-row"><div><p class="product-type" data-copy="quizType">ВИКТОРИНА · БРАУЗЕР</p><h3>Manas Quiz</h3></div><span class="platform-badge web-badge">WEB</span></div><p data-copy="quizSummary">Кыргызча викторина по эпосу «Манас».</p><a class="product-cta" href="/manas-quiz/"><span data-copy="openApp">Открыть</span><span>↗</span></a></div>
+        </article>
+        <article class="product-card" data-kind="game app" data-search="span it аркада game"><a class="product-image screenshot-image" href="https://play.google.com/store/apps/details?id=com.aspaloyy.spanit" target="_blank" rel="noopener noreferrer"><img src="/images/span-it-screen-1.jpg" alt="Span It — игровое приложение" loading="lazy"><span class="image-label">SPAN IT</span></a><div class="product-details"><div class="product-title-row"><div><p class="product-type" data-copy="gameType">АРКАДА</p><h3>Span It</h3></div><span class="platform-badge">ANDROID</span></div><p data-copy="spanSummary">Аркада на реакцию и точный тайминг.</p><a class="product-cta" href="https://play.google.com/store/apps/details?id=com.aspaloyy.spanit" target="_blank" rel="noopener noreferrer"><span data-copy="googlePlay">Google Play</span><span>↗</span></a></div></article>
+        <article class="product-card" data-kind="app" data-search="calculator калькулятор научный"><a class="product-image screenshot-image calc-image" href="https://play.google.com/store/apps/details?id=com.aspaloyy.calculator" target="_blank" rel="noopener noreferrer"><img src="/images/calculator-screen-1.jpg" alt="Calculator — научный калькулятор" loading="lazy"><span class="image-label">CALCULATOR</span></a><div class="product-details"><div class="product-title-row"><div><p class="product-type" data-copy="toolType">ИНСТРУМЕНТ</p><h3>Calculator</h3></div><span class="platform-badge">ANDROID</span></div><p data-copy="calculatorSummary">Научные функции для повседневных вычислений.</p><a class="product-cta" href="https://play.google.com/store/apps/details?id=com.aspaloyy.calculator" target="_blank" rel="noopener noreferrer"><span data-copy="googlePlay">Google Play</span><span>↗</span></a></div></article>
+        <article class="product-card product-upcoming" data-kind="game" data-search="manas prologue манас ролевая игра"><div class="upcoming-art"><span class="upcoming-mark">M<span>·</span></span><span class="upcoming-status" data-copy="inDev">В разработке</span></div><div class="product-details"><div class="product-title-row"><div><p class="product-type" data-copy="rpgType">ЭКШЕН · RPG</p><h3>Manas: Prologue</h3></div><span class="platform-badge soon-badge" data-copy="soon">СКОРО</span></div><p data-copy="rpgSummary">Приквел к игре по мотивам эпоса «Манас».</p><a class="product-cta muted-cta" href="mailto:aspaloyy@gmail.com"><span data-copy="followDev">Следить за разработкой</span><span>↗</span></a></div></article>
+      </div><p id="empty-state" class="empty-state" hidden data-copy="emptySearch">Ничего не найдено. Попробуйте другой запрос.</p>
+    </section>
+    <section id="about" class="about-strip"><div class="about-avatar">a</div><div><p class="eyebrow" data-copy="aboutLabel">НЕЗАВИСИМАЯ СТУДИЯ · БИШКЕК</p><h2 data-copy="aboutTitle">Игры и приложения от Aspaloyy</h2></div><a href="https://github.com/aspaloyy" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></section>
+  </main><footer class="store-footer store-width"><a class="brand" href="#top"><span class="brand-mark">a</span><span>aspaloyy</span></a><span>© <span id="year">2026</span> Asman Rahmanov · Bishkek</span><a href="mailto:aspaloyy@gmail.com">Contact</a></footer>
+</body></html>
