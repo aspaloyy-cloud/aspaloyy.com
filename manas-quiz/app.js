@@ -1,4 +1,4 @@
-const APP_VERSION = '20261209-2';
+const APP_VERSION = '20261209-3';
 const versionedUrl = (path) => {
   const url = new URL(path, location.href);
   url.searchParams.set('v', APP_VERSION);
@@ -155,7 +155,11 @@ class GodotSceneRenderer {
 
   applyAnchorLayout(node, element, parentNode) {
     const p = node.properties || {}, style = element.style;
-    const layoutMode = get(p, 'layout_mode', 0);
+    if (node.type === 'CanvasLayer') {
+      Object.assign(style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
+      return;
+    }
+    const layoutMode = get(p, 'layout_mode', p.anchors_preset !== undefined ? 1 : 0);
     if (parentNode && layoutMode !== 1 && node.type !== 'BGColor') style.position = 'relative';
     if (!parentNode || layoutMode === 1 || node.type === 'BGColor') {
       style.position = 'absolute';
@@ -508,6 +512,6 @@ async function boot() {
   const questions=fetch(versionedUrl('./questions.json')).then(response=>response.json()).then(data=>{questionBank=Array.isArray(data)?data:[data]}).catch(error=>console.error('Question data could not be loaded',error));
   await loadScene('./scenes/splash-screen.json');
   await questions;
-  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register(versionedUrl('./sw.js')).catch(()=>{});
+  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }
 boot().catch(error=>{console.error(error);document.querySelector('#splash-host').hidden=true;document.querySelector('#scene-host').textContent='Не удалось загрузить сцену Godot.'});
