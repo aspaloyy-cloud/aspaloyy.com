@@ -1,3 +1,9 @@
+const APP_VERSION = '20261209-2';
+const versionedUrl = (path) => {
+  const url = new URL(path, location.href);
+  url.searchParams.set('v', APP_VERSION);
+  return url.href;
+};
 const assetPath = (godotPath) => {
   let value = String(godotPath || '').replace(/^res:\/\//, './');
   value = value.replace(/^\.\/assets\/Icon\.png$/, './assets/icon.png');
@@ -483,8 +489,8 @@ window.addEventListener('manas-start-quiz',startQuiz);
 
 async function loadScene(file, supplementalFile = null, transition = null) {
   const [model, supplemental] = await Promise.all([
-    fetch(file).then(response=>{if(!response.ok)throw new Error(`${file}: ${response.status}`);return response.json()}),
-    supplementalFile ? fetch(supplementalFile).then(response=>response.ok?response.json():null) : Promise.resolve(null),
+    fetch(versionedUrl(file)).then(response=>{if(!response.ok)throw new Error(`${file}: ${response.status}`);return response.json()}),
+    supplementalFile ? fetch(versionedUrl(supplementalFile)).then(response=>response.ok?response.json():null) : Promise.resolve(null),
   ]);
   const host=file.includes('splash-screen')?document.querySelector('#splash-host'):document.querySelector('#scene-host');
   const renderer=new GodotSceneRenderer(host,model,supplemental||{});renderer.build();currentRenderer=renderer;
@@ -499,9 +505,9 @@ async function loadScene(file, supplementalFile = null, transition = null) {
 }
 
 async function boot() {
-  const questions=fetch('./questions.json').then(response=>response.json()).then(data=>{questionBank=Array.isArray(data)?data:[data]}).catch(error=>console.error('Question data could not be loaded',error));
+  const questions=fetch(versionedUrl('./questions.json')).then(response=>response.json()).then(data=>{questionBank=Array.isArray(data)?data:[data]}).catch(error=>console.error('Question data could not be loaded',error));
   await loadScene('./scenes/splash-screen.json');
   await questions;
-  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register(versionedUrl('./sw.js')).catch(()=>{});
 }
 boot().catch(error=>{console.error(error);document.querySelector('#splash-host').hidden=true;document.querySelector('#scene-host').textContent='Не удалось загрузить сцену Godot.'});
