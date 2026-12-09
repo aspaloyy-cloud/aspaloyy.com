@@ -1,4 +1,4 @@
-const APP_VERSION = '20261209-13';
+const APP_VERSION = '20261209-14';
 const LANGUAGE_KEY = 'manas-quiz-language';
 const USER_KEY = 'manas-quiz-user';
 const SPLASH_SEEN_KEY = 'manas-quiz-splash-seen';
@@ -77,18 +77,43 @@ const KY_UI = {
   'Имя сохраняется только в этом браузере.': 'Атың ушул браузерде гана сакталат.', 'Продолжить': 'Улантуу',
   'Выбери язык': 'Тилди танда', 'Имя нужно указать, чтобы начать.': 'Баштоо үчүн атыңды жаз.',
   'Например, Асман': 'Мисалы, Асман', 'Настройка профиля': 'Профилди жөндөө',
+  'Изменить профиль': 'Профилди өзгөртүү', 'Фотография профиля': 'Профиль сүрөтү',
+  'Фото обрезается до квадрата 1:1 и хранится только в этом браузере.': 'Сүрөт 1:1 квадрат кылып кесилет жана ушул браузерде гана сакталат.',
+  'Выбрать изображение': 'Сүрөт тандоо', 'Изменить аватар': 'Аватарды өзгөртүү', 'Удалить аватар': 'Аватарды өчүрүү', 'Имя': 'Аты',
+  'Сохранить имя': 'Атын сактоо', 'Масштаб': 'Чоңойтуу', 'Перетащи изображение, чтобы выбрать область.': 'Керектүү бөлүгүн тандоо үчүн сүрөттү жылдыр.',
+  'Обрезка аватара': 'Аватарды кесүү', 'Сохранить аватар': 'Аватарды сактоо', 'Отменить': 'Жокко чыгаруу',
+  'Закрыть обрезку': 'Кесүүнү жабуу', 'Изображение слишком большое. Выбери файл до 15 МБ.': 'Сүрөт өтө чоң. 15 МБдан кичине файл танда.',
+  'Не удалось открыть изображение. Выбери другой файл.': 'Сүрөттү ачуу мүмкүн болгон жок. Башка файл танда.',
+  'Не удалось сохранить аватар. Освободи место в хранилище браузера и попробуй ещё раз.': 'Аватарды сактоо мүмкүн болгон жок. Браузердин сактагычынан орун бошотуп, кайра аракет кыл.',
+  'Не удалось сохранить имя.': 'Атты сактоо мүмкүн болгон жок.', 'Имя обновлено.': 'Атың жаңыртылды.',
+  'Имя не может быть пустым.': 'Аты бош болбошу керек.',
+  'Аватар обновлён.': 'Аватар жаңыртылды.', 'Аватар удалён.': 'Аватар өчүрүлдү.',
+  'Не удалось удалить аватар.': 'Аватарды өчүрүү мүмкүн болгон жок.',
+  'Фото и имя хранятся только в этом браузере.': 'Сүрөт менен атың ушул браузерде гана сакталат.',
+  'Аватар обрезается до квадрата 1:1. Имя и фото хранятся только в этом браузере.': 'Аватар 1:1 квадрат кылып кесилет. Атың менен сүрөтүң ушул браузерде гана сакталат.',
 };
 function readLanguage() { try { return localStorage.getItem(LANGUAGE_KEY) === 'ru' ? 'ru' : 'ky'; } catch { return 'ky'; } }
 let currentLanguage = readLanguage();
-function readDisplayName() {
+function readUserProfile() {
   try {
     const user = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
-    return typeof user?.name === 'string' ? user.name.trim().slice(0, 24) : '';
-  } catch { return ''; }
+    return {
+      name: typeof user?.name === 'string' ? user.name.trim().slice(0, 24) : '',
+      avatarDataUrl: typeof user?.avatarDataUrl === 'string' && user.avatarDataUrl.startsWith('data:image/') ? user.avatarDataUrl : '',
+    };
+  } catch { return { name: '', avatarDataUrl: '' }; }
 }
-function saveDisplayName(name) {
-  try { localStorage.setItem(USER_KEY, JSON.stringify({ name })); } catch { /* Keep the current visit usable if storage is blocked. */ }
+function readDisplayName() { return readUserProfile().name; }
+function saveUserProfile(profile) {
+  try {
+    localStorage.setItem(USER_KEY, JSON.stringify({
+      name: String(profile.name || '').trim().replace(/\s+/g, ' ').slice(0, 24),
+      avatarDataUrl: typeof profile.avatarDataUrl === 'string' && profile.avatarDataUrl.startsWith('data:image/') ? profile.avatarDataUrl : '',
+    }));
+    return true;
+  } catch { return false; }
 }
+function saveDisplayName(name) { return saveUserProfile({ ...readUserProfile(), name }); }
 function updateLanguageMetadata() {
   document.documentElement.lang = currentLanguage;
   const meta = document.querySelector('meta[name="description"]');
@@ -1031,7 +1056,7 @@ function renderHomeDashboard(animate = true) {
   profile.type = 'button';
   profile.setAttribute('aria-label', tr('Открыть профиль'));
   const avatar = document.createElement('img');
-  avatar.src = './assets/icon.png';
+  avatar.src = readUserProfile().avatarDataUrl || './assets/icon.png';
   avatar.alt = '';
   profile.append(avatar);
   profile.addEventListener('click', () => navigateToTab('Profile'));
@@ -1442,12 +1467,247 @@ function exportProgress() {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+function refreshUserIdentity() {
+  const profile = readUserProfile();
+  const title = document.querySelector('#scene-host .home-title');
+  if (title) title.textContent = tr('Привет, ') + (profile.name || 'Асман');
+  const avatar = document.querySelector('#scene-host .home-profile-button img');
+  if (avatar) avatar.src = profile.avatarDataUrl || './assets/icon.png';
+}
+function openAvatarCrop(file) {
+  if (!file) return;
+  if (file.size > 15 * 1024 * 1024) { showToast('Изображение слишком большое. Выбери файл до 15 МБ.'); return; }
+  if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') { showToast('Не удалось открыть изображение. Выбери другой файл.'); return; }
+  const objectUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    URL.revokeObjectURL(objectUrl);
+    if (!image.naturalWidth || !image.naturalHeight) { showToast('Не удалось открыть изображение. Выбери другой файл.'); return; }
+
+    const previousFocus = document.querySelector('.profile-avatar-column .app-secondary-action') || document.activeElement;
+    const backdrop = makeElement('div', 'avatar-crop-backdrop');
+    const dialog = document.createElement('section');
+    dialog.className = 'avatar-crop-dialog';
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', 'avatarCropTitle');
+    const heading = makeElement('div', 'avatar-crop-heading');
+    const title = makeElement('h2', '', 'Обрезка аватара');
+    title.id = 'avatarCropTitle';
+    const closeButton = makeElement('button', 'avatar-crop-close', '×');
+    closeButton.type = 'button';
+    closeButton.setAttribute('aria-label', tr('Закрыть обрезку'));
+    heading.append(title, closeButton);
+    const canvas = document.createElement('canvas');
+    canvas.className = 'avatar-crop-canvas';
+    canvas.width = 512;
+    canvas.height = 512;
+    canvas.tabIndex = 0;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', tr('Перетащи изображение, чтобы выбрать область.'));
+    const hint = makeElement('p', 'avatar-crop-hint', 'Перетащи изображение, чтобы выбрать область.');
+    const zoomLabel = document.createElement('label');
+    zoomLabel.className = 'avatar-crop-zoom-label';
+    zoomLabel.htmlFor = 'avatarCropZoom';
+    zoomLabel.textContent = tr('Масштаб');
+    const zoom = document.createElement('input');
+    zoom.type = 'range';
+    zoom.id = 'avatarCropZoom';
+    zoom.className = 'avatar-crop-zoom';
+    zoom.min = '1';
+    zoom.max = '3';
+    zoom.step = '0.01';
+    zoom.value = '1';
+    zoom.setAttribute('aria-label', tr('Масштаб'));
+    const actions = makeElement('div', 'avatar-crop-actions');
+    const cancel = makeElement('button', 'app-secondary-action avatar-crop-cancel', 'Отменить');
+    cancel.type = 'button';
+    const confirm = makeElement('button', 'app-primary-action avatar-crop-confirm', 'Сохранить аватар');
+    confirm.type = 'button';
+    actions.append(cancel, confirm);
+    dialog.append(heading, canvas, hint, zoomLabel, zoom, actions);
+    backdrop.append(dialog);
+    document.body.append(backdrop);
+    document.body.classList.add('has-avatar-modal');
+
+    const context = canvas.getContext('2d');
+    const size = canvas.width;
+    let scaleFactor = 1;
+    let offsetX = 0;
+    let offsetY = 0;
+    let activePointer = null;
+    let closed = false;
+    function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+    function drawCrop() {
+      const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight) * scaleFactor;
+      const drawWidth = image.naturalWidth * scale;
+      const drawHeight = image.naturalHeight * scale;
+      const maxX = Math.max(0, (drawWidth - size) / 2);
+      const maxY = Math.max(0, (drawHeight - size) / 2);
+      offsetX = clamp(offsetX, -maxX, maxX);
+      offsetY = clamp(offsetY, -maxY, maxY);
+      context.clearRect(0, 0, size, size);
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(image, (size - drawWidth) / 2 + offsetX, (size - drawHeight) / 2 + offsetY, drawWidth, drawHeight);
+    }
+    function closeCrop() {
+      if (closed) return;
+      closed = true;
+      backdrop.removeEventListener('keydown', onDialogKeydown);
+      backdrop.remove();
+      document.body.classList.remove('has-avatar-modal');
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
+    }
+    function onDialogKeydown(event) {
+      if (event.key === 'Escape') { event.preventDefault(); closeCrop(); return; }
+      if (event.key === 'Tab') {
+        const focusable = [...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),canvas[tabindex]')];
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    }
+    canvas.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      activePointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      canvas.classList.add('is-dragging');
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (!activePointer || activePointer.id !== event.pointerId) return;
+      const rect = canvas.getBoundingClientRect();
+      const ratioX = size / Math.max(1, rect.width);
+      const ratioY = size / Math.max(1, rect.height);
+      offsetX += (event.clientX - activePointer.x) * ratioX;
+      offsetY += (event.clientY - activePointer.y) * ratioY;
+      activePointer.x = event.clientX;
+      activePointer.y = event.clientY;
+      drawCrop();
+    });
+    const endPointer = event => {
+      if (activePointer?.id !== event.pointerId) return;
+      activePointer = null;
+      canvas.classList.remove('is-dragging');
+    };
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+    canvas.addEventListener('keydown', event => {
+      const step = event.shiftKey ? 20 : 5;
+      if (event.key === 'ArrowLeft') offsetX -= step;
+      else if (event.key === 'ArrowRight') offsetX += step;
+      else if (event.key === 'ArrowUp') offsetY -= step;
+      else if (event.key === 'ArrowDown') offsetY += step;
+      else return;
+      event.preventDefault();
+      drawCrop();
+    });
+    zoom.addEventListener('input', () => { scaleFactor = Number(zoom.value); drawCrop(); });
+    closeButton.addEventListener('click', closeCrop);
+    cancel.addEventListener('click', closeCrop);
+    backdrop.addEventListener('click', event => { if (event.target === backdrop) closeCrop(); });
+    confirm.addEventListener('click', async () => {
+      confirm.disabled = true;
+      try {
+        const nameDraft = document.querySelector('#profileDisplayName')?.value;
+        const blob = await new Promise((resolve, reject) => {
+          canvas.toBlob(value => value ? resolve(value) : reject(new Error('Avatar encoding failed')), 'image/jpeg', .9);
+        });
+        const avatarDataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Avatar read failed'));
+          reader.readAsDataURL(blob);
+        });
+        if (!saveUserProfile({ ...readUserProfile(), avatarDataUrl })) throw new Error('Avatar storage failed');
+        closeCrop();
+        refreshUserIdentity();
+        showAppTab('Profile');
+        const refreshedNameInput = document.querySelector('#profileDisplayName');
+        if (refreshedNameInput && nameDraft !== undefined) refreshedNameInput.value = nameDraft;
+        showToast('Аватар обновлён.');
+      } catch {
+        confirm.disabled = false;
+        showToast('Не удалось сохранить аватар. Освободи место в хранилище браузера и попробуй ещё раз.');
+      }
+    });
+    backdrop.addEventListener('keydown', onDialogKeydown);
+    drawCrop();
+    document.querySelector('.avatar-crop-close')?.focus({ preventScroll: true });
+  };
+  image.onerror = () => { URL.revokeObjectURL(objectUrl); showToast('Не удалось открыть изображение. Выбери другой файл.'); };
+  image.src = objectUrl;
+}
+function renderProfileEditor(page) {
+  const profile = readUserProfile();
+  const card = makeElement('section', 'app-profile-card profile-editor-card');
+  card.append(makeElement('p', 'section-eyebrow', 'УЧАСТНИК'));
+  const layout = makeElement('div', 'profile-editor-layout');
+  const avatarColumn = makeElement('div', 'profile-avatar-column');
+  const avatar = document.createElement('img');
+  avatar.className = 'profile-avatar-image';
+  avatar.src = profile.avatarDataUrl || './assets/icon.png';
+  avatar.alt = '';
+  const avatarInput = document.createElement('input');
+  avatarInput.type = 'file';
+  avatarInput.accept = 'image/*';
+  avatarInput.hidden = true;
+  avatarInput.addEventListener('change', () => {
+    const file = avatarInput.files?.[0];
+    avatarInput.value = '';
+    if (file) openAvatarCrop(file);
+  });
+  const chooseAvatar = makeElement('button', 'app-secondary-action', profile.avatarDataUrl ? 'Изменить аватар' : 'Выбрать изображение');
+  chooseAvatar.type = 'button';
+  chooseAvatar.addEventListener('click', () => avatarInput.click());
+  avatarColumn.append(avatar, chooseAvatar, avatarInput);
+  if (profile.avatarDataUrl) {
+    const removeAvatar = makeElement('button', 'profile-remove-avatar', 'Удалить аватар');
+    removeAvatar.type = 'button';
+    removeAvatar.addEventListener('click', () => {
+      const nameDraft = document.querySelector('#profileDisplayName')?.value;
+      if (!saveUserProfile({ ...readUserProfile(), avatarDataUrl: '' })) { showToast('Не удалось удалить аватар.'); return; }
+      refreshUserIdentity();
+      showAppTab('Profile');
+      const refreshedNameInput = document.querySelector('#profileDisplayName');
+      if (refreshedNameInput && nameDraft !== undefined) refreshedNameInput.value = nameDraft;
+      showToast('Аватар удалён.');
+    });
+    avatarColumn.append(removeAvatar);
+  }
+  const form = document.createElement('form');
+  form.className = 'profile-edit-form';
+  const label = makeElement('label', 'profile-name-label', 'Имя');
+  label.htmlFor = 'profileDisplayName';
+  const nameInput = document.createElement('input');
+  nameInput.className = 'profile-name-input';
+  nameInput.id = 'profileDisplayName';
+  nameInput.name = 'name';
+  nameInput.type = 'text';
+  nameInput.maxLength = 24;
+  nameInput.autocomplete = 'given-name';
+  nameInput.required = true;
+  nameInput.value = profile.name;
+  nameInput.placeholder = tr('Например, Асман');
+  const saveName = makeElement('button', 'app-primary-action profile-save-name', 'Сохранить имя');
+  saveName.type = 'submit';
+  form.append(label, nameInput, saveName);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 24);
+    if (!name) { nameInput.focus(); showToast('Имя не может быть пустым.'); return; }
+    if (!saveDisplayName(name)) { showToast('Не удалось сохранить имя.'); return; }
+    refreshUserIdentity();
+    showAppTab('Profile');
+    showToast('Имя обновлено.');
+  });
+  layout.append(avatarColumn, form);
+  card.append(layout, makeElement('p', 'profile-storage-note', 'Аватар обрезается до квадрата 1:1. Имя и фото хранятся только в этом браузере.'));
+  page.append(card);
+}
 function renderProfile(page, progress) {
   addViewHeading(page, 'Профиль', 'Настройки обучения и перенос локального прогресса.');
-  const card = makeElement('section', 'app-profile-card');
-  card.append(makeElement('p', 'section-eyebrow', 'УЧАСТНИК'), makeElement('h2', '', readDisplayName() || 'Асман'),
-    makeElement('p', '', 'Прогресс хранится в этом браузере. Резервная копия поможет перенести его на другое устройство.'));
-  page.append(card);
+  renderProfileEditor(page);
   addSectionHeading(page, 'РИТМ', 'Дневная цель', 'Сколько вопросов включать в адаптивное занятие.');
   const goals = makeElement('div', 'goal-options');
   for (const value of [5, 10, 15]) {
