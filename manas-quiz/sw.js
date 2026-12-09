@@ -1,4 +1,4 @@
-const VERSION = '20261209-4';
+const VERSION = '20261209-5';
 const CACHE = `manas-quiz-native-${VERSION}`;
 const ASSETS = [
   './', './index.html', './app.js', './style.css', './questions.json', './manifest.webmanifest',

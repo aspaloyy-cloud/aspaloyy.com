@@ -1,4 +1,4 @@
-const APP_VERSION = '20261209-4';
+const APP_VERSION = '20261209-5';
 const versionedUrl = (path) => {
   const url = new URL(path, location.href);
   url.searchParams.set('v', APP_VERSION);
@@ -315,7 +315,10 @@ class GodotSceneRenderer {
 
   applyNodeEvents(node, element) {
     if (node.type === 'TextureButton' && get(node.properties, 'toggle_mode', false)) {
-      element.addEventListener('click', () => this.selectTab(element));
+      element.addEventListener('click', () => {
+        this.selectTab(element);
+        window.dispatchEvent(new CustomEvent('manas-tab-change', { detail: String(node.name || '').replace(/-Button$/, '') }));
+      });
     }
     if (node.type === 'Button' && node.properties?.text === 'Продолжить') {
       element.id = 'godot-continue';
@@ -420,57 +423,127 @@ function animationDuration(animation) {
 
 let currentRenderer;
 let questionBank = [];
+let questionBankReady = false;
 let quizRound = [];
 let questionIndex = 0;
 let correctCount = 0;
 let locked = false;
-let lastBest = 0;
+let selectedAnswer = null;
+let quizOptions = [];
+let memoryProgress = {};
 
-function readProgress() { try { return JSON.parse(localStorage.getItem('manas-quiz-progress') || '{}'); } catch { return {}; } }
+function readProgress() {
+  try { const value=JSON.parse(localStorage.getItem('manas-quiz-progress')||'null');return value&&typeof value==='object'?value:memoryProgress; }
+  catch { return memoryProgress; }
+}
+function writeProgress(progress) { memoryProgress=progress;try { localStorage.setItem('manas-quiz-progress', JSON.stringify(progress)); } catch { /* The quiz remains playable without persistence. */ } }
+function validSession(session) {
+  const options = session?.options;
+  const currentAnswer = session?.round?.[session?.index]?.answer;
+  const validOptions = Array.isArray(options) && options.length > 0 && options.includes(currentAnswer) && new Set(options).size === options.length;
+  return Array.isArray(session?.round) && session.round.length > 0 &&
+    session.round.every(item => typeof item?.question === 'string' && typeof item?.answer === 'string') &&
+    Number.isInteger(session.index) && session.index >= 0 && session.index < session.round.length &&
+    Number.isInteger(session.correct) && session.correct >= 0 && session.correct <= session.index + (typeof session.selectedAnswer === 'string' ? 1 : 0) &&
+    validOptions && (session.selectedAnswer === null || options.includes(session.selectedAnswer));
+}
+function activeSession(progress = readProgress()) { return validSession(progress.session) ? progress.session : null; }
+function updateHomeProgress() {
+  const progress = readProgress(), session = activeSession(progress);
+  const answered = session ? Math.min(session.index + (typeof session.selectedAnswer === 'string' ? 1 : 0), session.round.length) : 0;
+  const total = session?.round.length || 0;
+  const percent = total ? Math.round(answered / total * 100) : 0;
+  const bar = document.querySelector('#scene-host .godot-ProgressBar');
+  if (bar) {
+    const fill = bar.querySelector('.progress-fill'), text = bar.querySelector('.progress-text');
+    if (fill) fill.style.width = `${percent}%`;
+    if (text) text.textContent = `${percent}%`;
+    bar.setAttribute('aria-valuenow', String(percent));
+  }
+  const subtitle = document.querySelector('#scene-host [data-godot-name="Label2"]');
+  if (subtitle) subtitle.textContent = session ? `Отвечено ${answered} из ${total}` : !questionBankReady ? 'Загрузка вопросов…' : questionBank.length ? `${questionBank.length} вопросов · 10 в тесте` : 'Вопросы пока недоступны';
+  const continueButton = document.querySelector('#scene-host #godot-continue');
+  if (continueButton) {
+    continueButton.textContent = session ? 'Продолжить тест' : !questionBankReady ? 'Загрузка…' : questionBank.length ? 'Начать тест' : 'Вопросы недоступны';
+    continueButton.disabled = !questionBankReady || questionBank.length === 0;
+  }
+}
+function saveSession() {
+  if (!quizRound.length) return;
+  const progress = readProgress();
+  progress.session = { round: quizRound, index: questionIndex, correct: correctCount, selectedAnswer, options: quizOptions };
+  writeProgress(progress);
+  updateHomeProgress();
+}
 function saveProgress(roundSize, score) {
   const progress = readProgress();
   progress.rounds = (progress.rounds || 0) + 1;
   progress.total = (progress.total || 0) + roundSize;
   progress.correct = (progress.correct || 0) + score;
-  progress.best = Math.max(progress.best || 0, Math.round(score / roundSize * 100));
-  try { localStorage.setItem('manas-quiz-progress', JSON.stringify(progress)); } catch { /* The quiz remains playable without persistence. */ }
-  lastBest = progress.best;
+  const percent = Math.round(score / roundSize * 100);
+  progress.best = Math.max(progress.best || 0, percent);
+  progress.attempts = [{ score, total: roundSize, percent, completedAt: new Date().toISOString() }, ...(Array.isArray(progress.attempts) ? progress.attempts : [])].slice(0,30);
+  progress.session = null;
+  writeProgress(progress);
+  updateHomeProgress();
 }
 function shuffle(items) { for (let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items; }
 
 function renderQuestion() {
-  locked=false;
   const item=quizRound[questionIndex];
+  if (!Array.isArray(quizOptions) || !quizOptions.includes(item.answer)) {
+    const distractors = [...new Set(questionBank.map(question => question.answer).filter(answer => answer && answer !== item.answer))];
+    quizOptions = shuffle([item.answer, ...shuffle(distractors).slice(0,3)]);
+  }
+  locked = typeof selectedAnswer === 'string';
   document.querySelector('#quizCounter').textContent=`СУРОО ${questionIndex+1} / ${quizRound.length}`;
   document.querySelector('#quizScore').textContent=`${correctCount} туура`;
-  document.querySelector('#quizProgress').style.width=`${questionIndex/quizRound.length*100}%`;
+  document.querySelector('#quizProgress').style.width=`${(questionIndex+(locked?1:0))/quizRound.length*100}%`;
   document.querySelector('#question').textContent=item.question;
-  const distractors=shuffle(questionBank.filter(q=>q.answer&&q.answer!==item.answer).map(q=>q.answer)).slice(0,3);
-  const options=shuffle([item.answer,...distractors]);
   const answers=document.querySelector('#answers');answers.replaceChildren();
-  options.forEach((answer,index)=>{
+  quizOptions.forEach((answer,index)=>{
     const button=document.createElement('button');button.type='button';button.className='answer-option';
     const key=document.createElement('span');key.className='answer-key';key.textContent=String.fromCharCode(65+index);
     const text=document.createElement('span');text.textContent=answer;button.append(key,text);
-    button.addEventListener('click',()=>chooseAnswer(button,answer===item.answer,item.answer));answers.append(button);
+    if (locked) {
+      button.disabled = true;
+      if (answer === item.answer) button.classList.add('correct');
+      if (answer === selectedAnswer && answer !== item.answer) button.classList.add('wrong');
+    } else button.addEventListener('click',()=>chooseAnswer(button,answer===item.answer,item.answer));
+    answers.append(button);
   });
-  const feedback=document.querySelector('#feedback');feedback.textContent='';feedback.classList.remove('show');
-  document.querySelector('#nextQuestion').hidden=true;
+  const feedback=document.querySelector('#feedback');
+  feedback.textContent=locked?(selectedAnswer===item.answer?'Туура жооп!':`Туура жооп: ${item.answer}`):'';
+  feedback.classList.toggle('show',locked);
+  const next=document.querySelector('#nextQuestion');next.hidden=!locked;
+  if (locked) next.textContent=questionIndex===quizRound.length-1?'Жыйынтыкты көрүү →':'Кийинки суроо →';
+  saveSession();
 }
 
 function chooseAnswer(button,isCorrect,rightAnswer) {
   if(locked)return;locked=true;
+  selectedAnswer = button.querySelector('span:last-child').textContent;
   const buttons=[...document.querySelectorAll('.answer-option')];buttons.forEach(item=>item.disabled=true);
   button.classList.add(isCorrect?'correct':'wrong');if(isCorrect)correctCount++;
   if(!isCorrect)for(const item of buttons)if(item.textContent.trim().slice(1).trim()===rightAnswer)item.classList.add('correct');
   const feedback=document.querySelector('#feedback');feedback.textContent=isCorrect?'Туура жооп!':`Туура жооп: ${rightAnswer}`;feedback.classList.add('show');
   document.querySelector('#quizScore').textContent=`${correctCount} туура`;
+  document.querySelector('#quizProgress').style.width=`${(questionIndex+1)/quizRound.length*100}%`;
   const next=document.querySelector('#nextQuestion');next.hidden=false;next.textContent=questionIndex===quizRound.length-1?'Жыйынтыкты көрүү →':'Кийинки суроо →';
+  saveSession();
 }
 
-function startQuiz() {
+function startQuiz(resume = true) {
   if(!questionBank.length)return;
-  quizRound=shuffle([...questionBank]).slice(0,Math.min(10,questionBank.length));questionIndex=0;correctCount=0;
+  const saved = resume ? activeSession() : null;
+  if (saved) {
+    quizRound=saved.round;questionIndex=saved.index;correctCount=saved.correct;
+    selectedAnswer=typeof saved.selectedAnswer==='string'?saved.selectedAnswer:null;
+    quizOptions=Array.isArray(saved.options)?saved.options:[];
+  } else {
+    quizRound=shuffle([...questionBank]).slice(0,Math.min(10,questionBank.length));questionIndex=0;correctCount=0;
+    selectedAnswer=null;quizOptions=[];
+  }
   document.querySelector('#quizCard').hidden=false;document.querySelector('#quizResult').hidden=true;
   document.querySelector('#quizProgress').style.width='0%';document.querySelector('#quizScreen').hidden=false;
   document.querySelector('#quizScreen').scrollTop=0;renderQuestion();
@@ -484,12 +557,105 @@ function finishQuiz() {
   document.querySelector('#resultText').textContent=`${quizRound.length} суроодон ${correctCount} туура жооп бердиң (${Math.round(correctCount/quizRound.length*100)}%).`;
 }
 
-document.querySelector('#nextQuestion').addEventListener('click',()=>{questionIndex++;if(questionIndex>=quizRound.length)finishQuiz();else renderQuestion()});
-document.querySelector('#exitQuiz').addEventListener('click',()=>{document.querySelector('#quizScreen').hidden=true});
+document.querySelector('#nextQuestion').addEventListener('click',()=>{questionIndex++;if(questionIndex>=quizRound.length)finishQuiz();else{selectedAnswer=null;quizOptions=[];renderQuestion()}});
+document.querySelector('#exitQuiz').addEventListener('click',()=>{saveSession();document.querySelector('#quizScreen').hidden=true});
 document.querySelector('#returnHome').addEventListener('click',()=>{document.querySelector('#quizScreen').hidden=true});
-document.querySelector('#playAgain').addEventListener('click',startQuiz);
+document.querySelector('#playAgain').addEventListener('click',()=>startQuiz(false));
 document.querySelector('#quizScreen').addEventListener('click',(event)=>{if(event.target.closest('#godot-continue'))startQuiz()});
 window.addEventListener('manas-start-quiz',startQuiz);
+
+function makeElement(tag, className, text) {
+  const element=document.createElement(tag);
+  if(className)element.className=className;
+  if(text!==undefined)element.textContent=text;
+  return element;
+}
+function addViewHeading(view,title,description) {
+  view.append(makeElement('h1','app-view-title',title));
+  if(description)view.append(makeElement('p','app-view-description',description));
+}
+function addStatCard(parent,label,value) {
+  const card=makeElement('article','app-stat-card');
+  card.append(makeElement('span','app-stat-label',label),makeElement('strong','app-stat-value',String(value)));
+  parent.append(card);
+}
+function showAppTab(tab) {
+  if(!currentRenderer)return;
+  const scroll=currentRenderer.nodeElements.get('VBoxContainer/ScrollContainer');
+  const home=currentRenderer.nodeElements.get('VBoxContainer/ScrollContainer/MarginContainer');
+  if(!scroll||!home)return;
+  let page=scroll.querySelector(':scope > .app-tab-view');
+  if(tab==='Home'){
+    if(page)page.remove();
+    home.hidden=false;scroll.scrollTop=0;updateHomeProgress();return;
+  }
+  home.hidden=true;
+  if(!page){page=makeElement('main','app-tab-view');page.tabIndex=-1;scroll.append(page);}
+  page.replaceChildren();
+  const progress=readProgress();
+  const rounds=Number(progress.rounds)||0,total=Number(progress.total)||0,correct=Number(progress.correct)||0;
+  const accuracy=total?Math.round(correct/total*100):0;
+
+  if(tab==='Glossary'){
+    addViewHeading(page,'Суроолор жыйнагы',`${questionBank.length} суроо жана жооп`);
+    const searchLabel=makeElement('label','app-search-label','Суроону же жоопту издөө');
+    const search=makeElement('input','app-search');search.type='search';search.id='questionSearch';search.placeholder='Мисалы: Көкөтөй';search.autocomplete='off';searchLabel.htmlFor=search.id;
+    const count=makeElement('p','app-view-count');
+    const list=makeElement('div','app-question-list');
+    page.append(searchLabel,search,count,list);
+    const renderList=()=>{
+      const query=search.value.trim().toLocaleLowerCase();
+      const matches=questionBank.filter(item=>!query||`${item.question} ${item.answer}`.toLocaleLowerCase().includes(query));
+      count.textContent=`${matches.length} суроо`;
+      list.replaceChildren();
+      if(!matches.length){list.append(makeElement('p','app-empty-state','Бул издөө боюнча суроо табылган жок.'));return;}
+      for(const item of matches){
+        const entry=makeElement('details','app-question-entry');
+        entry.append(makeElement('summary','',item.question),makeElement('p','app-question-answer',item.answer));
+        list.append(entry);
+      }
+    };
+    search.addEventListener('input',renderList);renderList();
+  } else if(tab==='Rating'){
+    const attempts=Array.isArray(progress.attempts)?progress.attempts:[];
+    addViewHeading(page,'Личные результаты','Результаты сохранены только в этом браузере.');
+    if(!attempts.length){
+      const previousBest=Number(progress.best)||0;
+      if(previousBest){
+        const previousCard=makeElement('article','app-highlight-card');previousCard.append(makeElement('span','app-stat-label','Лучший результат'),makeElement('strong','app-stat-value',`${previousBest}%`));page.append(previousCard);
+        page.append(makeElement('p','app-empty-state','Подробная история начнёт сохраняться после следующего теста.'));
+      }else page.append(makeElement('p','app-empty-state','Здесь появятся результаты завершённых тестов.'));
+      const action=makeElement('button','app-primary-action','Начать тест');action.type='button';action.addEventListener('click',()=>startQuiz(false));page.append(action);
+    }else{
+      const best=Math.max(Number(progress.best)||0,...attempts.map(item=>Number(item.percent)||0));
+      const bestCard=makeElement('article','app-highlight-card');bestCard.append(makeElement('span','app-stat-label','Лучший результат'),makeElement('strong','app-stat-value',`${best}%`));page.append(bestCard);
+      const list=makeElement('ol','app-attempt-list');
+      [...attempts].sort((a,b)=>(Number(b.percent)||0)-(Number(a.percent)||0)||String(b.completedAt||'').localeCompare(String(a.completedAt||''))).forEach((attempt,index)=>{
+        const row=makeElement('li','app-attempt');
+        const date=attempt.completedAt?new Date(attempt.completedAt):null;
+        const dateLabel=date&&!Number.isNaN(date.valueOf())?new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium'}).format(date):'Дата не указана';
+        row.append(makeElement('span','app-attempt-rank',String(index+1).padStart(2,'0')),makeElement('span','app-attempt-date',dateLabel),makeElement('strong','app-attempt-score',`${attempt.score} / ${attempt.total} · ${attempt.percent}%`));list.append(row);
+      });
+      page.append(list);
+    }
+  } else if(tab==='Statistic'){
+    addViewHeading(page,'Статистика','Только ваши результаты на этом устройстве.');
+    const cards=makeElement('div','app-stats-grid');
+    addStatCard(cards,'Завершено тестов',rounds);addStatCard(cards,'Отвечено вопросов',total);addStatCard(cards,'Правильных ответов',`${accuracy}%`);addStatCard(cards,'Лучший результат',`${Number(progress.best)||0}%`);
+    page.append(cards);
+    if(!rounds)page.append(makeElement('p','app-empty-state','Пройди первый тест, чтобы здесь появились данные.'));
+  } else if(tab==='Profile'){
+    addViewHeading(page,'Профиль','Локальные данные Manas Quiz');
+    const card=makeElement('article','app-profile-card');
+    card.append(makeElement('h2','','Асман'),makeElement('p','','Прогресс хранится в памяти этого браузера и не синхронизируется с другими устройствами.'));
+    const stats=makeElement('div','app-profile-summary');
+    stats.append(makeElement('span','',`${rounds} завершённых тестов`),makeElement('span','',`${accuracy}% правильных ответов`));
+    card.append(stats);page.append(card);
+  }
+  scroll.scrollTop=0;
+  page.focus({preventScroll:true});
+}
+window.addEventListener('manas-tab-change',(event)=>showAppTab(event.detail));
 
 async function loadScene(file, supplementalFile = null, transition = null) {
   const [model, supplemental] = await Promise.all([
@@ -502,16 +668,20 @@ async function loadScene(file, supplementalFile = null, transition = null) {
     const finishedConnection=(model.connections||[]).find(connection=>connection.signal==='animation_finished'&&connection.method==='_on_animation_player_animation_finished');
     if(finishedConnection&&file.includes('splash-screen')){
       host.hidden=true;
-      loadScene('./scenes/main-menu.json','./styles/panel-bg-style.json');
+      loadScene('./scenes/main-menu.json','./styles/panel-bg-style.json').then(updateHomeProgress);
     }
   });
   return renderer;
 }
 
 async function boot() {
-  const questions=fetch(versionedUrl('./questions.json')).then(response=>response.json()).then(data=>{questionBank=Array.isArray(data)?data:[data]}).catch(error=>console.error('Question data could not be loaded',error));
+  const questions=fetch(versionedUrl('./questions.json')).then(response=>{if(!response.ok)throw new Error(`questions.json: ${response.status}`);return response.json()}).then(data=>{questionBank=Array.isArray(data)?data:[data];questionBankReady=true}).catch(error=>console.error('Question data could not be loaded',error));
   await loadScene('./scenes/splash-screen.json');
   await questions;
-  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  updateHomeProgress();
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
 }
 boot().catch(error=>{console.error(error);document.querySelector('#splash-host').hidden=true;document.querySelector('#scene-host').textContent='Не удалось загрузить сцену Godot.'});
