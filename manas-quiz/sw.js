@@ -1,46 +1,37 @@
-const CACHE = 'manas-quiz-v3';
-const ASSETS = [
+const CACHE = 'manas-quiz-v4-godot';
+const SHELL = [
   './',
   './index.html',
-  './app.js',
-  './style.css',
-  './questions.json',
+  './Manas Quiz.html',
+  './Manas Quiz.js',
+  './Manas Quiz.pck',
+  './Manas Quiz.audio.worklet.js',
+  './Manas Quiz.audio.position.worklet.js',
+  './Manas Quiz.png',
+  './Manas Quiz.icon.png',
+  './Manas Quiz.apple-touch-icon.png',
   './manifest.webmanifest',
-  './scenes/main-menu.json',
-  './scenes/splash-screen.json',
-  './styles/panel-bg-style.json',
-  './icon-180.png',
-  './icon-512.png',
-  './assets/Aspalloy LLC logo.png',
-  './assets/BG-Card-Engraving.png',
-  './assets/Home.png',
-  './assets/Home-Pressed.png',
-  './assets/Glossary.png',
-  './assets/Glossary-Pressed.png',
-  './assets/Rating.png',
-  './assets/Rating-Pressed.png',
-  './assets/Statistic.png',
-  './assets/Statistic-Pressed.png',
-  './assets/icon.png',
-  './assets/Icon-Pressed.png',
-  './assets/fonts/ZeroCool.otf',
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith('manas-quiz-') && key !== CACHE).map(key => caches.delete(key)),
-  )));
+  event.waitUntil(Promise.all([
+    caches.keys().then(keys => Promise.all(
+      keys.filter(key => key.startsWith('manas-quiz-') && key !== CACHE).map(key => caches.delete(key)),
+    )),
+    self.clients.claim(),
+  ]));
 });
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-    const copy = response.clone();
-    caches.open(CACHE).then(cache => cache.put(event.request, copy));
+    if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+      event.waitUntil(caches.open(CACHE).then(cache => cache.put(event.request, response.clone())));
+    }
     return response;
   }).catch(() => caches.match('./index.html'))));
 });
