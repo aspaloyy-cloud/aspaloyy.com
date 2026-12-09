@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://dnvj1rv3ey114"]
+
+[ext_resource type="Script" uid="uid://c27ik1ts61ndb" path="res://splash_screen.gd" id="1_arguk"]
+[ext_resource type="Texture2D" uid="uid://d2ksq4wwmobg4" path="res://assets/Aspalloy LLC logo.png" id="1_el3v4"]
+
+[sub_resource type="FontVariation" id="FontVariation_yf5fn"]
+
+[sub_resource type="Animation" id="Animation_el3v4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/SplashLogo:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/Label:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -42)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/SplashLogo:offset_transform_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 42)]
+}
+
+[sub_resource type="Animation" id="Animation_arguk"]
+resource_name = "SplashAnimation"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/SplashLogo:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 2.7, 3),
+"transitions": PackedFloat32Array(2, 2, 0.5, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.8, 1.2, 2.4, 2.7),
+"transitions": PackedFloat32Array(0.5, 2, 0.5, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/Label:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.8, 1.2, 2.3, 2.7),
+"transitions": PackedFloat32Array(0.5, 2, 0.5, 2),
+"update": 0,
+"values": [Vector2(0, -42), Vector2(0, 0), Vector2(0, 0), Vector2(0, -42)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/SplashLogo:offset_transform_position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.8, 1.2, 2.3, 2.7),
+"transitions": PackedFloat32Array(0.5, 2, 0.5, 2),
+"update": 0,
+"values": [Vector2(0, 42), Vector2(0, 0), Vector2(0, 0), Vector2(0, 42)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_74eti"]
+_data = {
+&"RESET": SubResource("Animation_el3v4"),
+&"SplashAnimation": SubResource("Animation_arguk")
+}
+
+[node name="SplashScreen" type="Control" unique_id=1476973108]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_arguk")
+
+[node name="SplashScreen" type="CanvasLayer" parent="." unique_id=1543148955]
+
+[node name="BGColor" type="ColorRect" parent="SplashScreen" unique_id=1336133405]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.08627451, 0.07450981, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SplashScreen" unique_id=1861190006]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SplashLogo" type="TextureRect" parent="SplashScreen/VBoxContainer" unique_id=898429122]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 42)
+texture = ExtResource("1_el3v4")
+expand_mode = 4
+
+[node name="Label" type="Label" parent="SplashScreen/VBoxContainer" unique_id=1007157530]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -42)
+theme_override_fonts/font = SubResource("FontVariation_yf5fn")
+theme_override_font_sizes/font_size = 30
+text = "Made by Aspalloy"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SplashScreen" unique_id=1426604085]
+libraries/ = SubResource("AnimationLibrary_74eti")
+autoplay = &"SplashAnimation"
+
+[connection signal="animation_finished" from="SplashScreen/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

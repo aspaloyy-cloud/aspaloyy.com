@@ -1,0 +1,605 @@
+[gd_scene format=3 uid="uid://2bx0vdutlij"]
+
+[ext_resource type="Script" uid="uid://cn7ql66a0nc0n" path="res://panel.gd" id="1_cqjrg"]
+[ext_resource type="Texture2D" uid="uid://eqewfdrvcgqr" path="res://assets/Home.png" id="1_i26rj"]
+[ext_resource type="Script" uid="uid://b6w30s2vqhw2m" path="res://scroll_container.gd" id="1_qie43"]
+[ext_resource type="Texture2D" uid="uid://bj4grdnuvs4k6" path="res://assets/Home-Pressed.png" id="2_7r1g0"]
+[ext_resource type="FontFile" uid="uid://crorjagqoculp" path="res://fonts/zero-cool/ZeroCool.otf" id="2_61cf8"]
+[ext_resource type="Texture2D" uid="uid://cj6lc3emcylwh" path="res://assets/Glossary.png" id="2_eiy7p"]
+[ext_resource type="Texture2D" uid="uid://dcib7kmurh3ix" path="res://assets/Glossary-Pressed.png" id="2_qoqlk"]
+[ext_resource type="StyleBox" uid="uid://btelg01uorvpd" path="res://styles/panel-bg-style.tres" id="3_31qfy"]
+[ext_resource type="Texture2D" uid="uid://c5qlrkvhl362b" path="res://assets/Statistic.png" id="3_h7a2f"]
+[ext_resource type="Texture2D" uid="uid://bx3nucve6vq40" path="res://assets/Rating.png" id="6_afec1"]
+[ext_resource type="Texture2D" uid="uid://dwe0eysqwxwv2" path="res://assets/Statistic-Pressed.png" id="6_cqjrg"]
+[ext_resource type="Texture2D" uid="uid://do80huhfeoqv6" path="res://assets/BG-Card-Engraving.png" id="6_rnncn"]
+[ext_resource type="Texture2D" uid="uid://cd73i4ttkq7jc" path="res://assets/Rating-Pressed.png" id="7_31qfy"]
+[ext_resource type="Texture2D" uid="uid://cbxmfqqn1smeb" path="res://assets/Icon.png" id="8_fimr5"]
+[ext_resource type="Texture2D" uid="uid://l11vi12k2gmi" path="res://assets/Icon-Pressed.png" id="9_u7cqb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iht1c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2j2di"]
+bg_color = Color(0.19215687, 0.19215687, 0.35686275, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wgxnn"]
+bg_color = Color(0, 0.46356326, 0.7127754, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33x8s"]
+bg_color = Color(0.8043336, 0.53598976, 0.25591382, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rnncn"]
+bg_color = Color(0.63726014, 0.4124041, 0.17109412, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67ktq"]
+bg_color = Color(0.7378515, 0.48448223, 0.21556556, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.17254902, 0.14117648, 0.1254902, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_q8wn2"]
+
+[sub_resource type="Animation" id="Animation_kjwba"]
+resource_name = "Intro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Nav-Bar:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Vector2(0, 80), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Vector2(0, -20), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.4),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Vector2(0, -20), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 0.3),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Grid:offset_transform_position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Vector2(0, -20), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Grid:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/ColorRect3:offset_transform_position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.2, 0.5),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Vector2(0, -20), Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/ColorRect3:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.2, 0.4),
+"transitions": PackedFloat32Array(0.5, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cqjrg"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Nav-Bar:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 60), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer:offset_transform_position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Grid:offset_transform_position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Grid:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/ColorRect3:offset_transform_position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/ColorRect3:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i26rj"]
+_data = {
+&"Intro": SubResource("Animation_kjwba"),
+&"RESET": SubResource("Animation_cqjrg")
+}
+
+[node name="MainMenu" type="Control" unique_id=1051168525]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BGColor" type="ColorRect" parent="." unique_id=647355452]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.101960786, 0.08627451, 0.07450981, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1645748781]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1460996697]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+script = ExtResource("1_qie43")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ScrollContainer" unique_id=1479426668]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" unique_id=752390637]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1023941922]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_stretch_ratio = 20.0
+offset_transform_enabled = true
+
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1164921722]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+size_flags_stretch_ratio = 20.0
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.7695966, 0.6637645, 0.6094677, 1)
+theme_override_fonts/font = ExtResource("2_61cf8")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxFlat_iht1c")
+text = "Привет, Асман"
+vertical_alignment = 1
+
+[node name="Profile-Button" type="TextureButton" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=65666745]
+layout_mode = 2
+size_flags_horizontal = 10
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+offset_transform_pivot = Vector2(64, 0)
+offset_transform_visual_only = false
+texture_normal = ExtResource("8_fimr5")
+texture_pressed = ExtResource("9_u7cqb")
+stretch_mode = 3
+
+[node name="PanelContainer" type="HFlowContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1333252868]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+
+[node name="ColorRect" type="PanelContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=196876353]
+custom_minimum_size = Vector2(181, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 20.0
+offset_transform_enabled = true
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_31qfy")
+
+[node name="Control" type="Control" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer/ColorRect" unique_id=705970366]
+clip_contents = true
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer/ColorRect/Control" unique_id=81849727]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -141.0
+offset_top = -70.0
+offset_bottom = 70.0
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(50, 0)
+offset_transform_scale = Vector2(1.5, 1.5)
+offset_transform_visual_only = false
+texture = ExtResource("6_rnncn")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer/ColorRect" unique_id=1532960196]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer/ColorRect/MarginContainer" unique_id=467762138]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=2105720971]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76862746, 0.6627451, 0.60784316, 1)
+theme_override_fonts/font = ExtResource("2_61cf8")
+theme_override_font_sizes/font_size = 20
+text = "Быстрые тесты"
+
+[node name="Label2" type="Label" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=1562913506]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66162944, 0.6616294, 0.6616294, 1)
+text = "белеберда"
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=978946756]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+theme_override_styles/background = SubResource("StyleBoxFlat_2j2di")
+theme_override_styles/fill = SubResource("StyleBoxFlat_wgxnn")
+value = 50.0
+
+[node name="Button" type="Button" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer/ColorRect/MarginContainer/VBoxContainer" unique_id=1224772917]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 10
+mouse_filter = 1
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_33x8s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rnncn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_67ktq")
+text = "Продолжить"
+
+[node name="ColorRect2" type="PanelContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=1408064027]
+custom_minimum_size = Vector2(181, 130)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 20.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_31qfy")
+
+[node name="ColorRect3" type="PanelContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1046906692]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+offset_transform_enabled = true
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_31qfy")
+
+[node name="Grid" type="HFlowContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2040178465]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 20.0
+offset_transform_enabled = true
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+last_wrap_alignment = 3
+
+[node name="ColorRect" type="PanelContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Grid" unique_id=957666104]
+custom_minimum_size = Vector2(362, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 20.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_31qfy")
+
+[node name="ColorRect2" type="PanelContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Grid" unique_id=955176021]
+custom_minimum_size = Vector2(362, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 20.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_31qfy")
+
+[node name="ColorRect3" type="PanelContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Grid" unique_id=286414265]
+custom_minimum_size = Vector2(362, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 20.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_31qfy")
+
+[node name="ColorRect4" type="PanelContainer" parent="VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Grid" unique_id=688846593]
+custom_minimum_size = Vector2(362, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 20.0
+mouse_filter = 1
+theme_override_styles/panel = ExtResource("3_31qfy")
+
+[node name="Nav-Bar" type="Panel" parent="VBoxContainer" unique_id=81958693]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 60)
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+script = ExtResource("1_cqjrg")
+
+[node name="IndicatorLine" type="ColorRect" parent="VBoxContainer/Nav-Bar" unique_id=336537351]
+custom_minimum_size = Vector2(80, 5)
+layout_mode = 1
+offset_right = 80.0
+offset_bottom = 5.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.9019608, 0.6313726, 0.36078432, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Nav-Bar" unique_id=1806797844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="Home-Button" type="TextureButton" parent="VBoxContainer/Nav-Bar/HBoxContainer" unique_id=646047080]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_q8wn2")
+texture_normal = ExtResource("1_i26rj")
+texture_pressed = ExtResource("2_7r1g0")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Glossary-Button" type="TextureButton" parent="VBoxContainer/Nav-Bar/HBoxContainer" unique_id=835844775]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_q8wn2")
+texture_normal = ExtResource("2_eiy7p")
+texture_pressed = ExtResource("2_qoqlk")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Rating-Button" type="TextureButton" parent="VBoxContainer/Nav-Bar/HBoxContainer" unique_id=1232520031]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_q8wn2")
+texture_normal = ExtResource("6_afec1")
+texture_pressed = ExtResource("7_31qfy")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Statistic-Button" type="TextureButton" parent="VBoxContainer/Nav-Bar/HBoxContainer" unique_id=1571217207]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_q8wn2")
+texture_normal = ExtResource("3_h7a2f")
+texture_pressed = ExtResource("6_cqjrg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Profile-Button" type="TextureButton" parent="VBoxContainer/Nav-Bar/HBoxContainer" unique_id=1364984157]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+toggle_mode = true
+button_group = SubResource("ButtonGroup_q8wn2")
+texture_normal = ExtResource("8_fimr5")
+texture_pressed = ExtResource("9_u7cqb")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=81234428]
+libraries/ = SubResource("AnimationLibrary_i26rj")
+autoplay = &"Intro"

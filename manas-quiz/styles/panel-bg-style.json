@@ -1,0 +1,32 @@
+{
+  "source": "panel-bg-style.tres",
+  "header": {},
+  "resource": {
+    "properties": {
+      "bg_color": {
+        "$type": "Color",
+        "r": 0.25882354,
+        "g": 0.20784314,
+        "b": 0.18039216,
+        "a": 1
+      },
+      "corner_radius_top_left": 20,
+      "corner_radius_top_right": 20,
+      "corner_radius_bottom_right": 20,
+      "corner_radius_bottom_left": 20
+    },
+    "raw_properties": {
+      "bg_color": "Color(0.25882354, 0.20784314, 0.18039216, 1)",
+      "corner_radius_top_left": "20",
+      "corner_radius_top_right": "20",
+      "corner_radius_bottom_right": "20",
+      "corner_radius_bottom_left": "20"
+    }
+  },
+  "external_resources": [],
+  "sub_resources": [],
+  "nodes": [],
+  "connections": [],
+  "root": null,
+  "animation_libraries": {}
+}
