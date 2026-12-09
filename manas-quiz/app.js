@@ -1,4 +1,4 @@
-const APP_VERSION = '20261209-12';
+const APP_VERSION = '20261209-13';
 const LANGUAGE_KEY = 'manas-quiz-language';
 const USER_KEY = 'manas-quiz-user';
 const SPLASH_SEEN_KEY = 'manas-quiz-splash-seen';
@@ -120,6 +120,7 @@ function tr(text) {
   return value;
 }
 function uiLocale() { return currentLanguage === 'ky' ? 'ky-KG' : 'ru-RU'; }
+function languageDisplayCode() { return currentLanguage === 'ky' ? 'KG' : 'RU'; }
 function switchLanguage() { setLanguage(currentLanguage === 'ky' ? 'ru' : 'ky'); }
 function languageIcon() {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -132,13 +133,13 @@ function languageIcon() {
 }
 function makeLanguageToggle(extraClass = '') {
   const button = makeElement('button', `language-toggle ${extraClass}`.trim());
-  button.type = 'button'; button.append(languageIcon(), makeElement('span', 'language-code', currentLanguage.toUpperCase()));
+  button.type = 'button'; button.append(languageIcon(), makeElement('span', 'language-code', languageDisplayCode()));
   button.setAttribute('aria-label', tr(currentLanguage === 'ky' ? 'Переключить язык на русский' : 'Переключить язык на кыргызский'));
   button.title = button.getAttribute('aria-label'); button.addEventListener('click', switchLanguage); return button;
 }
 function updateLanguageToggle(button) {
   if (!button) return;
-  const code = button.querySelector('.language-code'); if (code) code.textContent = currentLanguage.toUpperCase();
+  const code = button.querySelector('.language-code'); if (code) code.textContent = languageDisplayCode();
   const label = currentLanguage === 'ky' ? 'Переключить язык на русский' : 'Переключить язык на кыргызский';
   button.setAttribute('aria-label', tr(label)); button.title = tr(label);
 }
