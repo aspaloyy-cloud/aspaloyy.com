@@ -31,6 +31,27 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .godot-animation-player{display:none!important}
 #splash-host{position:fixed;z-index:50;inset:0;background:#1a1613}
 #splash-host[hidden]{display:none}
+.first-run-screen{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));background:#1a1613;color:#eee2d9}
+.first-run-panel{position:relative;isolation:isolate;overflow:hidden;width:min(100%,500px);padding:clamp(24px,6vw,40px);border:1px solid rgba(196,169,155,.14);border-radius:24px;background:#30251f;box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.first-run-panel:after{position:absolute;z-index:0;inset:0 0 0 auto;width:min(48%,240px);content:"";background:url("./assets/BG-Card-Engraving.png") right center/auto 112% no-repeat;opacity:.13;mask-image:linear-gradient(to right,transparent,#000 56%);-webkit-mask-image:linear-gradient(to right,transparent,#000 56%);pointer-events:none}
+.first-run-panel>*{position:relative;z-index:1}
+.first-run-language{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:42px}
+.first-run-language-heading{display:flex;align-items:center;gap:9px;color:#bca397;font-size:13px}
+.first-run-language-icon{display:block;width:22px;height:22px;fill:none;stroke:#e6a15c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.first-run-language-choices{display:flex;gap:6px;padding:4px;border:1px solid #59483d;border-radius:12px;background:#1a1613}
+.first-run-language-choice{min-height:34px;padding:6px 11px;border:0;border-radius:8px;background:transparent;color:#bca397;font-size:12px;cursor:pointer}
+.first-run-language-choice.is-selected{background:#42352e;color:#f0b477}
+.first-run-language-choice:focus-visible,.first-run-submit:focus-visible,.first-run-input:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
+.first-run-title{margin:0;color:#c4a99b;font:clamp(28px,6vw,36px)/1.15 ZeroCool,Georgia,serif}
+.first-run-prompt{margin:12px 0 24px;color:#eee2d9;font-size:16px}
+.first-run-form{display:grid;gap:10px}
+.first-run-label{color:#c4a99b;font-size:13px}
+.first-run-input{width:100%;height:52px;padding:0 15px;border:1px solid #70594a;border-radius:13px;background:#1a1613;color:#eee2d9;font:16px system-ui,-apple-system,"Segoe UI",sans-serif}
+.first-run-input::placeholder{color:#856b5b}
+.first-run-note{margin:2px 0 12px;color:#aa8878;font-size:12px;line-height:1.5}
+.first-run-submit{min-height:52px;padding:12px 18px;border:0;border-radius:14px;background:#ce8941;color:#17110c;font:600 15px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:background-color .18s ease,transform .18s ease}
+.first-run-submit:hover{background:#e6a15c;transform:translateY(-1px)}
+.first-run-submit:disabled{opacity:.6;cursor:wait;transform:none}
 .quiz-screen{position:fixed;z-index:40;inset:0;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:#1a1613;color:#eee2d9;overscroll-behavior:contain}
 .quiz-screen[hidden]{display:none}
 .quiz-top{display:flex;align-items:center;gap:12px;height:60px;font:16px ZeroCool,Georgia,serif}
@@ -97,11 +118,12 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 [hidden]{display:none!important}
 .godot-HFlowContainer[data-godot-name="PanelContainer"]>.godot-PanelContainer:not([hidden]){flex:none;max-width:none}
 .home-dashboard{
-  align-self:center;flex:1 0 auto;width:min(1120px,100%);min-height:100%;
+  align-self:center;flex:1 0 auto;width:min(1680px,100%);min-height:100%;
   display:flex;flex-direction:column;gap:clamp(22px,3vw,32px);
   margin-inline:auto;padding:clamp(20px,3vw,36px) clamp(16px,3.2vw,38px) 40px;color:#eee2d9
 }
 .home-header{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
+.home-header-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
 .home-identity{min-width:0}
 .home-kicker,.section-eyebrow{margin:0 0 8px;color:#aa8878;font:12px/1.3 ZeroCool,Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
 .home-title{margin:0;color:#c4a99b;font:clamp(26px,3vw,34px)/1.2 ZeroCool,Georgia,serif;text-transform:uppercase}
@@ -157,7 +179,15 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .method-mark{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#42352e;color:#e6a15c;font-size:20px}
 .method-copy h2{margin:0 0 5px;color:#c4a99b;font:16px/1.3 ZeroCool,Georgia,serif}
 .method-copy p{max-width:760px;margin:0;color:#bca397;font-size:13px;line-height:1.55}
-.app-tab-view{align-self:center;display:flex;flex:1 0 auto;flex-direction:column;gap:16px;width:min(1040px,100%);min-height:100%;margin-inline:auto;padding:clamp(20px,3vw,36px) clamp(16px,3.2vw,38px) 40px;color:#eee2d9}
+.app-tab-view{align-self:center;display:flex;flex:1 0 auto;flex-direction:column;gap:16px;width:min(1680px,100%);min-height:100%;margin-inline:auto;padding:clamp(20px,3vw,36px) clamp(16px,3.2vw,38px) 40px;color:#eee2d9}
+.view-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.view-heading-copy{display:grid;gap:9px;min-width:0}
+.view-heading-copy .app-view-description{margin:0}
+.language-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 54px;width:54px;height:44px;padding:0 7px;border:1px solid rgba(196,169,155,.28);border-radius:12px;background:#30251f;color:#c4a99b;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.language-toggle:hover{border-color:#856b5b;background:#42352e;color:#f0b477}
+.language-toggle:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
+.language-toggle svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.language-code{font:10px/1 system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;letter-spacing:.04em}
 .app-view-title{margin:0;color:#c4a99b;font:clamp(26px,3vw,34px)/1.2 ZeroCool,Georgia,serif}
 .app-view-description{margin:-8px 0 4px;color:#bca397;font-size:14px;line-height:1.55}
 .app-view-count{margin:0;color:#bca397;font-size:13px}
@@ -227,6 +257,7 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 #quizModeLabel{color:#c4a99b;font:13px/1.2 ZeroCool,Georgia,serif}
 #quizCounter{margin-right:0}
 #quizScore{white-space:nowrap}
+.quiz-language-toggle{flex-basis:52px;width:52px;height:42px;border-color:transparent;background:#30251f}
 .answer-feedback{line-height:1.55}
 @media(max-width:850px){
   .home-overview{grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr)}
@@ -234,9 +265,16 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
   .app-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:680px){
+  .first-run-screen{padding-inline:16px}
+  .first-run-panel{padding:24px 20px;border-radius:20px}
+  .first-run-language{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:34px}
+  .first-run-language-choices{width:100%}
+  .first-run-language-choice{flex:1}
   .home-dashboard{gap:22px;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px))}
   .home-header{min-height:58px}
   .home-profile-button{flex-basis:48px;width:48px;height:48px}
+  .home-header-actions{gap:6px}
+  .language-toggle{flex-basis:50px;width:50px}
   .home-overview{grid-template-columns:minmax(0,1fr)}
   .daily-card{min-height:0;padding:20px}
   .learning-snapshot{padding:20px}

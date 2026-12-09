@@ -1,7 +1,7 @@
-const VERSION = '20261209-10';
+const VERSION = '20261209-12';
 const CACHE = `manas-quiz-native-${VERSION}`;
 const ASSETS = [
-  './', './index.html', './app.js', './style.css', './questions.json', './manifest.webmanifest',
+  './', './index.html', './app.js', './style.css', './questions.json', './question-distractors.json', './question-answer-overrides.json', './manifest.webmanifest',
   './scenes/main-menu.json', './scenes/splash-screen.json', './styles/panel-bg-style.json',
   './icon-180.png', './icon-512.png', './assets/Aspalloy LLC logo.png', './assets/BG-Card-Engraving.png',
   './assets/Home.png', './assets/Home-Pressed.png', './assets/Glossary.png', './assets/Glossary-Pressed.png',
