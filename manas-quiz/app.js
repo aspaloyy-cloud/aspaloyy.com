@@ -1,4 +1,4 @@
-const APP_VERSION = '20261209-9';
+const APP_VERSION = '20261209-10';
 const versionedUrl = (path) => {
   const url = new URL(path, location.href);
   url.searchParams.set('v', APP_VERSION);
@@ -90,7 +90,7 @@ class GodotSceneRenderer {
       image.dataset.pressedSrc = assetPath(pressed?.path || normal?.path);
       el.append(image);
       const label = String(node.name || '').replace(/-Button$/, '');
-      const labels = { Home: 'Главная', Glossary: 'Глоссарий', Rating: 'Рейтинг', Statistic: 'Статистика', Profile: 'Профиль' };
+      const labels = { Home: 'Главная', Glossary: 'Библиотека', Rating: 'Достижения', Statistic: 'Статистика', Profile: 'Профиль' };
       el.setAttribute('aria-label', labels[label] || label.replace('-', ' '));
       return el;
     }
@@ -326,10 +326,7 @@ class GodotSceneRenderer {
         window.dispatchEvent(new CustomEvent('manas-tab-change',{detail:'Profile'}));
       });
     }
-    if (node.type === 'Button' && node.properties?.text === 'Продолжить') {
-      element.id = 'godot-continue';
-      element.addEventListener('click', () => window.dispatchEvent(new Event('manas-start-quiz')));
-    }
+
   }
 
   selectTab(selected) {
@@ -427,11 +424,23 @@ function animationDuration(animation) {
   return Math.max(0, ...(animation.tracks || []).flatMap(track => track.keys?.times?.values || []));
 }
 
+const DAILY_GOAL_DEFAULT = 10;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const REVIEW_INTERVAL_DAYS = [1, 3, 7, 14, 30];
+const MODE_LABELS = {
+  daily: 'План на сегодня',
+  quick: 'Короткий раунд',
+  new: 'Новые вопросы',
+  review: 'Повторение',
+  marathon: 'Вся база',
+};
 let currentRenderer;
+let currentTab = 'Home';
 let questionBank = [];
 let questionBankReady = false;
 let questionBankError = false;
 let quizRound = [];
+let quizMode = 'daily';
 let questionIndex = 0;
 let correctCount = 0;
 let locked = false;
@@ -439,16 +448,52 @@ let selectedAnswer = null;
 let quizOptions = [];
 let memoryProgress = {};
 
+function dayKey(date = new Date()) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+}
+function russianPlural(value, one, few, many) {
+  const number = Math.abs(Number(value)) % 100;
+  const last = number % 10;
+  if (number > 10 && number < 20) return many;
+  if (last > 1 && last < 5) return few;
+  if (last === 1) return one;
+  return many;
+}
+function questionWord(value) {
+  return russianPlural(value, 'вопрос', 'вопроса', 'вопросов');
+}
 function readProgress() {
-  let progress=memoryProgress;
-  try { const value=JSON.parse(localStorage.getItem('manas-quiz-progress')||'null');if(value&&typeof value==='object')progress=value; }
-  catch { /* Keep this tab playable when browser storage is unavailable. */ }
-  if(!progress.roundSessions||typeof progress.roundSessions!=='object')progress.roundSessions={};
-  if(validSession(progress.session))progress.roundSessions[String(progress.session.round.length)]??=progress.session;
-  memoryProgress=progress;
+  let progress = memoryProgress;
+  try {
+    const value = JSON.parse(localStorage.getItem('manas-quiz-progress') || 'null');
+    if (value && typeof value === 'object') progress = value;
+  } catch { /* Keep this tab playable when browser storage is unavailable. */ }
+  if (!progress.roundSessions || typeof progress.roundSessions !== 'object') progress.roundSessions = {};
+  if (!progress.questionProgress || typeof progress.questionProgress !== 'object') progress.questionProgress = {};
+  if (!progress.dailyActivity || typeof progress.dailyActivity !== 'object') progress.dailyActivity = {};
+  if (!Array.isArray(progress.bookmarks)) progress.bookmarks = [];
+  if (![5, 10, 15].includes(Number(progress.dailyGoal))) progress.dailyGoal = DAILY_GOAL_DEFAULT;
+  const legacy = validSession(progress.session) ? progress.session : null;
+  if (legacy) {
+    const inferred = legacy.mode || (legacy.round.length === 10 ? 'quick' : legacy.round.length === 160 ? 'marathon' : 'quick');
+    legacy.mode = inferred;
+    progress.roundSessions[inferred] ||= legacy;
+  }
+  for (const [key, value] of Object.entries(progress.roundSessions)) {
+    if (!validSession(value)) continue;
+    const inferred = key === '10' ? 'quick' : key === '160' ? 'marathon' : key === '20' ? 'quick' : key;
+    if (inferred !== key && !progress.roundSessions[inferred]) {
+      value.mode = inferred;
+      progress.roundSessions[inferred] = value;
+    }
+  }
+  memoryProgress = progress;
   return progress;
 }
-function writeProgress(progress) { memoryProgress=progress;try { localStorage.setItem('manas-quiz-progress', JSON.stringify(progress)); } catch { /* The quiz remains playable without persistence. */ } }
+function writeProgress(progress) {
+  memoryProgress = progress;
+  try { localStorage.setItem('manas-quiz-progress', JSON.stringify(progress)); } catch { /* Playable without persistence. */ }
+}
 function validSession(session) {
   const options = session?.options;
   const currentAnswer = session?.round?.[session?.index]?.answer;
@@ -459,146 +504,305 @@ function validSession(session) {
     Number.isInteger(session.correct) && session.correct >= 0 && session.correct <= session.index + (typeof session.selectedAnswer === 'string' ? 1 : 0) &&
     validOptions && (session.selectedAnswer === null || options.includes(session.selectedAnswer));
 }
-function activeSession(progress = readProgress()) { return validSession(progress.session) ? progress.session : null; }
-function roundSession(size,progress=readProgress()) {
-  const saved=progress.roundSessions?.[String(size)];
-  if(validSession(saved))return saved;
-  const current=activeSession(progress);
-  return current?.round.length===Number(size)?current:null;
+function roundSession(mode, progress = readProgress()) {
+  const saved = progress.roundSessions?.[mode];
+  if (validSession(saved)) return saved;
+  const current = progress.session;
+  return validSession(current) && (current.mode === mode || (!current.mode && mode === 'quick')) ? current : null;
+}
+function latestSession(progress = readProgress()) {
+  const sessions = Object.entries(progress.roundSessions || {})
+    .filter(([, session]) => validSession(session))
+    .sort((a, b) => Number(b[1].updatedAt) - Number(a[1].updatedAt));
+  if (validSession(progress.session)) return progress.session;
+  return sessions[0]?.[1] || null;
+}function questionRecord(item, progress = readProgress()) {
+  return progress.questionProgress[item.question] || {};
+}
+function unseenQuestions(progress = readProgress()) {
+  return questionBank.filter(item => !questionRecord(item, progress).seen);
+}
+function dueQuestions(progress = readProgress(), now = Date.now()) {
+  return questionBank.filter(item => {
+    const record = questionRecord(item, progress);
+    return record.seen && Number(record.dueAt) <= now;
+  }).sort((a, b) => Number(questionRecord(a, progress).dueAt) - Number(questionRecord(b, progress).dueAt));
+}
+function errorQuestions(progress = readProgress()) {
+  return questionBank.filter(item => questionRecord(item, progress).lastCorrect === false);
+}
+function reviewQuestions(progress = readProgress()) {
+  const included = new Set();
+  return [...dueQuestions(progress), ...errorQuestions(progress)].filter(item => {
+    if (included.has(item.question)) return false;
+    included.add(item.question);
+    return true;
+  });
+}
+function uniqueQuestions(items) {
+  const seen = new Set();
+  return items.filter(item => {
+    if (seen.has(item.question)) return false;
+    seen.add(item.question);
+    return true;
+  });
+}
+function buildRound(mode, progress = readProgress()) {
+  const all = [...questionBank];
+  const unseen = shuffle(unseenQuestions(progress));
+  const due = dueQuestions(progress);
+  const reviews = reviewQuestions(progress);
+  const weak = all.filter(item => questionRecord(item, progress).seen)
+    .sort((a, b) => (Number(questionRecord(a, progress).mastery) - Number(questionRecord(b, progress).mastery)) ||
+      (Number(questionRecord(a, progress).dueAt) - Number(questionRecord(b, progress).dueAt)));
+  let pool;
+  if (mode === 'new') pool = unseen;
+  else if (mode === 'review') pool = shuffle(reviews);
+  else if (mode === 'marathon') pool = shuffle(all);
+  else if (mode === 'quick') pool = shuffle(all);
+  else pool = uniqueQuestions([...due, ...unseen, ...shuffle(weak), ...shuffle(all)]);
+  const goal = Number(progress.dailyGoal) || DAILY_GOAL_DEFAULT;
+  const size = mode === 'marathon' ? pool.length : mode === 'quick' ? Math.min(10, pool.length) : Math.min(goal, pool.length);
+  return pool.slice(0, size);
+}
+function todayActivity(progress = readProgress()) {
+  const key = dayKey();
+  if (!progress.dailyActivity[key]) progress.dailyActivity[key] = { answered: 0, correct: 0, sessions: 0 };
+  return progress.dailyActivity[key];
+}
+function completedStreak(progress = readProgress()) {
+  const goal = Number(progress.dailyGoal) || DAILY_GOAL_DEFAULT;
+  let cursor = new Date();
+  if ((Number(progress.dailyActivity[dayKey(cursor)]?.answered) || 0) < goal) cursor.setDate(cursor.getDate() - 1);
+  let streak = 0;
+  while ((Number(progress.dailyActivity[dayKey(cursor)]?.answered) || 0) >= goal) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+function bestStreak(progress = readProgress()) {
+  const goal = Number(progress.dailyGoal) || DAILY_GOAL_DEFAULT;
+  const dates = Object.keys(progress.dailyActivity).filter(key => Number(progress.dailyActivity[key]?.answered) >= goal).sort();
+  let best = 0, run = 0, previous = null;
+  for (const key of dates) {
+    const date = new Date(key + 'T12:00:00');
+    const expected = previous ? new Date(previous + 'T12:00:00') : null;
+    if (expected && Math.round((date - expected) / DAY_MS) === 1) run++;
+    else run = 1;
+    best = Math.max(best, run);
+    previous = key;
+  }
+  return best;
+}
+function masteryCount(progress = readProgress()) {
+  return Object.values(progress.questionProgress).filter(record => Number(record.mastery) >= 3).length;
 }
 function updateHomeProgress() {
-  const progress = readProgress(), session = roundSession(10,progress);
-  const answered = session ? Math.min(session.index + (typeof session.selectedAnswer === 'string' ? 1 : 0), session.round.length) : 0;
-  const total = session?.round.length || 0;
-  const percent = total ? Math.round(answered / total * 100) : 0;
-  const bar = document.querySelector('#scene-host .godot-ProgressBar');
-  if (bar) {
-    const fill = bar.querySelector('.progress-fill'), text = bar.querySelector('.progress-text');
-    if (fill) fill.style.width = `${percent}%`;
-    if (text) text.textContent = `${percent}%`;
-    bar.setAttribute('aria-valuenow', String(percent));
-  }
-  const subtitle = document.querySelector('#scene-host [data-godot-name="Label2"]');
-  if (subtitle) subtitle.textContent = session ? `Отвечено ${answered} из ${total}` : !questionBankReady ? questionBankError ? 'Не удалось загрузить вопросы' : 'Загрузка вопросов…' : questionBank.length ? `${questionBank.length} вопросов · 10 в тесте` : 'Вопросы пока недоступны';
-  const continueButton = document.querySelector('#scene-host #godot-continue');
-  if (continueButton) {
-    continueButton.textContent = session ? 'Продолжить тест' : !questionBankReady ? questionBankError ? 'Повторить загрузку' : 'Загрузка…' : questionBank.length ? 'Начать тест' : 'Вопросы недоступны';
-    continueButton.disabled = !questionBankReady || questionBank.length === 0;
-    if(questionBankError)continueButton.disabled=false;
-  }
-  document.querySelectorAll('#scene-host [data-round-size]').forEach(button=>{
-    const size=Number(button.dataset.roundSize),saved=roundSession(size,progress);
-    const done=saved?Math.min(saved.index+(typeof saved.selectedAnswer==='string'?1:0),saved.round.length):0;
-    button.textContent=saved?`Улантуу · ${done}/${saved.round.length} →`:button.dataset.startLabel;
-  });
+  const scroll = currentRenderer?.nodeElements.get('VBoxContainer/ScrollContainer');
+  const quizScreen = document.querySelector('#quizScreen');
+  if (!scroll || !scroll.querySelector(':scope > .home-dashboard')) return;
+  if (currentTab === 'Home' && quizScreen?.hidden) renderHomeDashboard();
+  else refreshHomeDashboard();
 }
 function saveSession() {
   if (!quizRound.length) return;
   const progress = readProgress();
-  const session={ round: quizRound, index: questionIndex, correct: correctCount, selectedAnswer, options: quizOptions };
-  progress.roundSessions[String(quizRound.length)]=session;
-  progress.session=session;
-  progress.lastRoundSize=quizRound.length;
+  const session = { mode: quizMode, round: quizRound, index: questionIndex, correct: correctCount, selectedAnswer, options: quizOptions, updatedAt: Date.now() };
+  progress.roundSessions[quizMode] = session;
+  progress.session = session;
+  progress.lastMode = quizMode;
   writeProgress(progress);
   updateHomeProgress();
 }
 function saveProgress(roundSize, score) {
   const progress = readProgress();
-  progress.rounds = (progress.rounds || 0) + 1;
-  progress.total = (progress.total || 0) + roundSize;
-  progress.correct = (progress.correct || 0) + score;
+  progress.rounds = (Number(progress.rounds) || 0) + 1;
+  progress.total = (Number(progress.total) || 0) + roundSize;
+  progress.correct = (Number(progress.correct) || 0) + score;
   const percent = Math.round(score / roundSize * 100);
-  progress.best = Math.max(progress.best || 0, percent);
-  progress.attempts = [{ score, total: roundSize, percent, completedAt: new Date().toISOString() }, ...(Array.isArray(progress.attempts) ? progress.attempts : [])].slice(0,30);
-  delete progress.roundSessions[String(roundSize)];
-  if(Number(progress.lastRoundSize)===roundSize){
-    const remaining=Object.keys(progress.roundSessions).at(-1);
-    progress.lastRoundSize=remaining?Number(remaining):null;
-  }
-  progress.session=progress.lastRoundSize?progress.roundSessions[String(progress.lastRoundSize)]||null:null;
+  progress.best = Math.max(Number(progress.best) || 0, percent);
+  progress.attempts = [{ mode: quizMode, score, total: roundSize, percent, completedAt: new Date().toISOString() },
+    ...(Array.isArray(progress.attempts) ? progress.attempts : [])].slice(0, 50);
+  delete progress.roundSessions[quizMode];
+  progress.session = null;
+  progress.lastCompletedMode = quizMode;
+  const activity = todayActivity(progress);
+  activity.sessions = (Number(activity.sessions) || 0) + 1;
   writeProgress(progress);
   updateHomeProgress();
 }
-function shuffle(items) { for (let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items; }
-
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+function recordAnswer(item, isCorrect) {
+  const progress = readProgress();
+  const now = Date.now();
+  const record = progress.questionProgress[item.question] || { seen: false, mastery: 0, asked: 0, correct: 0, wrong: 0 };
+  const canAdvance = !record.seen || !Number(record.dueAt) || Number(record.dueAt) <= now || record.lastCorrect === false;
+  record.seen = true;
+  record.asked = (Number(record.asked) || 0) + 1;
+  record.lastAnsweredAt = now;
+  record.lastCorrect = isCorrect;
+  if (isCorrect) {
+    record.correct = (Number(record.correct) || 0) + 1;
+    const level = Number(record.mastery) || 0;
+    if (canAdvance) {
+      record.mastery = Math.min(REVIEW_INTERVAL_DAYS.length, level + 1);
+      record.intervalDays = REVIEW_INTERVAL_DAYS[record.mastery - 1];
+      record.dueAt = now + record.intervalDays * DAY_MS;
+    } else record.intervalDays = REVIEW_INTERVAL_DAYS[Math.max(0, level - 1)] || 1;
+  } else {
+    record.wrong = (Number(record.wrong) || 0) + 1;
+    record.mastery = 0;
+    record.intervalDays = 0;
+    record.dueAt = now + 15 * 60 * 1000;
+  }
+  progress.questionProgress[item.question] = record;
+  const activity = todayActivity(progress);
+  activity.answered = (Number(activity.answered) || 0) + 1;
+  if (isCorrect) activity.correct = (Number(activity.correct) || 0) + 1;
+  writeProgress(progress);
+  return record;
+}
 function renderQuestion() {
-  const item=quizRound[questionIndex];
+  const item = quizRound[questionIndex];
   if (!Array.isArray(quizOptions) || !quizOptions.includes(item.answer)) {
     const distractors = [...new Set(questionBank.map(question => question.answer).filter(answer => answer && answer !== item.answer))];
-    quizOptions = shuffle([item.answer, ...shuffle(distractors).slice(0,3)]);
+    quizOptions = shuffle([item.answer, ...shuffle(distractors).slice(0, 3)]);
   }
   locked = typeof selectedAnswer === 'string';
-  document.querySelector('#quizCounter').textContent=`СУРОО ${questionIndex+1} / ${quizRound.length}`;
-  document.querySelector('#quizScore').textContent=`${correctCount} туура`;
-  document.querySelector('#quizProgress').style.width=`${(questionIndex+(locked?1:0))/quizRound.length*100}%`;
-  document.querySelector('#question').textContent=item.question;
-  const answers=document.querySelector('#answers');answers.replaceChildren();
-  quizOptions.forEach((answer,index)=>{
-    const button=document.createElement('button');button.type='button';button.className='answer-option';
-    const key=document.createElement('span');key.className='answer-key';key.textContent=String.fromCharCode(65+index);
-    const text=document.createElement('span');text.textContent=answer;button.append(key,text);
+  document.querySelector('#quizModeLabel').textContent = MODE_LABELS[quizMode] || MODE_LABELS.daily;
+  document.querySelector('#quizCounter').textContent = 'СУРОО ' + (questionIndex + 1) + ' / ' + quizRound.length;
+  document.querySelector('#quizScore').textContent = correctCount + ' туура';
+  document.querySelector('#quizProgress').style.width = ((questionIndex + (locked ? 1 : 0)) / quizRound.length * 100) + '%';
+  document.querySelector('#question').textContent = item.question;
+  const answers = document.querySelector('#answers');
+  answers.replaceChildren();
+  quizOptions.forEach((answer, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'answer-option';
+    const key = document.createElement('span');
+    key.className = 'answer-key';
+    key.textContent = String.fromCharCode(65 + index);
+    const text = document.createElement('span');
+    text.textContent = answer;
+    button.append(key, text);
     if (locked) {
       button.disabled = true;
       if (answer === item.answer) button.classList.add('correct');
       if (answer === selectedAnswer && answer !== item.answer) button.classList.add('wrong');
-    } else button.addEventListener('click',()=>chooseAnswer(button,answer===item.answer,item.answer));
+    } else button.addEventListener('click', () => chooseAnswer(button, answer === item.answer, item.answer));
     answers.append(button);
   });
-  const feedback=document.querySelector('#feedback');
-  feedback.textContent=locked?(selectedAnswer===item.answer?'Туура жооп!':`Туура жооп: ${item.answer}`):'';
-  feedback.classList.toggle('show',locked);
-  const next=document.querySelector('#nextQuestion');next.hidden=!locked;
-  if (locked) next.textContent=questionIndex===quizRound.length-1?'Жыйынтыкты көрүү →':'Кийинки суроо →';
+  const feedback = document.querySelector('#feedback');
+  if (locked) {
+    const record = questionRecord(item);
+    const followUp = selectedAnswer === item.answer
+      ? 'Следующее повторение — через ' + record.intervalDays + ' дн.'
+      : 'Вопрос попадёт в очередь повторения.';
+    feedback.textContent = (selectedAnswer === item.answer ? 'Туура жооп! ' : 'Туура жооп: ' + item.answer + '. ') + followUp;
+  } else feedback.textContent = '';
+  feedback.classList.toggle('show', locked);
+  const next = document.querySelector('#nextQuestion');
+  next.hidden = !locked;
+  if (locked) next.textContent = questionIndex === quizRound.length - 1 ? 'Завершить занятие →' : 'К следующему вопросу →';
   saveSession();
 }
-
-function chooseAnswer(button,isCorrect,rightAnswer) {
-  if(locked)return;locked=true;
+function chooseAnswer(button, isCorrect, rightAnswer) {
+  if (locked) return;
+  locked = true;
   selectedAnswer = button.querySelector('span:last-child').textContent;
-  const buttons=[...document.querySelectorAll('.answer-option')];buttons.forEach(item=>item.disabled=true);
-  button.classList.add(isCorrect?'correct':'wrong');if(isCorrect)correctCount++;
-  if(!isCorrect)for(const item of buttons)if(item.textContent.trim().slice(1).trim()===rightAnswer)item.classList.add('correct');
-  const feedback=document.querySelector('#feedback');feedback.textContent=isCorrect?'Туура жооп!':`Туура жооп: ${rightAnswer}`;feedback.classList.add('show');
-  document.querySelector('#quizScore').textContent=`${correctCount} туура`;
-  document.querySelector('#quizProgress').style.width=`${(questionIndex+1)/quizRound.length*100}%`;
-  const next=document.querySelector('#nextQuestion');next.hidden=false;next.textContent=questionIndex===quizRound.length-1?'Жыйынтыкты көрүү →':'Кийинки суроо →';
+  const buttons = [...document.querySelectorAll('.answer-option')];
+  buttons.forEach(item => { item.disabled = true; });
+  button.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (isCorrect) correctCount++;
+  else for (const item of buttons) if (item.textContent.trim().slice(1).trim() === rightAnswer) item.classList.add('correct');
+  const item = quizRound[questionIndex];
+  const record = recordAnswer(item, isCorrect);
+  const feedback = document.querySelector('#feedback');
+  const schedule = isCorrect ? 'Следующее повторение — через ' + record.intervalDays + ' дн.' : 'Вопрос попадёт в очередь повторения.';
+  feedback.textContent = (isCorrect ? 'Правильно. ' : 'Правильный ответ: ' + rightAnswer + '. ') + schedule;
+  feedback.classList.add('show');
+  document.querySelector('#quizScore').textContent = correctCount + ' туура';
+  document.querySelector('#quizProgress').style.width = ((questionIndex + 1) / quizRound.length * 100) + '%';
+  const next = document.querySelector('#nextQuestion');
+  next.hidden = false;
+  next.textContent = questionIndex === quizRound.length - 1 ? 'Завершить занятие →' : 'К следующему вопросу →';
   saveSession();
 }
-
-function startQuiz(resume = true, roundSize = 10) {
-  if(!questionBank.length)return;
-  const saved = resume ? roundSize===null?activeSession():roundSession(roundSize) : null;
-  if (saved) {
-    quizRound=saved.round;questionIndex=saved.index;correctCount=saved.correct;
-    selectedAnswer=typeof saved.selectedAnswer==='string'?saved.selectedAnswer:null;
-    quizOptions=Array.isArray(saved.options)?saved.options:[];
-  } else {
-    quizRound=shuffle([...questionBank]).slice(0,Math.min(roundSize,questionBank.length));questionIndex=0;correctCount=0;
-    selectedAnswer=null;quizOptions=[];
+function startQuiz(mode = 'daily', resume = true) {
+  if (!questionBankReady) {
+    loadQuestionBank().then(() => { if (questionBankReady) startQuiz(mode, resume); });
+    return;
   }
-  document.querySelector('#quizCard').hidden=false;document.querySelector('#quizResult').hidden=true;
-  document.querySelector('#quizProgress').style.width='0%';document.querySelector('#quizScreen').hidden=false;
-  document.querySelector('#quizScreen').scrollTop=0;renderQuestion();
+  if (!questionBank.length) { showToast('База вопросов пока недоступна.'); return; }
+  quizMode = MODE_LABELS[mode] ? mode : 'daily';
+  const saved = resume ? roundSession(quizMode) : null;
+  if (saved) {
+    quizRound = saved.round;
+    questionIndex = saved.index;
+    correctCount = saved.correct;
+    selectedAnswer = typeof saved.selectedAnswer === 'string' ? saved.selectedAnswer : null;
+    quizOptions = Array.isArray(saved.options) ? saved.options : [];
+  } else {
+    quizRound = buildRound(quizMode);
+    questionIndex = 0;
+    correctCount = 0;
+    selectedAnswer = null;
+    quizOptions = [];
+  }
+  if (!quizRound.length) {
+    showToast(quizMode === 'new' ? 'Новые вопросы закончились. Запусти повторение.' : 'Сейчас нет вопросов для этого режима.');
+    return;
+  }
+  document.querySelector('#quizCard').hidden = false;
+  document.querySelector('#quizResult').hidden = true;
+  document.querySelector('#quizProgress').style.width = '0%';
+  document.querySelector('#quizScreen').hidden = false;
+  document.querySelector('#quizScreen').scrollTop = 0;
+  renderQuestion();
 }
-
 function finishQuiz() {
-  saveProgress(quizRound.length,correctCount);
-  document.querySelector('#quizCard').hidden=true;document.querySelector('#quizResult').hidden=false;
-  document.querySelector('#resultMedal').textContent=correctCount/quizRound.length>=.8?'🏆':correctCount/quizRound.length>=.5?'🥇':'📖';
-  document.querySelector('#resultTitle').textContent=correctCount/quizRound.length>=.8?'Азамат, мыкты жыйынтык!':correctCount/quizRound.length>=.5?'Жакшы аракет!':'Дагы бир жолу сынап көр!';
-  document.querySelector('#resultText').textContent=`${quizRound.length} суроодон ${correctCount} туура жооп бердиң (${Math.round(correctCount/quizRound.length*100)}%).`;
+  saveProgress(quizRound.length, correctCount);
+  document.querySelector('#quizCard').hidden = true;
+  document.querySelector('#quizResult').hidden = false;
+  document.querySelector('#resultMedal').textContent = correctCount / quizRound.length >= .8 ? '🏆' : correctCount / quizRound.length >= .5 ? '🥇' : '📖';
+  document.querySelector('#resultTitle').textContent = correctCount / quizRound.length >= .8 ? 'Мыкты жыйынтык!' : correctCount / quizRound.length >= .5 ? 'Хорошая работа!' : 'Продолжай учиться';
+  document.querySelector('#resultText').textContent = quizRound.length + ' вопросов · ' + correctCount + ' правильных · ' +
+    Math.round(correctCount / quizRound.length * 100) + '%. Сложные вопросы появятся в повторении.';
 }
-
-document.querySelector('#nextQuestion').addEventListener('click',()=>{questionIndex++;if(questionIndex>=quizRound.length)finishQuiz();else{selectedAnswer=null;quizOptions=[];renderQuestion()}});
-document.querySelector('#exitQuiz').addEventListener('click',()=>{saveSession();document.querySelector('#quizScreen').hidden=true});
-document.querySelector('#returnHome').addEventListener('click',()=>{document.querySelector('#quizScreen').hidden=true});
-document.querySelector('#playAgain').addEventListener('click',()=>startQuiz(false,quizRound.length));
-document.querySelector('#quizScreen').addEventListener('click',(event)=>{if(event.target.closest('#godot-continue'))startQuiz()});
-window.addEventListener('manas-start-quiz',()=>{
-  if(questionBankError)loadQuestionBank().then(()=>{if(questionBankReady)startQuiz(true,10)});
-  else startQuiz(true,10);
+function showToast(message) {
+  let toast = document.querySelector('.app-toast');
+  if (!toast) {
+    toast = makeElement('div', 'app-toast');
+    toast.setAttribute('role', 'status');
+    document.body.append(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+function closeQuiz() {
+  saveSession();
+  document.querySelector('#quizScreen').hidden = true;
+  showAppTab(currentTab);
+}
+document.querySelector('#nextQuestion').addEventListener('click', () => {
+  questionIndex++;
+  if (questionIndex >= quizRound.length) finishQuiz();
+  else { selectedAnswer = null; quizOptions = []; renderQuestion(); }
 });
-
+document.querySelector('#exitQuiz').addEventListener('click', closeQuiz);
+document.querySelector('#returnHome').addEventListener('click', () => { document.querySelector('#quizScreen').hidden = true; navigateToTab('Home'); });
+document.querySelector('#playAgain').addEventListener('click', () => startQuiz(quizMode, false));
+window.addEventListener('manas-start-quiz', event => startQuiz(event.detail?.mode || 'daily', true));
 function makeElement(tag, className, text) {
   const element=document.createElement(tag);
   if(className)element.className=className;
@@ -609,100 +813,499 @@ function addViewHeading(view,title,description) {
   view.append(makeElement('h1','app-view-title',title));
   if(description)view.append(makeElement('p','app-view-description',description));
 }
-function addStatCard(parent,label,value) {
-  const card=makeElement('article','app-stat-card');
-  card.append(makeElement('span','app-stat-label',label),makeElement('strong','app-stat-value',String(value)));
+function goalProgress(progress = readProgress()) {
+  const activity = progress.dailyActivity[dayKey()] || {};
+  const goal = Number(progress.dailyGoal) || DAILY_GOAL_DEFAULT;
+  const answered = Number(activity.answered) || 0;
+  return { goal, answered, percent: Math.min(100, Math.round(answered / goal * 100)) };
+}
+function modeButton(mode, title, description, countText, index) {
+  const button = makeElement('button', 'mode-card mode-card-' + mode);
+  button.type = 'button';
+  button.dataset.startMode = mode;
+  button.setAttribute('aria-label', title + '. ' + description + ' ' + countText);
+  const copy = makeElement('span', 'mode-copy');
+  copy.append(makeElement('strong', 'mode-title', title),
+    makeElement('span', 'mode-description', description),
+    makeElement('span', 'mode-count', countText));
+  button.append(makeElement('span', 'mode-index', String(index).padStart(2, '0')),
+    copy, makeElement('span', 'mode-arrow', '→'));
+  button.addEventListener('click', () => startQuiz(mode, true));
+  return button;
+}
+function renderHomeDashboard() {
+  const scroll = currentRenderer?.nodeElements.get('VBoxContainer/ScrollContainer');
+  if (!scroll) return;
+  const progress = readProgress();
+  const dashboard = makeElement('main', 'home-dashboard');
+  dashboard.setAttribute('aria-labelledby', 'homeTitle');
+
+  const header = makeElement('header', 'home-header');
+  const identity = makeElement('div', 'home-identity');
+  identity.append(makeElement('p', 'home-kicker', 'МАНАС ТААНУУ'), makeElement('h1', 'home-title', 'Привет, Асман'));
+  identity.querySelector('h1').id = 'homeTitle';
+  const profile = makeElement('button', 'home-profile-button');
+  profile.type = 'button';
+  profile.setAttribute('aria-label', 'Открыть профиль');
+  const avatar = document.createElement('img');
+  avatar.src = './assets/icon.png';
+  avatar.alt = '';
+  profile.append(avatar);
+  profile.addEventListener('click', () => navigateToTab('Profile'));
+  header.append(identity, profile);
+  dashboard.append(header);
+
+  const overview = makeElement('section', 'home-overview');
+  overview.setAttribute('aria-label', 'План обучения');
+  const daily = makeElement('article', 'daily-card');
+  daily.append(makeElement('p', 'section-eyebrow', 'ТВОЙ ПЛАН'),
+    makeElement('h2', 'daily-title', 'Занятие на сегодня'),
+    makeElement('p', 'daily-description', 'Повтори то, что уже изучал, и добавь в память новые вопросы.'));
+  const dailyTrack = makeElement('div', 'daily-progress-track');
+  const dailyFill = makeElement('span', 'daily-progress-fill');
+  dailyFill.dataset.dailyFill = '';
+  dailyTrack.append(dailyFill);
+  dailyTrack.setAttribute('role', 'progressbar');
+  dailyTrack.setAttribute('aria-label', 'Выполнение дневной цели');
+  dailyTrack.setAttribute('aria-valuemin', '0');
+  dailyTrack.setAttribute('aria-valuemax', String(progress.dailyGoal || DAILY_GOAL_DEFAULT));
+  const dailyMeta = makeElement('div', 'daily-progress-meta');
+  dailyMeta.append(makeElement('strong', 'daily-progress-count'), makeElement('span', 'daily-progress-note'));
+  const dailyAction = makeElement('button', 'daily-action', 'Начать занятие');
+  dailyAction.type = 'button';
+  dailyAction.addEventListener('click', () => startQuiz(latestSession()?.mode || 'daily', true));
+  const lessonRule = makeElement('p', 'daily-rule', 'Ошибки возвращаются раньше. Верные ответы повторяются через 1, 3, 7, 14 и 30 дней.');
+  daily.append(dailyTrack, dailyMeta, dailyAction, lessonRule);
+  overview.append(daily);
+
+  const snapshot = makeElement('aside', 'learning-snapshot');
+  snapshot.append(makeElement('p', 'section-eyebrow', 'ТВОЙ ПРОГРЕСС'),
+    makeElement('h2', 'snapshot-title', 'Память строится постепенно'),
+    makeElement('p', 'snapshot-description', 'Здесь только твои ответы на этом устройстве.'));
+  const snapshotStats = makeElement('div', 'snapshot-stats');
+  [['home-streak', 'Серия дней'], ['home-studied', 'Изучено вопросов'], ['home-due', 'На повторение'], ['home-mastery', 'Усвоено']].forEach(([key, label]) => {
+    const stat = makeElement('div', 'snapshot-stat');
+    stat.dataset.metric = key;
+    stat.append(makeElement('strong', 'snapshot-value', '0'), makeElement('span', 'snapshot-label', label));
+    snapshotStats.append(stat);
+  });
+  const bankProgress = makeElement('div', 'bank-progress');
+  bankProgress.append(makeElement('div', 'bank-progress-label', 'Пройдено вопросов'),
+    makeElement('div', 'bank-progress-track', ''));
+  const bankFill = makeElement('span', 'bank-progress-fill');
+  bankFill.dataset.bankFill = '';
+  bankProgress.querySelector('.bank-progress-track').append(bankFill);
+  const bankCount = makeElement('span', 'bank-progress-count', '0 / 0');
+  bankCount.dataset.bankCount = '';
+  bankProgress.querySelector('.bank-progress-label').append(bankCount);
+  snapshot.append(snapshotStats, bankProgress);
+  overview.append(snapshot);
+  dashboard.append(overview);
+
+  const modesSection = makeElement('section', 'modes-section');
+  const modesHeading = makeElement('div', 'section-heading');
+  modesHeading.append(makeElement('div', '', ''));
+  modesHeading.firstElementChild.append(makeElement('p', 'section-eyebrow', 'ВЫБЕРИ СВОЙ ТЕМП'),
+    makeElement('h2', 'section-title', 'Другие занятия'));
+  modesSection.append(modesHeading);
+  const modes = makeElement('div', 'mode-grid');
+  modes.append(
+    modeButton('quick', 'Короткий раунд', 'Случайная подборка из всей базы.', '10 вопросов', 1),
+    modeButton('new', 'Изучить новое', 'Только вопросы, на которые ты ещё не отвечал.', '0 новых', 2),
+    modeButton('review', 'Повторить сложное', 'Ошибки и вопросы, которым пора вернуться.', '0 к повторению', 3),
+    modeButton('marathon', 'Вся база', 'Большой раунд по всем вопросам о Манасе.', questionBank.length + ' вопросов', 4),
+  );
+  dashboard.append(modesSection);
+  modesSection.append(modes);
+
+  const method = makeElement('section', 'learning-method');
+  method.append(makeElement('div', 'method-mark', '↻'));
+  const methodCopy = makeElement('div', 'method-copy');
+  methodCopy.append(makeElement('h2', '', 'Как устроено обучение'),
+    makeElement('p', '', 'Каждый ответ меняет расписание следующего занятия. Незнакомые и сложные вопросы возвращаются чаще, освоенные — реже.'));
+  method.append(methodCopy);
+  dashboard.append(method);
+
+  scroll.replaceChildren(dashboard);
+  refreshHomeDashboard(dashboard);
+}
+function refreshHomeDashboard(root = document.querySelector('#scene-host .home-dashboard')) {
+  if (!root) return;
+  const progress = readProgress();
+  const goal = goalProgress(progress);
+  const activeSession = latestSession(progress);
+  const due = reviewQuestions(progress).length;
+  const fresh = unseenQuestions(progress).length;
+  const studied = Object.values(progress.questionProgress).filter(record => record.seen).length;
+  const learned = masteryCount(progress);
+  const streak = completedStreak(progress);
+  const dayLabel = new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  const date = root.querySelector('.home-kicker');
+  if (date) date.textContent = dayLabel.toLocaleUpperCase('ru-RU');
+  const fill = root.querySelector('[data-daily-fill]');
+  if (fill) fill.style.width = goal.percent + '%';
+  const track = root.querySelector('.daily-progress-track');
+  if (track) track.setAttribute('aria-valuenow', String(Math.min(goal.answered, goal.goal)));
+  const count = root.querySelector('.daily-progress-count');
+  if (count) count.textContent = Math.min(goal.answered, goal.goal) + ' / ' + goal.goal + ' ' + questionWord(goal.goal);
+  const note = root.querySelector('.daily-progress-note');
+  if (note) note.textContent = !questionBankReady
+    ? (questionBankError ? 'Не удалось загрузить базу' : 'Загружаем вопросы…')
+    : goal.answered >= goal.goal ? 'Цель выполнена' : goal.goal - goal.answered + ' до дневной цели';
+  const action = root.querySelector('.daily-action');
+  if (action) {
+    action.textContent = !questionBankReady && questionBankError ? 'Повторить загрузку'
+      : activeSession ? 'Продолжить: ' + (MODE_LABELS[activeSession.mode] || 'занятие') : goal.answered >= goal.goal ? 'Закрепить результат' : 'Начать занятие';
+    action.disabled = (!questionBankReady && !questionBankError) || (questionBankReady && !questionBank.length);
+  }
+  const metrics = {
+    'home-streak': streak,
+    'home-studied': studied,
+    'home-due': due,
+    'home-mastery': learned,
+  };
+  for (const [key, value] of Object.entries(metrics)) {
+    const element = root.querySelector('[data-metric="' + key + '"] .snapshot-value');
+    if (element) element.textContent = String(value);
+  }
+  const bankFill = root.querySelector('[data-bank-fill]');
+  if (bankFill) bankFill.style.width = (questionBank.length ? Math.round(studied / questionBank.length * 100) : 0) + '%';
+  const bankCount = root.querySelector('[data-bank-count]');
+  if (bankCount) bankCount.textContent = studied + ' / ' + questionBank.length;
+  const newCount = root.querySelector('.mode-card-new .mode-count');
+  if (newCount) newCount.textContent = fresh + ' ' + russianPlural(fresh, 'новый вопрос', 'новых вопроса', 'новых вопросов');
+  const reviewCount = root.querySelector('.mode-card-review .mode-count');
+  if (reviewCount) reviewCount.textContent = due + ' ' + russianPlural(due, 'вопрос к повторению', 'вопроса к повторению', 'вопросов к повторению');
+  const marathonCount = root.querySelector('.mode-card-marathon .mode-count');
+  if (marathonCount) marathonCount.textContent = questionBank.length + ' вопросов';
+  root.querySelectorAll('[data-start-mode]').forEach(button => {
+    const mode = button.dataset.startMode;
+    const available = mode === 'new' ? fresh : mode === 'review' ? due : questionBank.length;
+    const saved = roundSession(mode, progress);
+    const count = button.querySelector('.mode-count');
+    if (saved && count) {
+      const answered = Math.min(saved.index + (typeof saved.selectedAnswer === 'string' ? 1 : 0), saved.round.length);
+      count.textContent = 'Продолжить · ' + answered + ' / ' + saved.round.length;
+    } else if (mode === 'new' && count) count.textContent = fresh + ' ' + russianPlural(fresh, 'новый вопрос', 'новых вопроса', 'новых вопросов');
+    else if (mode === 'review' && count) count.textContent = due + ' ' + russianPlural(due, 'вопрос к повторению', 'вопроса к повторению', 'вопросов к повторению');
+    button.disabled = !questionBankReady || (available === 0 && !saved);
+  });
+}
+function navigateToTab(tab) {
+  const path = 'VBoxContainer/Nav-Bar/HBoxContainer/' + tab + '-Button';
+  const button = currentRenderer?.nodeElements.get(path);
+  if (button) currentRenderer.selectTab(button);
+  window.dispatchEvent(new CustomEvent('manas-tab-change', { detail: tab }));
+}
+function addSectionHeading(parent, kicker, title, description) {
+  const heading = makeElement('div', 'section-heading');
+  const copy = makeElement('div', '');
+  if (kicker) copy.append(makeElement('p', 'section-eyebrow', kicker));
+  copy.append(makeElement('h2', 'section-title', title));
+  if (description) copy.append(makeElement('p', 'app-view-description', description));
+  heading.append(copy);
+  parent.append(heading);
+}
+function toggleBookmark(question, button) {
+  const progress = readProgress();
+  const index = progress.bookmarks.indexOf(question);
+  const saved = index < 0;
+  if (saved) progress.bookmarks.push(question);
+  else progress.bookmarks.splice(index, 1);
+  writeProgress(progress);
+  button.textContent = saved ? '★' : '☆';
+  button.setAttribute('aria-pressed', String(saved));
+  button.setAttribute('aria-label', saved ? 'Убрать из закладок' : 'Добавить в закладки');
+  showToast(saved ? 'Вопрос сохранён.' : 'Вопрос удалён из закладок.');
+}
+function renderGlossary(page) {
+  addViewHeading(page, 'Библиотека вопросов', questionBank.length + ' вопросов и ответов по эпосу «Манас»');
+  const controls = makeElement('div', 'library-controls');
+  const search = makeElement('input', 'app-search');
+  search.type = 'search';
+  search.id = 'questionSearch';
+  search.placeholder = 'Найти вопрос или ответ';
+  search.autocomplete = 'off';
+  search.setAttribute('aria-label', 'Поиск по вопросам и ответам');
+  const filters = makeElement('div', 'library-filters');
+  const allButton = makeElement('button', 'library-filter is-active', 'Все вопросы');
+  const savedButton = makeElement('button', 'library-filter', 'Закладки');
+  allButton.type = savedButton.type = 'button';
+  filters.append(allButton, savedButton);
+  controls.append(search, filters);
+  const count = makeElement('p', 'app-view-count');
+  const list = makeElement('div', 'app-question-list');
+  page.append(controls, count, list);
+  let savedOnly = false;
+  const renderList = () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    const bookmarks = readProgress().bookmarks;
+    const matches = questionBank.filter(item =>
+      (!savedOnly || bookmarks.includes(item.question)) &&
+      (!query || (item.question + ' ' + item.answer).toLocaleLowerCase().includes(query)));
+    count.textContent = matches.length + ' ' + questionWord(matches.length);
+    list.replaceChildren();
+    if (!matches.length) {
+      list.append(makeElement('p', 'app-empty-state', savedOnly ? 'Закладок пока нет. Нажми ☆ у вопроса, чтобы сохранить его для изучения.' : 'По этому запросу ничего не найдено.'));
+      return;
+    }
+    for (const item of matches) {
+      const entry = makeElement('article', 'app-question-entry');
+      const head = makeElement('div', 'question-entry-head');
+      const toggle = makeElement('button', 'question-toggle', item.question);
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', 'false');
+      const answer = makeElement('div', 'app-question-answer', item.answer);
+      answer.hidden = true;
+      toggle.addEventListener('click', () => {
+        answer.hidden = !answer.hidden;
+        toggle.setAttribute('aria-expanded', String(!answer.hidden));
+      });
+      const bookmark = makeElement('button', 'bookmark-toggle', readProgress().bookmarks.includes(item.question) ? '★' : '☆');
+      bookmark.type = 'button';
+      const saved = readProgress().bookmarks.includes(item.question);
+      bookmark.setAttribute('aria-pressed', String(saved));
+      bookmark.setAttribute('aria-label', saved ? 'Убрать из закладок' : 'Добавить в закладки');
+      bookmark.addEventListener('click', () => {
+        toggleBookmark(item.question, bookmark);
+        if (savedOnly && !readProgress().bookmarks.includes(item.question)) renderList();
+      });
+      head.append(toggle, bookmark);
+      entry.append(head, answer);
+      list.append(entry);
+    }
+  };
+  allButton.addEventListener('click', () => {
+    savedOnly = false;
+    allButton.classList.add('is-active');
+    savedButton.classList.remove('is-active');
+    renderList();
+  });
+  savedButton.addEventListener('click', () => {
+    savedOnly = true;
+    savedButton.classList.add('is-active');
+    allButton.classList.remove('is-active');
+    renderList();
+  });
+  search.addEventListener('input', renderList);
+  renderList();
+}
+function addStatCard(parent, label, value, note = '') {
+  const card = makeElement('article', 'app-stat-card');
+  card.append(makeElement('span', 'app-stat-label', label), makeElement('strong', 'app-stat-value', String(value)));
+  if (note) card.append(makeElement('span', 'app-stat-note', note));
   parent.append(card);
 }
-function hideUnbuiltPlaceholders(renderer) {
-  for(const node of renderer.model.nodes||[]){
-    if(node.type==='PanelContainer'&&!(node.children||[]).length){
-      renderer.nodeElements.get(node.path)?.setAttribute('hidden','');
-    }
+function renderAchievements(page, progress) {
+  const attempts = Array.isArray(progress.attempts) ? progress.attempts : [];
+  const seen = Object.values(progress.questionProgress).filter(record => record.seen).length;
+  const learned = masteryCount(progress);
+  const definitions = [
+    ['first-round', 'Первое занятие', 'Заверши свой первый раунд.', (Number(progress.rounds) || 0) >= 1],
+    ['ten-questions', 'Первые десять', 'Ответь на десять разных вопросов.', seen >= 10],
+    ['steady-week', 'Ритм учёбы', 'Выполняй дневную цель три дня подряд.', bestStreak(progress) >= 3],
+    ['sharp-memory', 'Точная память', 'Получи 80% или выше хотя бы в одном раунде.', attempts.some(item => Number(item.percent) >= 80)],
+    ['mastered', 'Уверенное знание', 'Усвой десять вопросов: трижды ответь верно с интервалами.', learned >= 10],
+    ['collector', 'Вся база', 'Ответь на каждый вопрос из библиотеки.', questionBank.length > 0 && seen >= questionBank.length],
+    ['bookmarks', 'Личная подборка', 'Сохрани десять вопросов в закладки.', progress.bookmarks.length >= 10],
+  ];
+  const unlocked = definitions.filter(item => item[3]).length;
+  const intro = makeElement('section', 'achievement-overview');
+  intro.append(makeElement('p', 'section-eyebrow', 'ТВОИ ВЕХИ'),
+    makeElement('h2', 'section-title', 'Учёба складывается из маленьких побед'),
+    makeElement('p', 'app-view-description', unlocked + ' из ' + definitions.length + ' достижений открыто'));
+  const list = makeElement('div', 'achievement-grid');
+  for (const [id, title, detail, earned] of definitions) {
+    const badge = makeElement('article', 'achievement-card' + (earned ? ' is-earned' : ''));
+    badge.dataset.achievement = id;
+    badge.append(makeElement('span', 'achievement-mark', earned ? '✓' : '·'),
+      makeElement('strong', 'achievement-title', title),
+      makeElement('span', 'achievement-detail', detail),
+      makeElement('span', 'achievement-state', earned ? 'Открыто' : 'Впереди'));
+    list.append(badge);
   }
-  for(const node of renderer.model.nodes||[]){
-    if(!['HFlowContainer','GridContainer'].includes(node.type))continue;
-    const children=node.children||[];
-    if(children.length&&children.every(child=>child.type==='PanelContainer'&&!(child.children||[]).length)){
-      renderer.nodeElements.get(node.path)?.setAttribute('hidden','');
-    }
+  page.append(intro, list);
+  const historyTitle = makeElement('h2', 'section-title history-title', 'Последние результаты');
+  page.append(historyTitle);
+  if (!attempts.length) {
+    page.append(makeElement('p', 'app-empty-state', 'Здесь появится история завершённых занятий.'));
+    const action = makeElement('button', 'app-primary-action', 'Начать занятие');
+    action.type = 'button';
+    action.addEventListener('click', () => startQuiz('daily', true));
+    page.append(action);
+    return;
   }
+  const history = makeElement('ol', 'app-attempt-list');
+  attempts.slice(0, 10).forEach((attempt, index) => {
+    const row = makeElement('li', 'app-attempt');
+    const date = attempt.completedAt ? new Date(attempt.completedAt) : null;
+    const dateLabel = date && !Number.isNaN(date.valueOf())
+      ? new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium' }).format(date) : 'Дата не указана';
+    const mode = MODE_LABELS[attempt.mode] || 'Занятие';
+    row.append(makeElement('span', 'app-attempt-rank', String(index + 1).padStart(2, '0')),
+      makeElement('span', 'app-attempt-date', dateLabel + ' · ' + mode),
+      makeElement('strong', 'app-attempt-score', attempt.score + ' / ' + attempt.total + ' · ' + attempt.percent + '%'));
+    history.append(row);
+  });
+  page.append(history);
+}
+function renderStatistics(page, progress) {
+  const activity = progress.dailyActivity || {};
+  const seen = Object.values(progress.questionProgress).filter(record => record.seen).length;
+  const learned = masteryCount(progress);
+  const due = reviewQuestions(progress).length;
+  const newCount = unseenQuestions(progress).length;
+  const total = Number(progress.total) || 0;
+  const correct = Number(progress.correct) || 0;
+  const accuracy = total ? Math.round(correct / total * 100) : 0;
+  addViewHeading(page, 'Статистика', 'Измеримый прогресс по ответам, повторам и дневной цели.');
+  const summary = makeElement('div', 'app-stats-grid');
+  addStatCard(summary, 'Вопросов пройдено', seen, 'из ' + questionBank.length);
+  addStatCard(summary, 'Усвоено', learned, 'верно с интервалами');
+  addStatCard(summary, 'Точность', accuracy + '%', correct + ' верных ответов');
+  addStatCard(summary, 'Серия дней', completedStreak(progress), 'лучший результат — ' + bestStreak(progress));
+  page.append(summary);
+  addSectionHeading(page, 'ПОСЛЕДНИЕ 7 ДНЕЙ', 'Ритм занятий', 'Количество вопросов, на которые ты ответил за день.');
+  const chart = makeElement('div', 'activity-chart');
+  chart.setAttribute('role', 'img');
+  chart.setAttribute('aria-label', 'Количество ответов за последние семь дней');
+  const bars = makeElement('div', 'activity-bars');
+  const days = [];
+  for (let offset = 6; offset >= 0; offset--) {
+    const date = new Date();
+    date.setDate(date.getDate() - offset);
+    days.push({ key: dayKey(date), date });
+  }
+  const max = Math.max(1, ...days.map(item => Number(activity[item.key]?.answered) || 0));
+  for (const item of days) {
+    const count = Number(activity[item.key]?.answered) || 0;
+    const column = makeElement('div', 'activity-day');
+    const value = makeElement('span', 'activity-value', String(count));
+    const bar = makeElement('div', 'activity-track');
+    const fill = makeElement('span', 'activity-fill');
+    fill.style.height = Math.max(count ? 8 : 0, count / max * 100) + '%';
+    bar.append(fill);
+    const label = makeElement('span', 'activity-label', new Intl.DateTimeFormat('ru-RU', { weekday: 'short' }).format(item.date).replace('.', ''));
+    column.append(value, bar, label);
+    bars.append(column);
+  }
+  chart.append(bars);
+  page.append(chart);
+  addSectionHeading(page, 'СОСТОЯНИЕ БАЗЫ', 'Что учить дальше');
+  const next = makeElement('div', 'learning-queue');
+  [['Новые вопросы', newCount], ['На повторение', due], ['В процессе усвоения', Math.max(0, seen - learned)], ['Завершённые занятия', Number(progress.rounds) || 0]].forEach(([label, value]) => {
+    const row = makeElement('div', 'learning-queue-row');
+    row.append(makeElement('span', '', label), makeElement('strong', '', String(value)));
+    next.append(row);
+  });
+  page.append(next);
+}
+function exportProgress() {
+  const payload = { format: 'manas-quiz-progress', version: 1, exportedAt: new Date().toISOString(), progress: readProgress() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'manas-quiz-progress.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function renderProfile(page, progress) {
+  addViewHeading(page, 'Профиль', 'Настройки обучения и перенос локального прогресса.');
+  const card = makeElement('section', 'app-profile-card');
+  card.append(makeElement('p', 'section-eyebrow', 'УЧАСТНИК'), makeElement('h2', '', 'Асман'),
+    makeElement('p', '', 'Прогресс хранится в этом браузере. Резервная копия поможет перенести его на другое устройство.'));
+  page.append(card);
+  addSectionHeading(page, 'РИТМ', 'Дневная цель', 'Сколько вопросов включать в адаптивное занятие.');
+  const goals = makeElement('div', 'goal-options');
+  for (const value of [5, 10, 15]) {
+    const button = makeElement('button', 'goal-option' + (Number(progress.dailyGoal) === value ? ' is-selected' : ''), value + ' вопросов');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(Number(progress.dailyGoal) === value));
+    button.addEventListener('click', () => {
+      const latest = readProgress();
+      latest.dailyGoal = value;
+      writeProgress(latest);
+      showAppTab('Profile');
+    });
+    goals.append(button);
+  }
+  page.append(goals);
+  addSectionHeading(page, 'ДАННЫЕ', 'Резервная копия');
+  const backup = makeElement('section', 'backup-panel');
+  backup.append(makeElement('p', '', 'Файл содержит ответы, интервалы повторения, закладки и результаты. Он не отправляется на сервер.'));
+  const actions = makeElement('div', 'backup-actions');
+  const exportButton = makeElement('button', 'app-primary-action', 'Скачать копию');
+  exportButton.type = 'button';
+  exportButton.addEventListener('click', exportProgress);
+  const importLabel = makeElement('label', 'app-secondary-action', 'Восстановить из файла');
+  const importInput = document.createElement('input');
+  importInput.type = 'file';
+  importInput.accept = 'application/json,.json';
+  importInput.className = 'backup-file-input';
+  importInput.addEventListener('change', async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    try {
+      const payload = JSON.parse(await file.text());
+      const candidate = payload.format === 'manas-quiz-progress' ? payload.progress : null;
+      if (!candidate || typeof candidate !== 'object' || !candidate.dailyActivity || !candidate.rounds && !candidate.questionProgress) {
+        throw new Error('Invalid backup');
+      }
+      writeProgress(candidate);
+      showToast('Прогресс восстановлен.');
+      showAppTab('Profile');
+    } catch {
+      showToast('Не удалось прочитать эту резервную копию.');
+    }
+    importInput.value = '';
+  });
+  importLabel.append(importInput);
+  actions.append(exportButton, importLabel);
+  backup.append(actions);
+  page.append(backup);
+  const reset = makeElement('button', 'reset-progress-button', 'Сбросить данные обучения');
+  reset.type = 'button';
+  reset.addEventListener('click', () => {
+    if (!window.confirm('Удалить прогресс, историю и закладки в этом браузере?')) return;
+    try { localStorage.removeItem('manas-quiz-progress'); } catch { /* Ignore unavailable storage. */ }
+    memoryProgress = {};
+    showToast('Локальный прогресс сброшен.');
+    showAppTab('Profile');
+  });
+  page.append(reset);
 }
 function showAppTab(tab) {
-  if(!currentRenderer)return;
-  const scroll=currentRenderer.nodeElements.get('VBoxContainer/ScrollContainer');
-  const home=currentRenderer.nodeElements.get('VBoxContainer/ScrollContainer/MarginContainer');
-  if(!scroll||!home)return;
-  let page=scroll.querySelector(':scope > .app-tab-view');
-  if(tab==='Home'){
-    if(page)page.remove();
-    home.hidden=false;scroll.scrollTop=0;updateHomeProgress();return;
+  if (!currentRenderer) return;
+  const scroll = currentRenderer.nodeElements.get('VBoxContainer/ScrollContainer');
+  if (!scroll) return;
+  currentTab = tab;
+  let home = scroll.querySelector(':scope > .home-dashboard');
+  let page = scroll.querySelector(':scope > .app-tab-view');
+  if (tab === 'Home') {
+    if (page) page.remove();
+    if (!home) renderHomeDashboard();
+    else { home.hidden = false; refreshHomeDashboard(home); }
+    scroll.scrollTop = 0;
+    return;
   }
-  home.hidden=true;
-  if(!page){page=makeElement('main','app-tab-view');page.tabIndex=-1;scroll.append(page);}
+  if (home) home.hidden = true;
+  if (!page) {
+    page = makeElement('main', 'app-tab-view');
+    page.tabIndex = -1;
+    scroll.append(page);
+  }
   page.replaceChildren();
-  const progress=readProgress();
-  const rounds=Number(progress.rounds)||0,total=Number(progress.total)||0,correct=Number(progress.correct)||0;
-  const accuracy=total?Math.round(correct/total*100):0;
-
-  if(tab==='Glossary'){
-    addViewHeading(page,'Суроолор жыйнагы',`${questionBank.length} суроо жана жооп`);
-    const searchLabel=makeElement('label','app-search-label','Суроону же жоопту издөө');
-    const search=makeElement('input','app-search');search.type='search';search.id='questionSearch';search.placeholder='Мисалы: Көкөтөй';search.autocomplete='off';searchLabel.htmlFor=search.id;
-    const count=makeElement('p','app-view-count');
-    const list=makeElement('div','app-question-list');
-    page.append(searchLabel,search,count,list);
-    const renderList=()=>{
-      const query=search.value.trim().toLocaleLowerCase();
-      const matches=questionBank.filter(item=>!query||`${item.question} ${item.answer}`.toLocaleLowerCase().includes(query));
-      count.textContent=`${matches.length} суроо`;
-      list.replaceChildren();
-      if(!matches.length){list.append(makeElement('p','app-empty-state','Бул издөө боюнча суроо табылган жок.'));return;}
-      for(const item of matches){
-        const entry=makeElement('details','app-question-entry');
-        entry.append(makeElement('summary','',item.question),makeElement('p','app-question-answer',item.answer));
-        list.append(entry);
-      }
-    };
-    search.addEventListener('input',renderList);renderList();
-  } else if(tab==='Rating'){
-    const attempts=Array.isArray(progress.attempts)?progress.attempts:[];
-    addViewHeading(page,'Личные результаты','Результаты сохранены только в этом браузере.');
-    if(!attempts.length){
-      const previousBest=Number(progress.best)||0;
-      if(previousBest){
-        const previousCard=makeElement('article','app-highlight-card');previousCard.append(makeElement('span','app-stat-label','Лучший результат'),makeElement('strong','app-stat-value',`${previousBest}%`));page.append(previousCard);
-        page.append(makeElement('p','app-empty-state','Подробная история начнёт сохраняться после следующего теста.'));
-      }else page.append(makeElement('p','app-empty-state','Здесь появятся результаты завершённых тестов.'));
-      const action=makeElement('button','app-primary-action','Начать тест');action.type='button';action.addEventListener('click',()=>startQuiz(false));page.append(action);
-    }else{
-      const best=Math.max(Number(progress.best)||0,...attempts.map(item=>Number(item.percent)||0));
-      const bestCard=makeElement('article','app-highlight-card');bestCard.append(makeElement('span','app-stat-label','Лучший результат'),makeElement('strong','app-stat-value',`${best}%`));page.append(bestCard);
-      const list=makeElement('ol','app-attempt-list');
-      [...attempts].sort((a,b)=>(Number(b.percent)||0)-(Number(a.percent)||0)||String(b.completedAt||'').localeCompare(String(a.completedAt||''))).forEach((attempt,index)=>{
-        const row=makeElement('li','app-attempt');
-        const date=attempt.completedAt?new Date(attempt.completedAt):null;
-        const dateLabel=date&&!Number.isNaN(date.valueOf())?new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium'}).format(date):'Дата не указана';
-        row.append(makeElement('span','app-attempt-rank',String(index+1).padStart(2,'0')),makeElement('span','app-attempt-date',dateLabel),makeElement('strong','app-attempt-score',`${attempt.score} / ${attempt.total} · ${attempt.percent}%`));list.append(row);
-      });
-      page.append(list);
-    }
-  } else if(tab==='Statistic'){
-    addViewHeading(page,'Статистика','Только ваши результаты на этом устройстве.');
-    const cards=makeElement('div','app-stats-grid');
-    addStatCard(cards,'Завершено тестов',rounds);addStatCard(cards,'Отвечено вопросов',total);addStatCard(cards,'Правильных ответов',`${accuracy}%`);addStatCard(cards,'Лучший результат',`${Number(progress.best)||0}%`);
-    page.append(cards);
-    if(!rounds)page.append(makeElement('p','app-empty-state','Пройди первый тест, чтобы здесь появились данные.'));
-  } else if(tab==='Profile'){
-    addViewHeading(page,'Профиль','Локальные данные Manas Quiz');
-    const card=makeElement('article','app-profile-card');
-    card.append(makeElement('h2','','Асман'),makeElement('p','','Прогресс хранится в памяти этого браузера и не синхронизируется с другими устройствами.'));
-    const stats=makeElement('div','app-profile-summary');
-    stats.append(makeElement('span','',`${rounds} завершённых тестов`),makeElement('span','',`${accuracy}% правильных ответов`));
-    card.append(stats);page.append(card);
-  }
-  scroll.scrollTop=0;
-  page.focus({preventScroll:true});
+  const progress = readProgress();
+  if (!questionBankReady) {
+    addViewHeading(page, 'Загрузка библиотеки', 'Подготавливаем вопросы и сохранённый прогресс.');
+    page.append(makeElement('p', 'app-empty-state', questionBankError ? 'Не удалось загрузить базу. Перезагрузи страницу, чтобы повторить попытку.' : 'Загрузка вопросов…'));
+  } else if (tab === 'Glossary') renderGlossary(page);
+  else if (tab === 'Rating') renderAchievements(page, progress);
+  else if (tab === 'Statistic') renderStatistics(page, progress);
+  else if (tab === 'Profile') renderProfile(page, progress);
+  scroll.scrollTop = 0;
+  page.focus({ preventScroll: true });
 }
 window.addEventListener('manas-tab-change',(event)=>showAppTab(event.detail));
 
@@ -713,7 +1316,7 @@ async function loadScene(file, supplementalFile = null, transition = null) {
   ]);
   const host=file.includes('splash-screen')?document.querySelector('#splash-host'):document.querySelector('#scene-host');
   const renderer=new GodotSceneRenderer(host,model,supplemental||{});renderer.build();currentRenderer=renderer;
-  if(file.includes('main-menu'))hideUnbuiltPlaceholders(renderer);
+  if(file.includes('main-menu'))renderHomeDashboard();
   renderer.playAutoplay((animationName)=>{
     const finishedConnection=(model.connections||[]).find(connection=>connection.signal==='animation_finished'&&connection.method==='_on_animation_player_animation_finished');
     if(finishedConnection&&file.includes('splash-screen')){
