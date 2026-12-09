@@ -36,26 +36,26 @@ class GodotSceneRenderer {
 
   build() {
     if (!this.model.root) throw new Error(`No root node in ${this.model.source}`);
-    const root = this.createNode(this.model.root, null, true);
+    const root = this.createNode(this.model.root);
     root.classList.add('godot-root');
     this.host.replaceChildren(root);
     this.observeContainers(root);
     return root;
   }
 
-  createNode(node, parent, isRoot = false) {
+  createNode(node, parentElement = null, parentNode = null) {
     const dom = this.createElement(node);
     dom.classList.add('godot-node', `godot-${node.type}`);
     dom.dataset.godotType = node.type;
     dom.dataset.godotName = node.name || '';
     dom.dataset.nodePath = node.path || '';
     dom.dataset.nodeUid = node.unique_id || '';
+    dom.dataset.godotProperties = JSON.stringify(node.properties || {});
     if (node.type === 'AnimationPlayer') dom.classList.add('godot-animation-player');
     this.nodeElements.set(node.path, dom);
-    this.applyInspectorProperties(node, dom, parent);
-    if (parent && node.type !== 'AnimationPlayer') parent.append(dom);
-    for (const child of node.children || []) this.createNode(child, dom);
-    this.applyContainerProperties(node, dom);
+    this.applyInspectorProperties(node, dom, parentNode);
+    if (parentElement && node.type !== 'AnimationPlayer') parentElement.append(dom);
+    for (const child of node.children || []) this.createNode(child, dom, node);
     this.applyNodeEvents(node, dom);
     return dom;
   }
@@ -83,7 +83,9 @@ class GodotSceneRenderer {
       image.dataset.normalSrc = assetPath(normal?.path);
       image.dataset.pressedSrc = assetPath(pressed?.path || normal?.path);
       el.append(image);
-      el.setAttribute('aria-label', String(node.name || '').replace(/-Button$/, '').replace('-', ' '));
+      const label = String(node.name || '').replace(/-Button$/, '');
+      const labels = { Home: 'Главная', Glossary: 'Глоссарий', Rating: 'Рейтинг', Statistic: 'Статистика', Profile: 'Профиль' };
+      el.setAttribute('aria-label', labels[label] || label.replace('-', ' '));
       return el;
     }
     if (node.type === 'TextureRect') {
@@ -113,6 +115,11 @@ class GodotSceneRenderer {
     if (minimum.x > 0) style.minWidth = px(minimum.x);
     if (minimum.y > 0) style.minHeight = px(minimum.y);
     const zIndex = get(p, 'z_index'); if (zIndex !== undefined) style.zIndex = String(zIndex);
+    if (get(p, 'visible') === false) style.display = 'none';
+    const modulate = color(get(p, 'modulate')); if (modulate) style.opacity = String(get(p, 'modulate').a);
+    const rotation = Number(get(p, 'rotation', 0)); if (rotation) style.rotate = `${rotation}rad`;
+    const tooltip = get(p, 'tooltip_text'); if (tooltip) element.title = String(tooltip);
+    if (Number(get(p, 'mouse_filter', 0)) === 2) style.pointerEvents = 'none';
     if (get(p, 'clip_contents', false)) style.overflow = 'hidden';
     const offset = vector(get(p, 'offset_transform_position'));
     if (offset.x || offset.y) style.translate = `${px(offset.x)} ${px(offset.y)}`;
@@ -143,9 +150,10 @@ class GodotSceneRenderer {
   applyAnchorLayout(node, element, parentNode) {
     const p = node.properties || {}, style = element.style;
     const layoutMode = get(p, 'layout_mode', 0);
+    if (parentNode && layoutMode !== 1 && node.type !== 'BGColor') style.position = 'relative';
     if (!parentNode || layoutMode === 1 || node.type === 'BGColor') {
       style.position = 'absolute';
-      const preset = get(p, 'anchors_preset', 15);
+      const preset = get(p, 'anchors_preset', 0);
       const left = get(p, 'anchor_left', preset === 15 || preset === 0 ? 0 : preset === 6 ? 1 : preset === 8 ? .5 : 0);
       const top = get(p, 'anchor_top', preset === 15 || preset === 0 ? 0 : preset === 6 ? .5 : preset === 8 ? .5 : 0);
       const right = get(p, 'anchor_right', preset === 15 ? 1 : left);
@@ -167,12 +175,16 @@ class GodotSceneRenderer {
   }
 
   applyFlexFlags(node, element, parentNode) {
+    if (parentNode?.type === 'PanelContainer') {
+      Object.assign(element.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
+      return;
+    }
     if (!parentNode || !this.containerTypes.has(parentNode.type)) return;
     const p = node.properties || {}, horizontal = parentNode.type === 'HBoxContainer' || parentNode.type === 'HFlowContainer';
     const flags = Number(get(p, horizontal ? 'size_flags_horizontal' : 'size_flags_vertical', 0));
     const ratio = Number(get(p, 'size_flags_stretch_ratio', 1)) || 1;
     element.style.flexGrow = (flags & 2) ? String(ratio) : '0';
-    element.style.flexShrink = (flags & 4) ? '1' : '0';
+    element.style.flexShrink = '1';
     if (horizontal && parentNode.type === 'HFlowContainer') {
       element.style.flexBasis = get(p, 'custom_minimum_size')?.x > 0 ? px(get(p, 'custom_minimum_size').x) : 'auto';
       element.style.alignSelf = 'stretch';
@@ -302,27 +314,37 @@ class GodotSceneRenderer {
   }
 
   selectTab(selected) {
-    const nav = this.nodeElements.get('VBoxContainer/Nav-Bar');
     const row = this.nodeElements.get('VBoxContainer/Nav-Bar/HBoxContainer');
     const indicator = this.nodeElements.get('VBoxContainer/Nav-Bar/IndicatorLine');
     const tabs = [...(row?.children || [])].filter(child => child.matches('button'));
     const index = tabs.indexOf(selected); if (index < 0) return;
+    const active = tabs.findIndex(tab => tab.getAttribute('aria-pressed') === 'true');
+    if (index === active) return;
     for (const [i, tab] of tabs.entries()) {
       const image = tab.querySelector('img');
       const active = i === index;
       tab.setAttribute('aria-pressed', String(active));
       image.src = active ? image.dataset.pressedSrc : image.dataset.normalSrc;
     }
-    const navRect = nav.getBoundingClientRect(), rect = selected.getBoundingClientRect();
-    indicator.style.left = px(rect.left - navRect.left);
-    indicator.style.width = px(rect.width);
+    const slotLeft = row.offsetLeft + selected.offsetLeft;
+    indicator.style.transition = 'left 250ms cubic-bezier(0.215,0.61,0.355,1), width 250ms cubic-bezier(0.215,0.61,0.355,1)';
+    indicator.style.left = px(slotLeft);
+    indicator.style.width = px(Math.max(4, selected.offsetWidth));
   }
 
   observeContainers(root) {
     const row = this.nodeElements.get('VBoxContainer/Nav-Bar/HBoxContainer');
     const indicator = this.nodeElements.get('VBoxContainer/Nav-Bar/IndicatorLine');
     if (!row || !indicator) return;
-    const place = () => { const tab = [...row.children].find(child => child.matches('button[aria-pressed="true"]')) || row.firstElementChild; if (!tab) return; const a=row.getBoundingClientRect(),b=tab.getBoundingClientRect(); indicator.style.left=px(b.left-a.left);indicator.style.width=px(b.width); };
+    const place = () => {
+      const tab = [...row.children].find(child => child.matches('button[aria-pressed="true"]')) || row.firstElementChild;
+      if (!tab) return;
+      const slotLeft = row.offsetLeft + tab.offsetLeft;
+      indicator.style.transition = 'none';
+      indicator.style.left = px(slotLeft);
+      indicator.style.width = px(tab.offsetWidth);
+      requestAnimationFrame(() => { indicator.style.transition = 'left 250ms cubic-bezier(0.215,0.61,0.355,1), width 250ms cubic-bezier(0.215,0.61,0.355,1)'; });
+    };
     new ResizeObserver(place).observe(row); requestAnimationFrame(place);
   }
 
@@ -335,13 +357,14 @@ class GodotSceneRenderer {
       const animation = this.model.sub_resources.find(item => item.id === animationId);
       if (!animation) continue;
       this.playAnimation(animation, node);
-      const duration = Number(get(animation.properties, 'length', 1));
-      setTimeout(() => onFinished?.(name), duration * 1000);
+      const duration = animationDuration(animation);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) onFinished?.(name);
+      else setTimeout(() => onFinished?.(name), duration * 1000);
     }
   }
 
   playAnimation(animation, playerNode) {
-    const duration = Number(get(animation.properties, 'length', 1)) || 1;
+    const duration = animationDuration(animation);
     const playerPath = playerNode?.path || '';
     const animationBase = playerPath.includes('/') ? playerPath.slice(0, playerPath.lastIndexOf('/')) : '';
     for (const track of animation.tracks || []) {
@@ -364,7 +387,11 @@ class GodotSceneRenderer {
       });
       if (frames[0].offset > 0) frames.unshift({ ...frames[0], offset: 0 });
       if (frames.at(-1).offset < 1) frames.push({ ...frames.at(-1), offset: 1 });
-      if (element.animate) element.animate(frames, { duration: duration * 1000, fill: 'both' });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const last = frames.at(-1);
+        if (last.translate) element.style.translate = last.translate;
+        if (last.opacity !== undefined) element.style.opacity = String(last.opacity);
+      } else if (element.animate) element.animate(frames, { duration: duration * 1000, fill: 'both' });
       else for (const frame of frames) { if (frame.translate) element.style.translate = frame.translate; if (frame.opacity !== undefined) element.style.opacity = frame.opacity; }
     }
   }
@@ -372,7 +399,13 @@ class GodotSceneRenderer {
 
 function easingFor(value) {
   if (Number(value) === 1) return 'linear';
-  return Number(value) < 1 ? 'ease-out' : 'ease-in';
+  return Number(value) < 1 ? 'cubic-bezier(0.33,1,0.68,1)' : 'cubic-bezier(0.42,0,1,1)';
+}
+
+function animationDuration(animation) {
+  const configured = Number(get(animation.properties, 'length', 0));
+  if (configured > 0) return configured;
+  return Math.max(0, ...(animation.tracks || []).flatMap(track => track.keys?.times?.values || []));
 }
 
 let currentRenderer;

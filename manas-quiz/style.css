@@ -6,13 +6,13 @@ body{height:100vh;height:100dvh;overscroll-behavior:none;font-family:system-ui,-
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 #scene-host,.godot-root{position:relative;width:100%;height:100%;overflow:hidden;background:#1a1613}
-.godot-node{box-sizing:border-box;min-width:0;min-height:0}
+.godot-node{box-sizing:border-box;min-width:0}
 .godot-VBoxContainer,.godot-HBoxContainer,.godot-HFlowContainer{display:flex}
 .godot-VBoxContainer{flex-direction:column}
 .godot-HBoxContainer,.godot-HFlowContainer{flex-direction:row}
 .godot-HFlowContainer{flex-wrap:wrap;align-content:flex-start}
-.godot-ScrollContainer{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#59483d transparent}
-.godot-MarginContainer{min-width:0;min-height:0}
+.godot-ScrollContainer{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#59483d transparent}
+.godot-MarginContainer{display:flex;flex-direction:column;min-width:0}
 .godot-PanelContainer,.godot-Panel{overflow:hidden}
 .godot-Panel{position:relative}
 .godot-ColorRect{pointer-events:none}
