@@ -1,4 +1,4 @@
-const VERSION = '20261209-14';
+const VERSION = '20261211-05';
 const CACHE = `manas-quiz-native-${VERSION}`;
 const ASSETS = [
   './', './index.html', './app.js', './style.css', './questions.json', './question-distractors.json', './question-answer-overrides.json', './manifest.webmanifest',
@@ -14,9 +14,14 @@ self.addEventListener('install', event => {
     await Promise.all(ASSETS.map(async path => {
       const url = new URL(path, self.registration.scope);
       const cacheKey = new URL(url.href);
-      cacheKey.search = '';
-      const response = await fetch(new Request(url.href, { cache: 'reload' }));
+      cacheKey.searchParams.delete('v');
+      const isCss = url.pathname.toLowerCase().endsWith('.css');
+      const requestHeaders = isCss ? { Accept: 'text/css,*/*;q=0.1' } : undefined;
+      const response = await fetch(new Request(url.href, { cache: 'reload', headers: requestHeaders }));
       if (!response.ok) throw new Error(`Precache failed: ${url.pathname} (${response.status})`);
+      if (isCss && !response.headers.get('content-type')?.includes('text/css')) {
+        throw new Error(`Precache returned a non-CSS response: ${url.pathname}`);
+      }
       await cache.put(cacheKey.href, response);
     }));
   }).then(() => self.skipWaiting()));
@@ -30,8 +35,6 @@ self.addEventListener('activate', event => {
       )),
       self.clients.claim(),
     ]);
-    const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-    await Promise.all(clients.map(client=>typeof client.navigate==='function'?client.navigate(client.url).catch(()=>undefined):undefined));
   })());
 });
 
@@ -39,7 +42,11 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
-  requestUrl.search = '';
+  if (requestUrl.pathname.endsWith('.css') && event.request.destination !== 'style') {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+  requestUrl.searchParams.delete('v');
   const cacheKey = new Request(requestUrl.href);
   event.respondWith(caches.match(cacheKey).then(cached => cached || fetch(event.request).then(response => {
     if (response.ok) event.waitUntil(caches.open(CACHE).then(cache => cache.put(cacheKey, response.clone())));

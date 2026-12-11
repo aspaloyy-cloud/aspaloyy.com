@@ -1,4 +1,4 @@
-const APP_VERSION = '20261209-14';
+const APP_VERSION = '20261211-05';
 const LANGUAGE_KEY = 'manas-quiz-language';
 const USER_KEY = 'manas-quiz-user';
 const SPLASH_SEEN_KEY = 'manas-quiz-splash-seen';
@@ -543,7 +543,15 @@ class GodotSceneRenderer {
       if (!animation) continue;
       this.playAnimation(animation, node);
       const duration = animationDuration(animation);
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) onFinished?.(name);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (name === 'SplashAnimation') {
+          for (const path of ['VBoxContainer/SplashLogo', 'VBoxContainer/Label']) {
+            const element = this.nodeElements.get(path);
+            if (element) { element.style.opacity = '1'; element.style.translate = '0 0'; }
+          }
+          setTimeout(() => onFinished?.(name), 1200);
+        } else onFinished?.(name);
+      }
       else setTimeout(() => onFinished?.(name), duration * 1000);
     }
   }
@@ -1143,21 +1151,25 @@ function renderHomeDashboard(animate = true) {
 function animateDashboardIntro(root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || typeof Element.prototype.animate !== 'function') return;
   const groups = [
-    ['.home-header', 0, .3, .2],
-    ['.home-overview', .1, .3, .2],
-    ['.learning-method', .2, .3, .2],
-    ['.mode-grid', .3, .3, .2],
+    { selector: '.home-header', yStart: 0, yEnd: .3, fadeStart: 0, fadeEnd: .2, fadeEasing: 'linear' },
+    { selector: '.home-overview', yStart: .1, yEnd: .4, fadeStart: .1, fadeEnd: .3, fadeEasing: easingFor(.5) },
+    { selector: '.learning-method', yStart: .2, yEnd: .5, fadeStart: .2, fadeEnd: .4, fadeEasing: easingFor(.5) },
+    { selector: '.mode-grid', yStart: .3, yEnd: .6, fadeStart: .3, fadeEnd: .5, fadeEasing: 'linear' },
   ];
-  for (const [selector, delay, duration, fadeDuration] of groups) {
+  for (const group of groups) {
+    const { selector, yStart, yEnd, fadeStart, fadeEnd, fadeEasing } = group;
     const element = root.querySelector(selector);
     if (!element) continue;
     element.getAnimations().forEach(animation => animation.cancel());
-    const animation = element.animate([
-      { offset: 0, opacity: 0, transform: 'translateY(-20px)', easing: 'linear' },
-      { offset: fadeDuration / duration, opacity: 1, transform: 'translateY(-20px)', easing: 'cubic-bezier(0.33,1,0.68,1)' },
-      { offset: 1, opacity: 1, transform: 'translateY(0)' },
-    ], { duration: duration * 1000, delay: delay * 1000, fill: 'both' });
-    animation.finished.then(() => animation.cancel()).catch(() => {});
+    const tracks = [
+      element.animate([{ transform: 'translateY(-20px)' }, { transform: 'translateY(0)' }], {
+        duration: (yEnd - yStart) * 1000, delay: yStart * 1000, easing: easingFor(.5), fill: 'both',
+      }),
+      element.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: (fadeEnd - fadeStart) * 1000, delay: fadeStart * 1000, easing: fadeEasing, fill: 'both',
+      }),
+    ];
+    for (const animation of tracks) animation.finished.then(() => animation.cancel()).catch(() => {});
   }
 }
 function setLanguage(language) {
@@ -1781,7 +1793,7 @@ function showAppTab(tab) {
   if (tab === 'Home') {
     if (page) page.remove();
     if (!home) renderHomeDashboard();
-    else { const wasHidden = home.hidden; home.hidden = false; refreshHomeDashboard(home); if (wasHidden) animateDashboardIntro(home); }
+    else { home.hidden = false; refreshHomeDashboard(home); }
     scroll.scrollTop = 0;
     return;
   }
@@ -1879,9 +1891,12 @@ async function loadScene(file, supplementalFile = null, transition = null) {
   const host=file.includes('splash-screen')?document.querySelector('#splash-host'):document.querySelector('#scene-host');
   const renderer=new GodotSceneRenderer(host,model,supplemental||{});renderer.build();currentRenderer=renderer;
   if(file.includes('main-menu'))renderHomeDashboard();
+  let splashTransitioned = false;
   renderer.playAutoplay((animationName)=>{
     const finishedConnection=(model.connections||[]).find(connection=>connection.signal==='animation_finished'&&connection.method==='_on_animation_player_animation_finished');
-    if(finishedConnection&&file.includes('splash-screen')){
+    if(finishedConnection&&file.includes('splash-screen')&&animationName==='SplashAnimation'&&!splashTransitioned){
+      splashTransitioned = true;
+      try { localStorage.setItem(SPLASH_SEEN_KEY, '1'); } catch { /* Without storage, show the splash again on the next visit. */ }
       if (!readDisplayName()) showFirstRun(host);
       else {
         host.hidden=true;
@@ -1898,7 +1913,6 @@ async function boot() {
   let splashSeen = false;
   try { splashSeen = localStorage.getItem(SPLASH_SEEN_KEY) === '1'; } catch { /* Treat blocked storage as a fresh visit. */ }
   if (!splashSeen) {
-    try { localStorage.setItem(SPLASH_SEEN_KEY, '1'); } catch { /* The first-run screen can still be completed for this visit. */ }
     await loadScene('./scenes/splash-screen.json');
   } else if (!readDisplayName()) showFirstRun();
   else {
