@@ -257,9 +257,17 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .profile-avatar-column .app-secondary-action{min-height:40px;padding:9px 12px;text-align:center}
 .profile-remove-avatar{padding:4px 8px;border:0;background:transparent;color:#bca397;font:12px system-ui,sans-serif;cursor:pointer}
 .profile-remove-avatar:hover{color:#e5a396}
-.profile-edit-form{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:end;gap:10px}
-.profile-name-label{grid-column:1/-1;color:#c4a99b;font-size:13px}
+.profile-edit-form{display:grid;grid-template-columns:minmax(0,1fr);align-items:end;gap:10px}
+.profile-name-label{color:#c4a99b;font-size:13px}
 .profile-name-input{width:100%;min-width:0;height:48px;padding:0 13px;border:1px solid #70594a;border-radius:12px;background:#1a1613;color:#eee2d9;font:16px system-ui,-apple-system,"Segoe UI",sans-serif}
+.profile-edit-form[hidden],.profile-name-view[hidden],.profile-edit-name[hidden]{display:none!important}
+.profile-name-column{display:grid;justify-items:start;gap:14px;min-width:0}
+.profile-name-view{display:grid;gap:7px}
+.profile-name-value{max-width:100%;overflow-wrap:anywhere;color:#eee2d9;font:clamp(22px,3vw,30px)/1.2 ZeroCool,Georgia,serif}
+.profile-edit-name{min-height:42px;padding:9px 14px}
+.profile-edit-form{width:100%}
+.profile-cancel-name{min-height:48px;padding:11px 16px}
+.profile-name-actions{display:flex;flex-wrap:wrap;gap:10px}
 .profile-name-input:focus-visible,.avatar-crop-zoom:focus-visible,.avatar-crop-close:focus-visible,.profile-remove-avatar:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .profile-save-name{min-height:48px;padding:11px 16px;font-size:14px}
 .profile-storage-note{margin:16px 0 0;color:#bca397;font-size:12px;line-height:1.5}
@@ -296,8 +304,6 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 }
 @media(max-width:680px){
   .profile-editor-layout{grid-template-columns:minmax(0,1fr);gap:18px}
-  .profile-edit-form{grid-template-columns:minmax(0,1fr)}
-  .profile-name-label{grid-column:auto}
   .profile-save-name{width:max-content;max-width:100%}
   .avatar-crop-dialog{padding:16px;border-radius:16px}
   .first-run-screen{padding-inline:16px}

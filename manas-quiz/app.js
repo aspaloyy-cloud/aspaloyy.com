@@ -1,9 +1,9 @@
-const APP_VERSION = '20261211-05';
+const APP_VERSION = '20261214-01';
 const LANGUAGE_KEY = 'manas-quiz-language';
 const USER_KEY = 'manas-quiz-user';
 const SPLASH_SEEN_KEY = 'manas-quiz-splash-seen';
 const KY_UI = {
-  'Главная': 'Башкы бет', 'Библиотека': 'Суроолор', 'Достижения': 'Жетишкендиктер', 'Статистика': 'Статистика', 'Профиль': 'Профиль',
+  'Главная': 'Башкы бет', 'Библиотека': 'Суроолор', 'Достижения': 'Жетишкендиктер', 'Статистика': 'Статистика', 'Профиль': 'Жеке маалымат',
   'Открыть профиль': 'Профилди ачуу', 'План обучения': 'Окуу планы', 'Выполнение дневной цели': 'Күндүк максаттын аткарылышы',
   'Викторина': 'Викторина', 'Ответь на каждый вопрос из библиотеки.': 'Китепканадагы бардык суроого жооп бер.',
   'Привет, ': 'Салам, ', 'Привет, Асман': 'Салам, Асман', 'ТВОЙ ПЛАН': 'БҮГҮНКҮ ПЛАН', 'Занятие на сегодня': 'Бүгүнкү сабак',
@@ -22,12 +22,13 @@ const KY_UI = {
   'Не удалось загрузить базу': 'Суроолор базасын жүктөө мүмкүн болгон жок', 'Загружаем вопросы…': 'Суроолор жүктөлүүдө…',
   'Цель выполнена': 'Максат аткарылды', 'до дневной цели': 'күндүк максатка чейин', 'Повторить загрузку': 'Кайра жүктөө',
   'Продолжить: ': 'Улантуу: ', 'Закрепить результат': 'Билимди бекемдөө',
-  'новый вопрос': 'жаңы суроо', 'новых вопроса': 'жаңы суроо', 'новых вопросов': 'жаңы суроо',
+  'новый вопрос': 'жаңы суроо', 'новых вопроса': 'жаңы суроо', 'новых вопросов': 'жаңы суроо', '0 новых': '0 жаңы',
   'вопрос к повторению': 'кайталануучу суроо', 'вопроса к повторению': 'кайталануучу суроо', 'вопросов к повторению': 'кайталануучу суроо',
   ' вопросов': ' суроо', 'вопросов': 'суроо', 'Продолжить · ': 'Улантуу · ',
   'Добавить в закладки': 'Сакталганга кошуу', 'Убрать из закладок': 'Сакталгандардан алып салуу',
   'Вопрос сохранён.': 'Суроо сакталды.', 'Вопрос удалён из закладок.': 'Суроо сакталгандардан өчүрүлдү.',
   'Библиотека вопросов': 'Суроолор китепканасы', ' вопросов и ответов по эпосу «Манас»': ' «Манас» эпосу боюнча суроо жана жооп',
+  '0 к повторению': '0 суроо кайталоого',
   'Найти вопрос или ответ': 'Суроону же жоопту издөө', 'Поиск по вопросам и ответам': 'Суроо жана жоопторду издөө',
   'Все вопросы': 'Бардык суроолор', 'Закладки': 'Сакталган суроолор',
   'Закладок пока нет. Нажми ☆ у вопроса, чтобы сохранить его для изучения.': 'Азырынча сакталган суроолор жок. Үйрөнүү үчүн суроонун жанындагы ☆ бас.',
@@ -43,8 +44,9 @@ const KY_UI = {
   'Последние результаты': 'Акыркы жыйынтыктар', 'Здесь появится история завершённых занятий.': 'Бул жерде бүткөн сабактардын жыйынтыгы көрсөтүлөт.',
   'Занятие': 'Сабак', 'Дата не указана': 'Күнү көрсөтүлгөн эмес',
   'Вопросов пройдено': 'Жооп берилген суроолор', 'из ': 'ичинен ', 'верно с интервалами': 'аралык менен туура жооп берилди',
-  'Точность': 'Тактык', ' верных ответов': ' туура жооп', 'лучший результат — ': 'эң узак серия — ',
+  'Точность': 'Тактык', ' верных ответов': ' туура жооп',
   'ПОСЛЕДНИЕ 7 ДНЕЙ': 'АКЫРКЫ 7 КҮН', 'Ритм занятий': 'Окуу ыргагы', 'Количество вопросов, на которые ты ответил за день.': 'Күн сайын жооп берилген суроолордун саны.',
+  'Измеримый прогресс по ответам, повторам и дневной цели.': 'Жооптор, кайталоо жана күндүк максат боюнча жыйынтык.',
   'Количество ответов за последние семь дней': 'Акыркы жети күндөгү жооптордун саны', 'СОСТОЯНИЕ БАЗЫ': 'БАЗАНЫН АБАЛЫ',
   'Что учить дальше': 'Кийинки үйрөнө турган суроолор', 'Новые вопросы': 'Жаңы суроолор',
   'В процессе усвоения': 'Өздөштүрүлүп жатат', 'Завершённые занятия': 'Бүткөн сабактар',
@@ -77,10 +79,11 @@ const KY_UI = {
   'Имя сохраняется только в этом браузере.': 'Атың ушул браузерде гана сакталат.', 'Продолжить': 'Улантуу',
   'Выбери язык': 'Тилди танда', 'Имя нужно указать, чтобы начать.': 'Баштоо үчүн атыңды жаз.',
   'Например, Асман': 'Мисалы, Асман', 'Настройка профиля': 'Профилди жөндөө',
-  'Изменить профиль': 'Профилди өзгөртүү', 'Фотография профиля': 'Профиль сүрөтү',
+  'Изменить профиль': 'Профилди өзгөртүү', 'Фотография профиля': 'Профиль сүрөтү', 'УЧАСТНИК': 'КОЛДОНУУЧУ',
   'Фото обрезается до квадрата 1:1 и хранится только в этом браузере.': 'Сүрөт 1:1 квадрат кылып кесилет жана ушул браузерде гана сакталат.',
   'Выбрать изображение': 'Сүрөт тандоо', 'Изменить аватар': 'Аватарды өзгөртүү', 'Удалить аватар': 'Аватарды өчүрүү', 'Имя': 'Аты',
-  'Сохранить имя': 'Атын сактоо', 'Масштаб': 'Чоңойтуу', 'Перетащи изображение, чтобы выбрать область.': 'Керектүү бөлүгүн тандоо үчүн сүрөттү жылдыр.',
+  'Имя профиля': 'Атың', 'Изменить имя': 'Атын өзгөртүү', 'Сохранить имя': 'Атын сактоо',
+  'Масштаб': 'Чоңойтуу', 'Перетащи изображение, чтобы выбрать область.': 'Керектүү бөлүгүн тандоо үчүн сүрөттү жылдыр.',
   'Обрезка аватара': 'Аватарды кесүү', 'Сохранить аватар': 'Аватарды сактоо', 'Отменить': 'Жокко чыгаруу',
   'Закрыть обрезку': 'Кесүүнү жабуу', 'Изображение слишком большое. Выбери файл до 15 МБ.': 'Сүрөт өтө чоң. 15 МБдан кичине файл танда.',
   'Не удалось открыть изображение. Выбери другой файл.': 'Сүрөттү ачуу мүмкүн болгон жок. Башка файл танда.',
@@ -134,6 +137,7 @@ function tr(text) {
     [/^(\d+) (?:новый вопрос|новых вопроса|новых вопросов)$/, (_, n) => `${n} жаңы суроо`],
     [/^(\d+) (?:вопрос к повторению|вопроса к повторению|вопросов к повторению)$/, (_, n) => `${n} суроо кайталоого`],
     [/^(\d+) верных ответов$/, (_, n) => `${n} туура жооп`],
+    [/^лучший результат — (.+)$/, (_, result) => `Эң жакшы жыйынтык — ${result}`],
     [/^из (\d+)$/, (_, n) => `${n} суроонун ичинен`],
     [/^(\d+) до дневной цели$/, (_, n) => `Күндүк максатка чейин: ${n}`],
     [/^Продолжить: (.+)$/, (_, mode) => `Улантуу: ${tr(mode)}`],
@@ -628,6 +632,21 @@ let memoryProgress = {};
 function dayKey(date = new Date()) {
   return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
 }
+const KY_MONTHS = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const KY_WEEKDAYS = ['жекшемби', 'дүйшөмбү', 'шейшемби', 'шаршемби', 'бейшемби', 'жума', 'ишемби'];
+const KY_WEEKDAYS_SHORT = ['Жк', 'Дш', 'Шш', 'Шр', 'Бш', 'Жм', 'Иш'];
+function formatHomeDate(date) {
+  if (currentLanguage === 'ky') return `${KY_WEEKDAYS[date.getDay()]}, ${date.getDate()}-${KY_MONTHS[date.getMonth()]}`.toLocaleUpperCase('ky-KG');
+  return new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }).format(date).toLocaleUpperCase('ru-RU');
+}
+function formatShortDate(date) {
+  if (currentLanguage === 'ky') return `${date.getDate()} ${KY_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  return new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium' }).format(date);
+}
+function formatShortWeekday(date) {
+  if (currentLanguage === 'ky') return KY_WEEKDAYS_SHORT[date.getDay()];
+  return new Intl.DateTimeFormat('ru-RU', { weekday: 'short' }).format(date).replace('.', '');
+}
 function russianPlural(value, one, few, many) {
   const number = Math.abs(Number(value)) % 100;
   const last = number % 10;
@@ -637,6 +656,7 @@ function russianPlural(value, one, few, many) {
   return many;
 }
 function questionWord(value) {
+  if (currentLanguage === 'ky') return 'суроо';
   return russianPlural(value, 'вопрос', 'вопроса', 'вопросов');
 }
 function readProgress() {
@@ -777,10 +797,8 @@ function masteryCount(progress = readProgress()) {
 }
 function updateHomeProgress() {
   const scroll = currentRenderer?.nodeElements.get('VBoxContainer/ScrollContainer');
-  const quizScreen = document.querySelector('#quizScreen');
-  if (!scroll || !scroll.querySelector(':scope > .home-dashboard')) return;
-  if (currentTab === 'Home' && quizScreen?.hidden) renderHomeDashboard();
-  else refreshHomeDashboard();
+  const dashboard = scroll?.querySelector(':scope > .home-dashboard');
+  if (dashboard) refreshHomeDashboard(dashboard);
 }
 function saveSession() {
   if (!quizRound.length) return;
@@ -1037,7 +1055,9 @@ function modeButton(mode, title, description, countText, index) {
   const button = makeElement('button', 'mode-card mode-card-' + mode);
   button.type = 'button';
   button.dataset.startMode = mode;
-  button.setAttribute('aria-label', tr(title + '. ' + description + ' ' + countText));
+  button.dataset.labelTitle = title;
+  button.dataset.labelDescription = description;
+  button.setAttribute('aria-label', `${tr(title)}. ${tr(description)} ${tr(countText)}`);
   const copy = makeElement('span', 'mode-copy');
   copy.append(makeElement('strong', 'mode-title', title),
     makeElement('span', 'mode-description', description),
@@ -1152,8 +1172,8 @@ function animateDashboardIntro(root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || typeof Element.prototype.animate !== 'function') return;
   const groups = [
     { selector: '.home-header', yStart: 0, yEnd: .3, fadeStart: 0, fadeEnd: .2, fadeEasing: 'linear' },
-    { selector: '.home-overview', yStart: .1, yEnd: .4, fadeStart: .1, fadeEnd: .3, fadeEasing: easingFor(.5) },
-    { selector: '.learning-method', yStart: .2, yEnd: .5, fadeStart: .2, fadeEnd: .4, fadeEasing: easingFor(.5) },
+    { selector: '.daily-card', yStart: .1, yEnd: .4, fadeStart: .1, fadeEnd: .3, fadeEasing: easingFor(.5) },
+    { selector: '.learning-snapshot', yStart: .2, yEnd: .5, fadeStart: .2, fadeEnd: .4, fadeEasing: easingFor(.5) },
     { selector: '.mode-grid', yStart: .3, yEnd: .6, fadeStart: .3, fadeEnd: .5, fadeEasing: 'linear' },
   ];
   for (const group of groups) {
@@ -1208,7 +1228,7 @@ function refreshHomeDashboard(root = document.querySelector('#scene-host .home-d
   const studied = Object.values(progress.questionProgress).filter(record => record.seen).length;
   const learned = masteryCount(progress);
   const streak = completedStreak(progress);
-  const dayLabel = new Intl.DateTimeFormat(uiLocale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+  const dayLabel = formatHomeDate(new Date());
   const date = root.querySelector('.home-kicker');
   if (date) date.textContent = dayLabel.toLocaleUpperCase(uiLocale());
   const fill = root.querySelector('[data-daily-fill]');
@@ -1257,6 +1277,7 @@ function refreshHomeDashboard(root = document.querySelector('#scene-host .home-d
       count.textContent = tr('Продолжить · ' + answered + ' / ' + saved.round.length);
     } else if (mode === 'new' && count) count.textContent = tr(fresh + ' ' + russianPlural(fresh, 'новый вопрос', 'новых вопроса', 'новых вопросов'));
     else if (mode === 'review' && count) count.textContent = tr(due + ' ' + russianPlural(due, 'вопрос к повторению', 'вопроса к повторению', 'вопросов к повторению'));
+    if (count) button.setAttribute('aria-label', `${tr(button.dataset.labelTitle)}. ${tr(button.dataset.labelDescription)} ${count.textContent}`);
     button.disabled = !questionBankReady || (available === 0 && !saved);
   });
 }
@@ -1408,8 +1429,7 @@ function renderAchievements(page, progress) {
   attempts.slice(0, 10).forEach((attempt, index) => {
     const row = makeElement('li', 'app-attempt');
     const date = attempt.completedAt ? new Date(attempt.completedAt) : null;
-    const dateLabel = date && !Number.isNaN(date.valueOf())
-      ? new Intl.DateTimeFormat(uiLocale(), { dateStyle: 'medium' }).format(date) : tr('Дата не указана');
+    const dateLabel = date && !Number.isNaN(date.valueOf()) ? formatShortDate(date) : tr('Дата не указана');
     const mode = tr(MODE_LABELS[attempt.mode] || 'Занятие');
     row.append(makeElement('span', 'app-attempt-rank', String(index + 1).padStart(2, '0')),
       makeElement('span', 'app-attempt-date', dateLabel + ' · ' + mode),
@@ -1454,7 +1474,7 @@ function renderStatistics(page, progress) {
     const fill = makeElement('span', 'activity-fill');
     fill.style.height = Math.max(count ? 8 : 0, count / max * 100) + '%';
     bar.append(fill);
-    const label = makeElement('span', 'activity-label', new Intl.DateTimeFormat(uiLocale(), { weekday: 'short' }).format(item.date).replace('.', ''));
+    const label = makeElement('span', 'activity-label', formatShortWeekday(item.date));
     column.append(value, bar, label);
     bars.append(column);
   }
@@ -1621,6 +1641,7 @@ function openAvatarCrop(file) {
     confirm.addEventListener('click', async () => {
       confirm.disabled = true;
       try {
+        const editingName = !document.querySelector('.profile-edit-form')?.hidden;
         const nameDraft = document.querySelector('#profileDisplayName')?.value;
         const blob = await new Promise((resolve, reject) => {
           canvas.toBlob(value => value ? resolve(value) : reject(new Error('Avatar encoding failed')), 'image/jpeg', .9);
@@ -1635,8 +1656,7 @@ function openAvatarCrop(file) {
         closeCrop();
         refreshUserIdentity();
         showAppTab('Profile');
-        const refreshedNameInput = document.querySelector('#profileDisplayName');
-        if (refreshedNameInput && nameDraft !== undefined) refreshedNameInput.value = nameDraft;
+        restoreProfileNameEditor(editingName, nameDraft);
         showToast('Аватар обновлён.');
       } catch {
         confirm.disabled = false;
@@ -1677,18 +1697,26 @@ function renderProfileEditor(page) {
     const removeAvatar = makeElement('button', 'profile-remove-avatar', 'Удалить аватар');
     removeAvatar.type = 'button';
     removeAvatar.addEventListener('click', () => {
+      const editingName = !document.querySelector('.profile-edit-form')?.hidden;
       const nameDraft = document.querySelector('#profileDisplayName')?.value;
       if (!saveUserProfile({ ...readUserProfile(), avatarDataUrl: '' })) { showToast('Не удалось удалить аватар.'); return; }
       refreshUserIdentity();
       showAppTab('Profile');
-      const refreshedNameInput = document.querySelector('#profileDisplayName');
-      if (refreshedNameInput && nameDraft !== undefined) refreshedNameInput.value = nameDraft;
+      restoreProfileNameEditor(editingName, nameDraft);
       showToast('Аватар удалён.');
     });
     avatarColumn.append(removeAvatar);
   }
+  const nameColumn = makeElement('div', 'profile-name-column');
+  const nameView = makeElement('div', 'profile-name-view');
+  const nameLabel = makeElement('span', 'profile-name-label', 'Имя профиля');
+  const nameValue = makeElement('strong', 'profile-name-value', profile.name || 'Асман');
+  nameView.append(nameLabel, nameValue);
+  const editName = makeElement('button', 'app-secondary-action profile-edit-name', 'Изменить имя');
+  editName.type = 'button';
   const form = document.createElement('form');
   form.className = 'profile-edit-form';
+  form.hidden = true;
   const label = makeElement('label', 'profile-name-label', 'Имя');
   label.htmlFor = 'profileDisplayName';
   const nameInput = document.createElement('input');
@@ -1703,7 +1731,24 @@ function renderProfileEditor(page) {
   nameInput.placeholder = tr('Например, Асман');
   const saveName = makeElement('button', 'app-primary-action profile-save-name', 'Сохранить имя');
   saveName.type = 'submit';
-  form.append(label, nameInput, saveName);
+  const cancelName = makeElement('button', 'app-secondary-action profile-cancel-name', 'Отменить');
+  cancelName.type = 'button';
+  const nameActions = makeElement('div', 'profile-name-actions');
+  nameActions.append(saveName, cancelName);
+  form.append(label, nameInput, nameActions);
+  editName.addEventListener('click', () => {
+    nameView.hidden = true;
+    editName.hidden = true;
+    form.hidden = false;
+    nameInput.value = readUserProfile().name || 'Асман';
+    nameInput.focus({ preventScroll: true });
+  });
+  cancelName.addEventListener('click', () => {
+    nameInput.value = readUserProfile().name || 'Асман';
+    form.hidden = true;
+    nameView.hidden = false;
+    editName.hidden = false;
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const name = nameInput.value.trim().replace(/\s+/g, ' ').slice(0, 24);
@@ -1713,9 +1758,22 @@ function renderProfileEditor(page) {
     showAppTab('Profile');
     showToast('Имя обновлено.');
   });
-  layout.append(avatarColumn, form);
+  nameColumn.append(nameView, editName, form);
+  layout.append(avatarColumn, nameColumn);
   card.append(layout, makeElement('p', 'profile-storage-note', 'Аватар обрезается до квадрата 1:1. Имя и фото хранятся только в этом браузере.'));
   page.append(card);
+}
+function restoreProfileNameEditor(editing, draft) {
+  if (!editing) return;
+  const form = document.querySelector('.profile-edit-form');
+  const view = document.querySelector('.profile-name-view');
+  const editButton = document.querySelector('.profile-edit-name');
+  const input = document.querySelector('#profileDisplayName');
+  if (!form || !view || !editButton || !input) return;
+  form.hidden = false;
+  view.hidden = true;
+  editButton.hidden = true;
+  if (draft !== undefined) input.value = draft;
 }
 function renderProfile(page, progress) {
   addViewHeading(page, 'Профиль', 'Настройки обучения и перенос локального прогресса.');

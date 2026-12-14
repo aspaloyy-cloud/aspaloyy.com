@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="Aspaloyy — независимая студия игр и приложений из Бишкека. Откройте Manas Quiz, Span It и другие проекты.">
-  <meta property="og:title" content="Aspaloyy — игры и приложения">
-  <meta property="og:description" content="Игры, инструменты и цифровые истории из Бишкека.">
+  <meta name="theme-color" content="#111722">
+  <meta name="description" content="Manas Quiz и приложения Aspaloyy.">
+  <meta property="og:title" content="Aspaloyy — Manas Quiz и приложения">
+  <meta property="og:description" content="Викторина по эпосу «Манас», игры и приложения Aspaloyy.">
   <meta property="og:url" content="https://aspaloyy.com/">
-  <title>Aspaloyy — игры и приложения</title>
-  <link rel="icon" href="/manas-quiz/assets/Aspalloy%20LLC%20logo.png" type="image/png">
+  <title>Aspaloyy — Manas Quiz и приложения</title>
+  <link rel="icon" href="/images/manas-quiz-icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,110 +22,87 @@
 
   <header class="site-header">
     <div class="site-width header-inner">
-      <a class="brand" href="#top" aria-label="Aspaloyy — главная">
-        <img src="/manas-quiz/assets/Aspalloy%20LLC%20logo.png" alt="" width="42" height="42">
+      <a class="brand" href="#top" aria-label="Aspaloyy">
+        <img src="/manas-quiz/assets/Aspalloy%20LLC%20logo.png" alt="" width="28" height="28">
         <span>aspaloyy</span>
       </a>
-      <nav class="site-nav" aria-label="Основная навигация">
+      <nav class="site-nav" aria-label="Навигация">
         <a href="#catalog" data-copy="navProjects">Проекты</a>
-        <a href="#studio" data-copy="navStudio">Студия</a>
       </nav>
-      <div class="header-tools">
-        <a class="header-contact" href="mailto:aspaloyy@gmail.com" data-copy="contact">Связаться</a>
-        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
-      </div>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
     </div>
   </header>
 
   <main id="top">
     <section class="hero site-width" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span><span data-copy="heroEyebrow">НЕЗАВИСИМАЯ СТУДИЯ · БИШКЕК</span></p>
-        <h1 id="hero-title" data-copy="heroTitle">Игры и идеи,<br><span>в которые хочется</span><br>возвращаться.</h1>
-        <p class="hero-description" data-copy="heroDescription">Aspaloyy создаёт игры и приложения с собственным характером — от кыргызского эпоса до маленьких ежедневных открытий.</p>
-        <div class="hero-actions">
-          <a class="button button-blue" href="#catalog"><span data-copy="explore">Смотреть проекты</span><span aria-hidden="true">↓</span></a>
-          <span class="hero-note"><span class="status-dot"></span><span data-copy="madeIn">Сделано с интересом в Бишкеке</span></span>
-        </div>
-        <div class="hero-facts" aria-label="Aspaloyy">
-          <div><strong>01</strong><span data-copy="factGames">Игры</span></div>
-          <div><strong>02</strong><span data-copy="factTools">Приложения</span></div>
-          <div><strong>KG</strong><span data-copy="factRoots">Кыргызстан</span></div>
-        </div>
+        <h1 id="hero-title" data-copy="heroTitle">Манас<br><span>таануу</span></h1>
+        <p class="hero-description" data-copy="heroDescription">Викторина по эпосу «Манас».</p>
+        <a class="button button-blue" href="/manas-quiz/"><span data-copy="playQuiz">Начать викторину</span><span aria-hidden="true">↗</span></a>
       </div>
 
-      <div class="hero-stage" id="hero-stage" aria-label="Manas Quiz — викторина об эпосе Манас">
+      <div class="hero-stage" id="hero-stage" aria-label="Manas Quiz">
         <canvas class="particle-field" id="particle-field" aria-hidden="true"></canvas>
         <div class="stage-glow" aria-hidden="true"></div>
         <div class="stage-orbit orbit-a" aria-hidden="true"></div>
         <div class="stage-orbit orbit-b" aria-hidden="true"></div>
         <a class="hero-product" href="/manas-quiz/" aria-label="Открыть Manas Quiz">
-          <img class="hero-screenshot" src="/images/manas-quiz-home.jpeg" alt="Главный экран викторины Manas Quiz" fetchpriority="high">
-          <span class="hero-product-caption"><span class="caption-logo"><img src="/manas-quiz/assets/Aspalloy%20LLC%20logo.png" alt="" width="34" height="34"></span><span><strong>Manas Quiz</strong><small data-copy="featureTag">Викторина в браузере</small></span><span class="caption-arrow" aria-hidden="true">↗</span></span>
+          <img class="hero-screenshot" src="/images/manas-quiz-home.jpeg" alt="Главный экран Manas Quiz" fetchpriority="high">
+          <span class="hero-product-caption"><img src="/manas-quiz/assets/Manas-Quiz-icon.png" alt="" width="34" height="34"><strong>Manas Quiz</strong><span class="caption-arrow" aria-hidden="true">↗</span></span>
         </a>
       </div>
     </section>
 
     <section class="catalog site-width" id="catalog" aria-labelledby="catalog-title">
       <div class="section-heading reveal">
-        <div><p class="eyebrow"><span class="eyebrow-line"></span><span data-copy="catalogEyebrow">ВЫБЕРИ СВОЁ</span></p><h2 id="catalog-title" data-copy="catalogTitle">Проекты Aspaloyy</h2></div>
-        <p class="section-aside" data-copy="catalogAside">Каждый проект начинается с любопытства.<br>Выбери и попробуй.</p>
+        <h2 id="catalog-title" data-copy="catalogTitle">Игры и приложения</h2>
       </div>
-      <div class="catalog-controls">
-        <div class="filter-list" role="group" aria-label="Фильтр проектов">
-          <button class="filter-chip active" type="button" data-filter="all" data-copy="filterAll" aria-pressed="true">Все проекты</button>
-          <button class="filter-chip" type="button" data-filter="game" data-copy="filterGames" aria-pressed="false">Игры</button>
-          <button class="filter-chip" type="button" data-filter="app" data-copy="filterApps" aria-pressed="false">Приложения</button>
-          <button class="filter-chip" type="button" data-filter="web" data-copy="filterWeb" aria-pressed="false">В браузере</button>
-        </div>
-        <label class="search-field"><span aria-hidden="true">⌕</span><input id="catalog-search" type="search" placeholder="Найти проект" data-placeholder="searchPlaceholder" aria-label="Найти проект"></label>
-      </div>
-
       <div class="project-grid" id="project-grid">
-        <article class="project-card project-manas reveal" data-kind="game web" data-search="manas quiz манас викторина эпос кыргызский кыргыз тили">
-          <a class="project-art art-manas" href="/manas-quiz/" aria-label="Открыть Manas Quiz">
-            <img src="/images/manas-quiz-home.jpeg" alt="Главный экран Manas Quiz" loading="lazy">
-            <span class="art-shade"></span><span class="art-number">01</span><span class="art-open" aria-hidden="true">↗</span>
+        <article class="project-card project-manas reveal">
+          <a class="project-art art-quiz" href="/manas-quiz/" aria-label="Открыть Manas Quiz">
+            <span class="quiz-icon-halo" aria-hidden="true"></span>
+            <img src="/images/manas-quiz-icon.png" alt="Иконка Manas Quiz" loading="lazy">
           </a>
-          <div class="project-info"><div class="project-kicker"><span data-copy="quizKicker">ВИКТОРИНА</span><span class="project-platform">WEB · KG / RU</span></div><div class="project-title-row"><h3>Manas Quiz</h3><span class="project-arrow" aria-hidden="true">↗</span></div><p data-copy="quizSummary">Изучай эпос «Манас» короткими занятиями, проверяй знания и возвращайся к сложным вопросам.</p><a class="text-link" href="/manas-quiz/"><span data-copy="openQuiz">Открыть викторину</span><span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="project-card project-span reveal" data-kind="game app" data-search="span it аркада arcade реакция">
-          <a class="project-art art-mobile" href="https://play.google.com/store/apps/details?id=com.aspaloyy.spanit" target="_blank" rel="noopener noreferrer" aria-label="Span It в Google Play">
-            <span class="mobile-halo" aria-hidden="true"></span><img src="/images/span-it-screen-1.jpg" alt="Экран игры Span It" loading="lazy"><span class="art-number">02</span><span class="art-open" aria-hidden="true">↗</span>
-          </a>
-          <div class="project-info"><div class="project-kicker"><span data-copy="spanKicker">АРКАДА</span><span class="project-platform">ANDROID</span></div><div class="project-title-row"><h3>Span It</h3><span class="project-arrow" aria-hidden="true">↗</span></div><p data-copy="spanSummary">Короткие игровые раунды, в которых решают реакция, точность и правильный момент.</p><a class="text-link" href="https://play.google.com/store/apps/details?id=com.aspaloyy.spanit" target="_blank" rel="noopener noreferrer"><span data-copy="googlePlay">Google Play</span><span aria-hidden="true">↗</span></a></div>
-        </article>
-
-        <article class="project-card project-calculator reveal" data-kind="app" data-search="calculator калькулятор вычисления инструмент">
-          <a class="project-art art-mobile art-calc" href="https://play.google.com/store/apps/details?id=com.aspaloyy.calculator" target="_blank" rel="noopener noreferrer" aria-label="Calculator в Google Play">
-            <span class="calc-glyph" aria-hidden="true">∑</span><img src="/images/calculator-screen-1.jpg" alt="Экран приложения Calculator" loading="lazy"><span class="art-number">03</span><span class="art-open" aria-hidden="true">↗</span>
-          </a>
-          <div class="project-info"><div class="project-kicker"><span data-copy="calcKicker">ИНСТРУМЕНТ</span><span class="project-platform">ANDROID</span></div><div class="project-title-row"><h3>Calculator</h3><span class="project-arrow" aria-hidden="true">↗</span></div><p data-copy="calculatorSummary">Научные вычисления и нужные функции в простом ежедневном инструменте.</p><a class="text-link" href="https://play.google.com/store/apps/details?id=com.aspaloyy.calculator" target="_blank" rel="noopener noreferrer"><span data-copy="googlePlay">Google Play</span><span aria-hidden="true">↗</span></a></div>
-        </article>
-
-        <article class="project-card project-upcoming reveal" data-kind="game" data-search="manas prologue манас пролог ролевая игра разработка">
-          <div class="project-art art-prologue" aria-label="Manas: Prologue — концепт проекта">
-            <svg class="mountain-art" viewBox="0 0 720 440" role="img" aria-labelledby="mountain-title"><title id="mountain-title">Силуэты гор на рассвете</title><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#26334b"/><stop offset="1" stop-color="#141a27"/></linearGradient><linearGradient id="snow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8495ad"/><stop offset="1" stop-color="#3e4c64"/></linearGradient></defs><rect width="720" height="440" fill="url(#sky)"/><circle cx="520" cy="126" r="58" fill="#d5a56f" opacity=".78"/><path d="M0 338 141 178l70 89 106-162 181 236 68-91 154 111v79H0Z" fill="#303d53"/><path d="m210 267 107-162 91 119-66-45-30 37-33-18-37 44Z" fill="url(#snow)"/><path d="m470 341 96-91 64 49 41-22 49 44v71H0v-24l130-79 82 39 70-27 79 48Z" fill="#1d293c"/><path d="M0 387q150-25 300 3t420-2v52H0Z" fill="#141a27"/></svg>
-            <span class="prologue-monogram" aria-hidden="true">M<span>·</span></span><span class="art-number">04</span><span class="development-label" data-copy="inDev">В разработке</span>
+          <div class="project-info">
+            <h3>Manas Quiz</h3>
+            <p data-copy="manasSummary">Викторина по эпосу «Манас».</p>
+            <a class="text-link" href="/manas-quiz/"><span data-copy="openQuiz">Открыть викторину</span><span aria-hidden="true">↗</span></a>
           </div>
-          <div class="project-info"><div class="project-kicker"><span data-copy="rpgKicker">ПРИКЛЮЧЕНИЕ · RPG</span><span class="project-platform platform-soon" data-copy="comingSoon">СКОРО</span></div><div class="project-title-row"><h3>Manas: Prologue</h3></div><p data-copy="rpgSummary">История-приквел в мире эпоса «Манас». Сейчас проект находится в разработке.</p><a class="text-link text-link-muted" href="mailto:aspaloyy@gmail.com"><span data-copy="followProject">Следить за проектом</span><span aria-hidden="true">↗</span></a></div>
         </article>
-      </div>
-      <p class="empty-state" id="empty-state" hidden data-copy="emptySearch">Ничего не найдено. Попробуйте другой запрос.</p>
-      <p class="catalog-count" id="catalog-count" aria-live="polite">4 проекта</p>
-    </section>
 
-    <section class="studio-section" id="studio" aria-labelledby="studio-title">
-      <div class="studio-inner site-width reveal">
-        <div class="studio-emblem"><img src="/manas-quiz/assets/Aspalloy%20LLC%20logo.png" alt="Aspaloyy" loading="lazy"></div>
-        <div class="studio-copy"><p class="eyebrow"><span class="eyebrow-line"></span><span data-copy="studioEyebrow">НЕБОЛЬШАЯ НЕЗАВИСИМАЯ СТУДИЯ</span></p><h2 id="studio-title" data-copy="studioTitle">Свои миры.<br><span>Свой способ рассказать.</span></h2><p data-copy="studioDescription">Aspaloyy — проекты Аслана Рахманова из Бишкека. Игры, полезные приложения и истории, в которых важны внимание к деталям и уважение к теме.</p></div>
-        <a class="studio-contact" href="mailto:aspaloyy@gmail.com"><span data-copy="talkToUs">Написать нам</span><span aria-hidden="true">↗</span></a>
-        <div class="studio-index" aria-hidden="true">KG<br><span>42°52′N</span></div>
+        <article class="project-card project-span reveal">
+          <a class="project-art art-mobile" href="https://play.google.com/store/apps/details?id=com.aspaloyy.spanit" target="_blank" rel="noopener noreferrer" aria-label="Span It в Google Play">
+            <span class="mobile-halo" aria-hidden="true"></span>
+            <img src="/images/span-it-screen-1.jpg" alt="" loading="lazy">
+          </a>
+          <div class="project-info">
+            <h3>Span It</h3>
+            <p data-copy="spanSummary">Аркадная игра на реакцию и точный расчёт момента.</p>
+            <a class="text-link" href="https://play.google.com/store/apps/details?id=com.aspaloyy.spanit" target="_blank" rel="noopener noreferrer"><span data-copy="googlePlay">Google Play</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card project-calculator reveal">
+          <a class="project-art art-mobile art-calc" href="https://play.google.com/store/apps/details?id=com.aspaloyy.calculator" target="_blank" rel="noopener noreferrer" aria-label="Calculator в Google Play">
+            <span class="calc-glyph" aria-hidden="true">∑</span>
+            <img src="/images/calculator-screen-1.jpg" alt="" loading="lazy">
+          </a>
+          <div class="project-info">
+            <h3>Calculator</h3>
+            <p data-copy="calculatorSummary">Научный калькулятор с историей вычислений.</p>
+            <a class="text-link" href="https://play.google.com/store/apps/details?id=com.aspaloyy.calculator" target="_blank" rel="noopener noreferrer"><span data-copy="googlePlay">Google Play</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer site-width"><a class="brand footer-brand" href="#top"><img src="/manas-quiz/assets/Aspalloy%20LLC%20logo.png" alt="" width="34" height="34" loading="lazy"><span>aspaloyy</span></a><span class="copyright">© <span id="year">2026</span> Aslan Rahmanov · Bishkek</span><div class="footer-links"><a href="https://github.com/aspaloyy" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:aspaloyy@gmail.com">Email ↗</a></div></footer>
+  <footer class="site-footer site-width">
+    <a class="brand footer-brand" href="/" aria-label="Aspaloyy">
+      <img src="/manas-quiz/assets/Aspalloy%20LLC%20logo.png" alt="" width="24" height="24" loading="lazy">
+      <span>aspaloyy</span>
+    </a>
+    <a class="publisher-link" href="https://play.google.com/store/apps/dev?id=8055300163983735296" target="_blank" rel="noopener noreferrer" data-copy="publisherLink">Игры и приложения от Aspaloyy <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>
