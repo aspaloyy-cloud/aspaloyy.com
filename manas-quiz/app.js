@@ -1,4 +1,4 @@
-const APP_VERSION = '20261216-02';
+const APP_VERSION = '20261216-05';
 const LANGUAGE_KEY = 'manas-quiz-language';
 const USER_KEY = 'manas-quiz-user';
 const SPLASH_SEEN_KEY = 'manas-quiz-splash-seen';
@@ -840,12 +840,11 @@ function courseTestDefinitions() {
   const total = coursePathLessons().length;
   const checkpoints = [];
   for (let end = 5; end < total; end += 5) {
-    const start = end - 4;
     checkpoints.push({
       id: `checkpoint-${end}`,
       lessonCount: end,
-      title: { ru: `Проверка · уроки ${String(start).padStart(2, '0')}–${String(end).padStart(2, '0')}`, ky: `Тест · ${String(start).padStart(2, '0')}–${String(end).padStart(2, '0')}-сабактар` },
-      description: { ru: `Смешанный тест по темам первых ${end} пройденных уроков.`, ky: `Өтүлгөн алгачкы ${end} сабактын темалары боюнча аралаш тест.` },
+      title: { ru: `Проверка тем 01–${String(end).padStart(2, '0')}`, ky: `01–${String(end).padStart(2, '0')}-сабактар боюнча тест` },
+      description: { ru: `Смешанный тест по всем темам первых ${end} пройденных уроков.`, ky: `Өтүлгөн алгачкы ${end} сабактын бардык темалары боюнча аралаш тест.` },
     });
   }
   checkpoints.push({
@@ -1022,7 +1021,10 @@ function bestStreak(progress = readProgress()) {
   return best;
 }
 function masteryCount(progress = readProgress()) {
-  return Object.values(progress.questionProgress).filter(record => Number(record.mastery) >= 3).length;
+  return questionBank.filter(item => Number(questionRecord(item, progress).mastery) >= 3).length;
+}
+function questionBankSeenCount(progress = readProgress()) {
+  return questionBank.filter(item => questionRecord(item, progress).seen).length;
 }
 function updateHomeProgress() {
   const scroll = currentRenderer?.nodeElements.get('VBoxContainer/ScrollContainer');
@@ -2060,9 +2062,15 @@ function renderCourseLesson(page, lesson) {
     actions.append(nextButton);
   } else {
     const lastResult = readProgress().courseProgress.quizResults[lesson.id];
+    const required = quizPassThreshold(quizCount);
+    const requirement = currentLanguage === 'ky'
+      ? `Өтүү үчүн ${required} / ${quizCount} суроого туура жооп бер.`
+      : `Для зачёта правильно ответь минимум на ${required} ${russianPlural(required, 'вопрос', 'вопроса', 'вопросов')} из ${quizCount}.`;
     const hintText = lastResult && !lastResult.passed
-      ? `${courseLabel('miniQuizFailed')}: ${lastResult.score} / ${lastResult.total}. ${courseLabel('testRetry')}.`
-      : courseViewState.answerRevealed ? courseLabel('miniQuiz') : courseLabel('finishRecall');
+      ? `${courseLabel('miniQuizFailed')}: ${lastResult.score} / ${lastResult.total}. ${requirement} ${courseLabel('testRetry')}.`
+      : currentLanguage === 'ky'
+        ? `${requirement} Тестти каалаган учурда жаап, кийин улантсаң болот.`
+        : `${requirement} Викторину можно закрыть в любой момент и продолжить позже.`;
     actions.append(makeElement('p', 'course-completion-hint', hintText), quizAction);
   }
   page.append(actions);
@@ -2154,7 +2162,7 @@ function renderAchievements(page, progress) {
     ['steady-week', 'Ритм учёбы', 'Выполняй дневную цель три дня подряд.', bestStreak(progress) >= 3],
     ['sharp-memory', 'Точная память', 'Получи 80% или выше хотя бы в одном раунде.', attempts.some(item => Number(item.percent) >= 80)],
     ['mastered', 'Уверенное знание', 'Усвой десять вопросов: трижды ответь верно с интервалами.', learned >= 10],
-    ['collector', 'Вся база', 'Ответь на каждый вопрос из библиотеки.', questionBank.length > 0 && seen >= questionBank.length],
+    ['collector', 'Вся база', 'Ответь на каждый вопрос из библиотеки.', questionBank.length > 0 && unseenQuestions(progress).length === 0],
     ['bookmarks', 'Личная подборка', 'Сохрани десять вопросов в закладки.', progress.bookmarks.length >= 10],
   ];
   const unlocked = definitions.filter(item => item[3]).length;
@@ -2198,7 +2206,7 @@ function renderAchievements(page, progress) {
 }
 function renderStatistics(page, progress) {
   const activity = progress.dailyActivity || {};
-  const seen = Object.values(progress.questionProgress).filter(record => record.seen).length;
+  const seen = questionBankSeenCount(progress);
   const learned = masteryCount(progress);
   const due = reviewQuestions(progress).length;
   const newCount = unseenQuestions(progress).length;
