@@ -205,6 +205,76 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
 .bookmark-toggle{width:44px;border:0;background:transparent;color:#e6a15c;font-size:24px;cursor:pointer}
 .app-question-answer{margin:0;padding:0 16px 16px;color:#d4bbae;font-size:14px;line-height:1.65;white-space:pre-line}
 .app-empty-state{margin:0;padding:18px;border-radius:14px;background:#30251f;color:#c4a99b;line-height:1.55}
+.course-view-switch{display:inline-flex;align-self:flex-start;gap:4px;max-width:100%;padding:4px;border:1px solid rgba(196,169,155,.12);border-radius:14px;background:#30251f}
+.course-view-tab{min-height:40px;padding:9px 16px;border:0;border-radius:10px;background:transparent;color:#bca397;font:600 13px system-ui,sans-serif;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.course-view-tab.is-active{background:#42352e;color:#f1ba7b;box-shadow:inset 0 0 0 1px rgba(230,161,92,.2)}
+.course-view-tab:focus-visible,.course-lesson-row:focus-visible,.course-back-button:focus-visible,.course-reveal-answer:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
+.course-overview{position:relative;display:grid;gap:18px;overflow:hidden;padding:clamp(20px,3vw,30px);border:1px solid rgba(196,169,155,.13);border-radius:22px;background:#42352e}
+.course-overview:before{position:absolute;inset:0 0 0 auto;width:min(42%,360px);content:"";background:url("./assets/BG-Card-Engraving.png") right center/auto 140% no-repeat;opacity:.24;filter:brightness(1.7) saturate(1.15) sepia(.2);mask-image:linear-gradient(to right,transparent,#000 60%);-webkit-mask-image:linear-gradient(to right,transparent,#000 60%);pointer-events:none}
+.course-overview>*{position:relative;z-index:1}
+.course-overview-copy{display:grid;gap:8px;max-width:780px}
+.course-overview-copy .section-eyebrow{margin:0;color:#e2a467}
+.course-overview-title{margin:0;color:#eee2d9;font:clamp(23px,2.7vw,31px)/1.2 ZeroCool,Georgia,serif}
+.course-overview-description{margin:0;color:#c4a99b;font-size:14px;line-height:1.65}
+.course-progress-track{position:relative;overflow:hidden;width:100%;height:10px;border-radius:99px;background:#343261}
+.course-progress-fill{display:block;width:0;height:100%;border-radius:inherit;background:#e6a15c;transition:width .35s ease}
+.course-overview-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#eee2d9;font-size:13px}
+.course-overview-meta span{color:#bca397}
+.course-orientation{display:grid;gap:8px;padding:16px;border:1px solid rgba(230,161,92,.22);border-radius:18px;background:#382b24}
+.course-orientation>.section-eyebrow{margin:0 0 3px;color:#e2a467}
+.course-stages{display:grid;gap:10px}
+.course-stage{overflow:hidden;border:1px solid rgba(196,169,155,.12);border-radius:18px;background:#30251f}
+.course-stage-summary{display:grid;grid-template-columns:42px minmax(0,1fr) auto 14px;align-items:center;gap:13px;min-height:82px;padding:15px 18px;cursor:pointer;list-style:none}
+.course-stage-summary::-webkit-details-marker{display:none}
+.course-stage-summary::after{content:"⌄";color:#e6a15c;font-size:17px;transition:transform .18s ease}
+.course-stage[open]>.course-stage-summary::after{transform:rotate(180deg)}
+.course-stage-number{display:grid;place-items:center;width:38px;height:38px;border:1px solid #70594a;border-radius:50%;color:#e6a15c;font:13px ZeroCool,Georgia,serif}
+.course-stage-copy,.course-lesson-copy{display:grid;gap:4px;min-width:0}
+.course-stage-title{color:#eee2d9;font:17px/1.25 ZeroCool,Georgia,serif}
+.course-stage-description{color:#bca397;font-size:12px;line-height:1.45}
+.course-stage-count{color:#e6a15c;font-size:12px;white-space:nowrap}
+.course-lesson-list{display:grid;padding:0 12px 12px}
+.course-lesson-row{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;align-items:center;gap:12px;width:100%;min-width:0;padding:12px;border:0;border-top:1px solid rgba(196,169,155,.09);background:transparent;color:#eee2d9;text-align:left;cursor:pointer;transition:background-color .18s ease}
+.course-lesson-row:not(:disabled):hover{background:#392c25}
+.course-lesson-row:disabled{color:#8e7568;cursor:default}
+.course-lesson-row.is-complete .course-lesson-index{border-color:#8b633b;background:#ce8941;color:#1a1613}
+.course-lesson-row.is-locked .course-lesson-index{opacity:.55}
+.course-lesson-index{display:grid;place-items:center;width:34px;height:34px;border:1px solid #70594a;border-radius:50%;color:#e6a15c;font:12px ZeroCool,Georgia,serif}
+.course-lesson-title{color:#eee2d9;font:15px/1.3 ZeroCool,Georgia,serif}
+.course-lesson-pages{color:#bca397;font-size:12px;line-height:1.4}
+.course-lesson-status{justify-self:end;color:#e6a15c;font-size:18px}
+.course-lesson-row.is-locked .course-lesson-status{color:#70594a}
+.course-complete-note{margin:0;padding:14px 18px;border-radius:14px;background:#30251f;color:#e6a15c;text-align:center}
+.course-back-button{align-self:flex-start;min-height:40px;padding:8px 12px;border:1px solid #59483d;border-radius:11px;background:#30251f;color:#c4a99b;font:14px system-ui,sans-serif;cursor:pointer}
+.course-reading-card,.course-recall-card{display:grid;gap:12px;padding:clamp(20px,3vw,28px);border:1px solid rgba(196,169,155,.1);border-radius:20px;background:#30251f}
+.course-reading-pages{margin:0;color:#e6a15c;font:12px/1.45 ZeroCool,Georgia,serif;letter-spacing:.05em;text-transform:uppercase}
+.course-reading-copy{max-width:900px;margin:0;color:#eee2d9;font-size:16px;line-height:1.75}
+.course-recall-card{background:#382b24}
+.course-recall-card .section-eyebrow{margin:0;color:#e2a467}
+.course-recall-question{max-width:880px;margin:0;color:#eee2d9;font:clamp(19px,2vw,23px)/1.35 ZeroCool,Georgia,serif}
+.course-recall-answer{margin:0;padding:14px 16px;border-left:3px solid #ce8941;border-radius:0 12px 12px 0;background:#30251f;color:#d9c4b8;font-size:14px;line-height:1.65}
+.course-recall-answer[hidden]{display:none}
+.course-reveal-answer{justify-self:start}
+.course-lesson-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.course-practice-action{min-height:48px}
+.course-no-quiz,.course-completion-hint{flex:1 1 100%;margin:0;color:#bca397;font-size:13px;line-height:1.55}
+.course-completion-hint:empty{display:none}
+.course-complete-action,.course-next-action{min-width:min(100%,280px)}
+.course-complete-action:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.course-completed-status{margin:0;color:#e6a15c;font-weight:650}
+.home-course-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,310px) auto;align-items:center;gap:22px;overflow:hidden;min-width:0;padding:21px 24px;border:1px solid rgba(196,169,155,.13);border-radius:20px;background:#30251f}
+.home-course-card:before{position:absolute;inset:0 0 0 auto;width:min(35%,300px);content:"";background:url("./assets/BG-Card-Engraving.png") right center/auto 145% no-repeat;opacity:.2;filter:brightness(1.7) saturate(1.1) sepia(.2);mask-image:linear-gradient(to right,transparent,#000 68%);-webkit-mask-image:linear-gradient(to right,transparent,#000 68%);pointer-events:none}
+.home-course-card>*{position:relative;z-index:1}
+.home-course-copy{display:grid;gap:5px;min-width:0}
+.home-course-copy .section-eyebrow{margin:0;color:#e2a467}
+.home-course-title{margin:0;color:#eee2d9;font:clamp(18px,2vw,23px)/1.3 ZeroCool,Georgia,serif}
+.home-course-stage{margin:0;color:#bca397;font-size:12px;line-height:1.45}
+.home-course-progress{display:grid;gap:7px}
+.home-course-progress .course-progress-track{height:8px}
+.home-course-meta{color:#bca397;font-size:12px}
+.home-course-action{min-height:46px;padding:11px 18px;border:0;border-radius:12px;background:#ce8941;color:#17110c;font:600 14px system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .18s ease,transform .18s ease}
+.home-course-action:hover{background:#e6a15c;transform:translateY(-1px)}
+.home-course-action:disabled{opacity:.5;cursor:wait;transform:none}
 .achievement-overview{padding:19px 20px;border-radius:16px;background:#30251f}
 .achievement-overview .section-eyebrow{margin-bottom:5px}
 .achievement-overview .app-view-description{margin:7px 0 0}
@@ -323,6 +393,23 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
   .mode-card{min-height:102px}
   .app-tab-view{gap:14px;padding:20px 16px calc(28px + env(safe-area-inset-bottom,0px))}
   .achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-course-card{grid-template-columns:minmax(0,1fr);gap:12px;padding:19px 20px}
+  .home-course-progress{gap:6px}
+  .home-course-action{justify-self:start;width:min(100%,300px)}
+  .course-overview{gap:14px}
+  .course-overview:before{width:50%;opacity:.18}
+  .course-overview-meta{font-size:12px}
+  .course-stage-summary{grid-template-columns:36px minmax(0,1fr) 14px;gap:8px 11px;min-height:72px;padding:13px 14px}
+  .course-stage-summary::after{grid-column:3;grid-row:1}
+  .course-stage-count{grid-column:2;grid-row:2}
+  .course-stage-number{grid-row:1 / span 2;width:34px;height:34px}
+  .course-lesson-list{padding:0 8px 8px}
+  .course-lesson-row{grid-template-columns:34px minmax(0,1fr) 20px;gap:9px;padding:11px 8px}
+  .course-lesson-index{width:30px;height:30px}
+  .course-reading-copy{font-size:15px;line-height:1.7}
+  .course-lesson-actions{align-items:stretch}
+  .course-lesson-actions>*{max-width:100%}
+  .course-complete-action,.course-next-action,.course-practice-action{width:100%}
 }
 @media(max-width:440px){
   .home-title,.app-view-title{font-size:25px}
@@ -338,7 +425,15 @@ button:focus-visible{outline:3px solid #f3bd81;outline-offset:3px}
   .quiz-screen{padding-left:14px;padding-right:14px}
   .quiz-top{gap:8px}
   #quizScore{font-size:12px}
+  .course-view-tab{min-height:38px;padding:8px 12px;font-size:12px}
+  .course-overview{padding:18px;border-radius:18px}
+  .course-overview-title{font-size:22px}
+  .course-stage-title{font-size:15px}
+  .course-stage-description{font-size:11px}
+  .course-reading-card,.course-recall-card{gap:10px;padding:18px;border-radius:17px}
+  .course-recall-question{font-size:18px}
+  .home-course-card{padding:17px;border-radius:17px}
 }
 @media(prefers-reduced-motion:reduce){
-  .mode-card,.daily-action,.app-primary-action,.daily-progress-fill,.bank-progress-fill,.app-toast{transition:none}
+  .mode-card,.daily-action,.app-primary-action,.daily-progress-fill,.bank-progress-fill,.course-progress-fill,.course-view-tab,.course-lesson-row,.home-course-action,.app-toast{transition:none}
 }

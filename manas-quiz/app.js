@@ -1,9 +1,9 @@
-const APP_VERSION = '20261214-01';
+const APP_VERSION = '20261215-01';
 const LANGUAGE_KEY = 'manas-quiz-language';
 const USER_KEY = 'manas-quiz-user';
 const SPLASH_SEEN_KEY = 'manas-quiz-splash-seen';
 const KY_UI = {
-  'Главная': 'Башкы бет', 'Библиотека': 'Суроолор', 'Достижения': 'Жетишкендиктер', 'Статистика': 'Статистика', 'Профиль': 'Жеке маалымат',
+  'Главная': 'Башкы бет', 'Библиотека': 'Окуу', 'Обучение': 'Окуу', 'Достижения': 'Жетишкендиктер', 'Статистика': 'Статистика', 'Профиль': 'Жеке маалымат',
   'Открыть профиль': 'Профилди ачуу', 'План обучения': 'Окуу планы', 'Выполнение дневной цели': 'Күндүк максаттын аткарылышы',
   'Викторина': 'Викторина', 'Ответь на каждый вопрос из библиотеки.': 'Китепканадагы бардык суроого жооп бер.',
   'Привет, ': 'Салам, ', 'Привет, Асман': 'Салам, Асман', 'ТВОЙ ПЛАН': 'БҮГҮНКҮ ПЛАН', 'Занятие на сегодня': 'Бүгүнкү сабак',
@@ -17,11 +17,11 @@ const KY_UI = {
   'Изучить новое': 'Жаңы суроолор', 'Только вопросы, на которые ты ещё не отвечал.': 'Мурда жооп бербеген суроолор.',
   'Повторить сложное': 'Кыйын суроолорду кайталоо', 'Ошибки и вопросы, которым пора вернуться.': 'Ката кеткен жана кайталоо убагы келген суроолор.',
   'Вся база': 'Толук сынак', 'Большой раунд по всем вопросам о Манасе.': 'Манас тууралуу бардык суроолордон чоң раунд.',
-  'Как устроено обучение': 'Кайталоо кандай иштейт',
+  'Как устроено повторение': 'Кайталоо кандай иштейт',
   'Каждый ответ меняет расписание следующего занятия. Незнакомые и сложные вопросы возвращаются чаще, освоенные — реже.': 'Ар бир жооп кийинки сабактын тартибин өзгөртөт. Жаңы жана кыйын суроолор тезирээк, өздөштүрүлгөндөр сейрек кайталанат.',
   'Не удалось загрузить базу': 'Суроолор базасын жүктөө мүмкүн болгон жок', 'Загружаем вопросы…': 'Суроолор жүктөлүүдө…',
   'Цель выполнена': 'Максат аткарылды', 'до дневной цели': 'күндүк максатка чейин', 'Повторить загрузку': 'Кайра жүктөө',
-  'Продолжить: ': 'Улантуу: ', 'Закрепить результат': 'Билимди бекемдөө',
+  'Продолжить: ': 'Улантуу: ', 'Практика по уроку': 'Сабак боюнча машыгуу', 'Закрепить результат': 'Билимди бекемдөө',
   'новый вопрос': 'жаңы суроо', 'новых вопроса': 'жаңы суроо', 'новых вопросов': 'жаңы суроо', '0 новых': '0 жаңы',
   'вопрос к повторению': 'кайталануучу суроо', 'вопроса к повторению': 'кайталануучу суроо', 'вопросов к повторению': 'кайталануучу суроо',
   ' вопросов': ' суроо', 'вопросов': 'суроо', 'Продолжить · ': 'Улантуу · ',
@@ -54,7 +54,7 @@ const KY_UI = {
   'Прогресс хранится в этом браузере. Резервная копия поможет перенести его на другое устройство.': 'Жетишкендиктер ушул браузерде сакталат. Камдык көчүрмө аларды башка түзмөккө өткөрүүгө жардам берет.',
   'РИТМ': 'ЫРГАК', 'Дневная цель': 'Күндүк максат', 'Сколько вопросов включать в адаптивное занятие.': 'Күнүмдүк сабакта канча суроо болсун.',
   ' вопросов': ' суроо', 'ДАННЫЕ': 'МААЛЫМАТ', 'Резервная копия': 'Камдык көчүрмө',
-  'Файл содержит ответы, интервалы повторения, закладки и результаты. Он не отправляется на сервер.': 'Файлда жооптор, кайталоо аралыктары, сакталган суроолор жана жыйынтыктар бар. Ал серверге жөнөтүлбөйт.',
+  'Файл содержит ответы, интервалы повторения, закладки, результаты и прогресс курса. Он не отправляется на сервер.': 'Файлда жооптор, кайталоо аралыктары, сакталган суроолор, жыйынтыктар жана курс боюнча жетишкендиктер бар. Ал серверге жөнөтүлбөйт.',
   'Скачать копию': 'Камдык көчүрмөнү жүктөп алуу', 'Восстановить из файла': 'Файлдан калыбына келтирүү',
   'Прогресс восстановлен.': 'Жетишкендиктер калыбына келтирилди.', 'Не удалось прочитать эту резервную копию.': 'Камдык көчүрмөнү окуу мүмкүн болгон жок.',
   'Сбросить данные обучения': 'Окуу маалыматын тазалоо', 'Удалить прогресс, историю и закладки в этом браузере?': 'Бул браузердеги жетишкендиктерди, тарыхты жана сакталган суроолорду өчүрөсүзбү?',
@@ -95,6 +95,43 @@ const KY_UI = {
   'Фото и имя хранятся только в этом браузере.': 'Сүрөт менен атың ушул браузерде гана сакталат.',
   'Аватар обрезается до квадрата 1:1. Имя и фото хранятся только в этом браузере.': 'Аватар 1:1 квадрат кылып кесилет. Атың менен сүрөтүң ушул браузерде гана сакталат.',
 };
+const COURSE_LABELS = {
+  title: { ru: 'Обучение по книге', ky: 'Китеп боюнча окуу' },
+  courseKicker: { ru: 'Курс по книге', ky: 'Китеп боюнча курс' },
+  tabsProgram: { ru: 'Программа', ky: 'Программа' },
+  tabsLibrary: { ru: 'Вопросы', ky: 'Суроолор' },
+  progress: { ru: 'Прогресс курса', ky: 'Курстун жүрүшү' },
+  done: { ru: 'завершено', ky: 'аяктады' },
+  nextLesson: { ru: 'Следующий урок', ky: 'Кийинки сабак' },
+  continue: { ru: 'Продолжить обучение', ky: 'Окууну улантуу' },
+  start: { ru: 'Начать курс', ky: 'Курсту баштоо' },
+  courseComplete: { ru: 'Курс завершён', ky: 'Курс аяктады' },
+  reviewCourse: { ru: 'Вернуться к программе', ky: 'Программага кайтуу' },
+  intro: { ru: 'Перед чтением', ky: 'Окуудан мурда' },
+  stage: { ru: 'Раздел', ky: 'Бөлүм' },
+  lesson: { ru: 'Урок', ky: 'Сабак' },
+  reading: { ru: 'Прочитай в книге', ky: 'Китептен оку' },
+  recall: { ru: 'Проверь себя по памяти', ky: 'Эстеп текшер' },
+  showAnswer: { ru: 'Показать ответ', ky: 'Жоопту көрсөтүү' },
+  hideAnswer: { ru: 'Скрыть ответ', ky: 'Жоопту жашыруу' },
+  completeLesson: { ru: 'Отметить урок завершённым', ky: 'Сабакты аяктады деп белгилөө' },
+  lessonCompleted: { ru: 'Урок завершён', ky: 'Сабак аяктады' },
+  next: { ru: 'К следующему уроку', ky: 'Кийинки сабакка' },
+  back: { ru: 'К программе', ky: 'Программага' },
+  practice: { ru: 'Проверить знания по теме', ky: 'Тема боюнча билимиңди текшер' },
+  noQuestions: { ru: 'В базе пока нет вопросов по этим страницам. Пройди проверку по памяти выше.', ky: 'Бул беттер боюнча базада азырынча суроо жок. Жогорудагы эстеп текшерүүнү аткар.' },
+  courseQuiz: { ru: 'Практика по уроку', ky: 'Сабак боюнча машыгуу' },
+  repeatQuiz: { ru: 'Повторить вопросы', ky: 'Суроолорду кайра аткаруу' },
+  returnLesson: { ru: 'К уроку', ky: 'Сабакка кайтуу' },
+  loading: { ru: 'Загружаем программу…', ky: 'Программа жүктөлүүдө…' },
+  unavailable: { ru: 'Не удалось загрузить программу обучения.', ky: 'Окуу программасын жүктөө мүмкүн болгон жок.' },
+  unlockNote: { ru: 'Уроки открываются по порядку. Пройденные уроки можно повторять.', ky: 'Сабактар ирети менен ачылат. Өткөн сабактарды кайра окусаң болот.' },
+  finishRecall: { ru: 'Сначала ответь на вопрос и открой ответ, затем заверши урок.', ky: 'Адегенде суроого жооп берип, жоопту ач; андан кийин сабакты аякта.' },
+  orientation: { ru: 'Вводный урок', ky: 'Киришүү сабагы' },
+  libraryTitle: { ru: 'Библиотека вопросов', ky: 'Суроолор китепканасы' },
+};
+function courseLabel(key) { return COURSE_LABELS[key]?.[currentLanguage] || COURSE_LABELS[key]?.ru || key; }
+function localized(value) { return value?.[currentLanguage] ?? value?.ru ?? ''; }
 function readLanguage() { try { return localStorage.getItem(LANGUAGE_KEY) === 'ru' ? 'ru' : 'ky'; } catch { return 'ky'; } }
 let currentLanguage = readLanguage();
 function readUserProfile() {
@@ -122,8 +159,8 @@ function updateLanguageMetadata() {
   const meta = document.querySelector('meta[name="description"]');
   if (!meta) return;
   meta.content = currentLanguage === 'ky'
-    ? '«Манас» эпосу боюнча суроо-жооп викторинасы. Билимиңди текшер, жаңы суроолорду үйрөн.'
-    : 'Викторина по вопросам и ответам об эпосе «Манас». Проверяй знания и повторяй сложные вопросы.';
+    ? '«Манас» эпосу боюнча окуу курсу жана викторина. Окуяларды үйрөн, билимиңди текшер.'
+    : 'Курс чтения по эпосу «Манас» и викторина. Изучай события и проверяй знания.';
 }
 function tr(text) {
   const value = String(text ?? '');
@@ -263,7 +300,7 @@ class GodotSceneRenderer {
       image.dataset.pressedSrc = assetPath(pressed?.path || normal?.path);
       el.append(image);
       const label = String(node.name || '').replace(/-Button$/, '');
-      const labels = { Home: 'Главная', Glossary: 'Библиотека', Rating: 'Достижения', Statistic: 'Статистика', Profile: 'Профиль' };
+      const labels = { Home: 'Главная', Glossary: 'Обучение', Rating: 'Достижения', Statistic: 'Статистика', Profile: 'Профиль' };
       el.setAttribute('aria-label', tr(labels[label] || label.replace('-', ' ')));
       return el;
     }
@@ -614,12 +651,20 @@ const MODE_LABELS = {
   new: 'Новые вопросы',
   review: 'Повторение',
   marathon: 'Вся база',
+  course: 'Практика по уроку',
 };
+function displayQuizMode(mode) {
+  return tr(MODE_LABELS[typeof mode === 'string' && mode.startsWith('lesson:') ? 'course' : mode] || MODE_LABELS.daily);
+}
 let currentRenderer;
 let currentTab = 'Home';
 let questionBank = [];
 let questionBankReady = false;
 let questionBankError = false;
+let lessonsData = null;
+let lessonsReady = false;
+let lessonsError = false;
+let courseViewState = { screen: 'program', lessonId: null, answerRevealed: false };
 let quizRound = [];
 let quizMode = 'daily';
 let questionIndex = 0;
@@ -669,6 +714,9 @@ function readProgress() {
   if (!progress.questionProgress || typeof progress.questionProgress !== 'object') progress.questionProgress = {};
   if (!progress.dailyActivity || typeof progress.dailyActivity !== 'object') progress.dailyActivity = {};
   if (!Array.isArray(progress.bookmarks)) progress.bookmarks = [];
+  if (!progress.courseProgress || typeof progress.courseProgress !== 'object' || Array.isArray(progress.courseProgress)) progress.courseProgress = {};
+  if (!Array.isArray(progress.courseProgress.completed)) progress.courseProgress.completed = [];
+  if (!progress.courseProgress.completedAt || typeof progress.courseProgress.completedAt !== 'object') progress.courseProgress.completedAt = {};
   if (![5, 10, 15].includes(Number(progress.dailyGoal))) progress.dailyGoal = DAILY_GOAL_DEFAULT;
   const legacy = validSession(progress.session) ? progress.session : null;
   if (legacy) {
@@ -691,9 +739,53 @@ function writeProgress(progress) {
   memoryProgress = progress;
   try { localStorage.setItem('manas-quiz-progress', JSON.stringify(progress)); } catch { /* Playable without persistence. */ }
 }
+function courseLessons() {
+  return lessonsData ? [lessonsData.orientation, ...lessonsData.stages.flatMap(stage => stage.lessons)] : [];
+}
+function courseLessonById(id) { return courseLessons().find(lesson => lesson.id === id) || null; }
+function courseStageForLesson(id) { return lessonsData?.stages.find(stage => stage.lessons.some(lesson => lesson.id === id)) || null; }
+function completedCourseLessons(progress = readProgress()) {
+  return new Set(progress.courseProgress.completed.filter(id => courseLessons().some(lesson => lesson.id === id)));
+}
+function courseProgressSummary(progress = readProgress()) {
+  const completed = completedCourseLessons(progress);
+  const total = courseLessons().length;
+  return { completed: completed.size, total, percent: total ? Math.round(completed.size / total * 100) : 0 };
+}
+function nextCourseLesson(progress = readProgress()) {
+  const completed = completedCourseLessons(progress);
+  return courseLessons().find(lesson => !completed.has(lesson.id)) || null;
+}
+function courseLessonUnlocked(id, progress = readProgress()) {
+  const all = courseLessons();
+  const index = all.findIndex(lesson => lesson.id === id);
+  if (index < 0) return false;
+  const completed = completedCourseLessons(progress);
+  return all.slice(0, index).every(lesson => completed.has(lesson.id));
+}
+function courseLessonOrdinal(id) { return courseLessons().findIndex(lesson => lesson.id === id); }
+function courseQuestionCountText(count) {
+  return currentLanguage === 'ky' ? `${count} суроо` : `${count} ${russianPlural(count, 'вопрос', 'вопроса', 'вопросов')}`;
+}
+function courseProgressText(done, total) {
+  return currentLanguage === 'ky' ? `${done} / ${total} сабак ${courseLabel('done')}` : `${done} / ${total} ${russianPlural(total, 'урок', 'урока', 'уроков')} ${courseLabel('done')}`;
+}
+function coursePageText(pages) {
+  if (!Array.isArray(pages) || pages.length !== 2) return '';
+  return currentLanguage === 'ky' ? `${courseLabel('reading')}: ${pages[0]}–${pages[1]}-беттер` : `${courseLabel('reading')}: с. ${pages[0]}–${pages[1]}`;
+}
+function courseLessonQuestions(lesson) {
+  if (!lesson) return [];
+  const [from, to] = lesson.pages;
+  return questionBank.filter(item => Number(item.sourcePage) >= from && Number(item.sourcePage) <= to);
+}
+function courseQuizRound(lesson) {
+  const candidates = shuffle(courseLessonQuestions(lesson));
+  return candidates.slice(0, Math.min(8, candidates.length));
+}
 function validSession(session) {
   const options = session?.options;
-  const currentAnswer = session?.round?.[session?.index]?.answer;
+  const currentAnswer = session?.round?.[session?.index] ? answerForQuiz(session.round[session.index]) : null;
   const validOptions = Array.isArray(options) && options.length > 0 && options.includes(currentAnswer) && new Set(options).size === options.length;
   return Array.isArray(session?.round) && session.round.length > 0 &&
     session.round.every(item => typeof item?.question === 'string' && typeof item?.answer === 'string') &&
@@ -871,6 +963,10 @@ function stripSourcePages(value) {
     .replace(/\\/g, '')
     .replace(/\s{2,}/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
 }
+function questionSourcePage(item) {
+  const match = String(item?.answer || '').match(/(\d{1,4})\s*[-–]\s*б(?:ет)?(?![\p{L}\p{N}])/iu);
+  return match ? Number(match[1]) : null;
+}
 function answerForQuiz(item) { return stripSourcePages(item.quiz_answer || item.answer); }
 function createQuizOptions(item) {
   const answer = answerForQuiz(item);
@@ -890,7 +986,7 @@ function renderQuestion() {
     quizOptions = createQuizOptions(item);
   }
   locked = typeof selectedAnswer === 'string';
-  document.querySelector('#quizModeLabel').textContent = tr(MODE_LABELS[quizMode] || MODE_LABELS.daily);
+  document.querySelector('#quizModeLabel').textContent = displayQuizMode(quizMode);
   document.querySelector('#quizCounter').textContent = currentLanguage === 'ky'
     ? 'СУРОО ' + (questionIndex + 1) + ' / ' + quizRound.length
     : 'ВОПРОС ' + (questionIndex + 1) + ' / ' + quizRound.length;
@@ -958,7 +1054,9 @@ function startQuiz(mode = 'daily', resume = true) {
     return;
   }
   if (!questionBank.length) { showToast('База вопросов пока недоступна.'); return; }
-  quizMode = MODE_LABELS[mode] ? mode : 'daily';
+  const lessonId = typeof mode === 'string' && mode.startsWith('lesson:') ? mode.slice('lesson:'.length) : '';
+  const courseLesson = lessonId ? courseLessonById(lessonId) : null;
+  quizMode = courseLesson ? mode : MODE_LABELS[mode] ? mode : 'daily';
   const saved = resume ? roundSession(quizMode) : null;
   if (saved) {
     quizRound = saved.round;
@@ -967,14 +1065,14 @@ function startQuiz(mode = 'daily', resume = true) {
     selectedAnswer = typeof saved.selectedAnswer === 'string' ? saved.selectedAnswer : null;
     quizOptions = Array.isArray(saved.options) ? saved.options : [];
   } else {
-    quizRound = buildRound(quizMode);
+    quizRound = courseLesson ? courseQuizRound(courseLesson) : buildRound(quizMode);
     questionIndex = 0;
     correctCount = 0;
     selectedAnswer = null;
     quizOptions = [];
   }
   if (!quizRound.length) {
-    showToast(quizMode === 'new' ? 'Новые вопросы закончились. Запусти повторение.' : 'Сейчас нет вопросов для этого режима.');
+    showToast(quizMode === 'new' ? 'Новые вопросы закончились. Запусти повторение.' : courseLesson ? courseLabel('noQuestions') : 'Сейчас нет вопросов для этого режима.');
     return;
   }
   document.querySelector('#quizCard').hidden = false;
@@ -999,8 +1097,8 @@ function renderQuizResult() {
   document.querySelector('#resultText').textContent = currentLanguage === 'ky'
     ? `${quizRound.length} суроо · ${correctCount} туура · ${percent}%. Кыйын суроолор кайталоодо чыгат.`
     : `${quizRound.length} вопросов · ${correctCount} правильных · ${percent}%. Сложные вопросы появятся в повторении.`;
-  document.querySelector('#playAgain').textContent = currentLanguage === 'ky' ? 'Дагы ойноо →' : 'Сыграть ещё →';
-  document.querySelector('#returnHome').textContent = currentLanguage === 'ky' ? 'Башкы бетке' : 'На главную';
+  document.querySelector('#playAgain').textContent = quizMode.startsWith('lesson:') ? courseLabel('repeatQuiz') : currentLanguage === 'ky' ? 'Дагы ойноо →' : 'Сыграть ещё →';
+  document.querySelector('#returnHome').textContent = quizMode.startsWith('lesson:') ? courseLabel('returnLesson') : currentLanguage === 'ky' ? 'Башкы бетке' : 'На главную';
 }
 function showToast(message) {
   let toast = document.querySelector('.app-toast');
@@ -1028,7 +1126,11 @@ document.querySelector('#exitQuiz').addEventListener('click', closeQuiz);
 document.querySelector('#quizLanguage').addEventListener('click', switchLanguage);
 updateLanguageToggle(document.querySelector('#quizLanguage'));
 document.documentElement.lang = currentLanguage;
-document.querySelector('#returnHome').addEventListener('click', () => { document.querySelector('#quizScreen').hidden = true; navigateToTab('Home'); });
+document.querySelector('#returnHome').addEventListener('click', () => {
+  document.querySelector('#quizScreen').hidden = true;
+  if (quizMode.startsWith('lesson:')) { courseViewState = { ...courseViewState, screen: 'lesson', lessonId: quizMode.slice('lesson:'.length) }; showAppTab('Glossary'); }
+  else navigateToTab('Home');
+});
 document.querySelector('#playAgain').addEventListener('click', () => startQuiz(quizMode, false));
 window.addEventListener('manas-start-quiz', event => startQuiz(event.detail?.mode || 'daily', true));
 function makeElement(tag, className, text) {
@@ -1066,6 +1168,68 @@ function modeButton(mode, title, description, countText, index) {
     copy, makeElement('span', 'mode-arrow', '→'));
   button.addEventListener('click', () => startQuiz(mode, true));
   return button;
+}
+function makeHomeCourseCard() {
+  const card = makeElement('section', 'home-course-card');
+  const copy = makeElement('div', 'home-course-copy');
+  copy.append(makeElement('p', 'section-eyebrow', courseLabel('courseKicker')));
+  const title = makeElement('h2', 'home-course-title');
+  title.dataset.courseTitle = '';
+  const stage = makeElement('p', 'home-course-stage');
+  stage.dataset.courseStage = '';
+  copy.append(title, stage);
+  const progressArea = makeElement('div', 'home-course-progress');
+  const track = makeElement('div', 'course-progress-track');
+  track.setAttribute('role', 'progressbar');
+  track.setAttribute('aria-label', courseLabel('progress'));
+  track.setAttribute('aria-valuemin', '0');
+  track.setAttribute('aria-valuemax', '100');
+  const fill = makeElement('span', 'course-progress-fill');
+  fill.dataset.courseFill = '';
+  track.append(fill);
+  const meta = makeElement('div', 'home-course-meta');
+  meta.dataset.courseMeta = '';
+  progressArea.append(track, meta);
+  const action = makeElement('button', 'home-course-action');
+  action.type = 'button';
+  action.addEventListener('click', () => {
+    const next = nextCourseLesson();
+    if (next) openCourseLesson(next.id);
+    else openCourseProgram();
+  });
+  card.append(copy, progressArea, action);
+  refreshHomeCourseCard(card);
+  return card;
+}
+function refreshHomeCourseCard(card = document.querySelector('#scene-host .home-course-card')) {
+  if (!card) return;
+  const title = card.querySelector('[data-course-title]');
+  const stageLine = card.querySelector('[data-course-stage]');
+  const fill = card.querySelector('[data-course-fill]');
+  const meta = card.querySelector('[data-course-meta]');
+  const action = card.querySelector('.home-course-action');
+  if (!lessonsReady) {
+    if (title) title.textContent = courseLabel(lessonsError ? 'unavailable' : 'loading');
+    if (stageLine) stageLine.textContent = '';
+    if (meta) meta.textContent = '';
+    if (action) { action.textContent = courseLabel('start'); action.disabled = true; }
+    return;
+  }
+  const summary = courseProgressSummary();
+  const next = nextCourseLesson();
+  if (title) title.textContent = next ? localized(next.title) : courseLabel('courseComplete');
+  const stage = next?.id === 'intro' ? null : next ? courseStageForLesson(next.id) : null;
+  if (stageLine) stageLine.textContent = next
+    ? `${next.id === 'intro' ? courseLabel('orientation') : localized(stage?.title)} · ${coursePageText(next.pages)}`
+    : localized(lessonsData.book.title);
+  if (fill) fill.style.width = summary.percent + '%';
+  const track = card.querySelector('.course-progress-track');
+  if (track) track.setAttribute('aria-valuenow', String(summary.percent));
+  if (meta) meta.textContent = courseProgressText(summary.completed, summary.total);
+  if (action) {
+    action.textContent = !summary.completed ? courseLabel('start') : next ? courseLabel('continue') : courseLabel('reviewCourse');
+    action.disabled = false;
+  }
 }
 function renderHomeDashboard(animate = true) {
   const scroll = currentRenderer?.nodeElements.get('VBoxContainer/ScrollContainer');
@@ -1140,6 +1304,8 @@ function renderHomeDashboard(animate = true) {
   overview.append(snapshot);
   dashboard.append(overview);
 
+  dashboard.append(makeHomeCourseCard());
+
   const modesSection = makeElement('section', 'modes-section');
   const modesHeading = makeElement('div', 'section-heading');
   modesHeading.append(makeElement('div', '', ''));
@@ -1159,7 +1325,7 @@ function renderHomeDashboard(animate = true) {
   const method = makeElement('section', 'learning-method');
   method.append(makeElement('div', 'method-mark', '↻'));
   const methodCopy = makeElement('div', 'method-copy');
-  methodCopy.append(makeElement('h2', '', 'Как устроено обучение'),
+  methodCopy.append(makeElement('h2', '', 'Как устроено повторение'),
     makeElement('p', '', 'Каждый ответ меняет расписание следующего занятия. Незнакомые и сложные вопросы возвращаются чаще, освоенные — реже.'));
   method.append(methodCopy);
   dashboard.append(method);
@@ -1174,7 +1340,8 @@ function animateDashboardIntro(root) {
     { selector: '.home-header', yStart: 0, yEnd: .3, fadeStart: 0, fadeEnd: .2, fadeEasing: 'linear' },
     { selector: '.daily-card', yStart: .1, yEnd: .4, fadeStart: .1, fadeEnd: .3, fadeEasing: easingFor(.5) },
     { selector: '.learning-snapshot', yStart: .2, yEnd: .5, fadeStart: .2, fadeEnd: .4, fadeEasing: easingFor(.5) },
-    { selector: '.mode-grid', yStart: .3, yEnd: .6, fadeStart: .3, fadeEnd: .5, fadeEasing: 'linear' },
+    { selector: '.home-course-card', yStart: .3, yEnd: .5, fadeStart: .3, fadeEnd: .48, fadeEasing: 'linear' },
+    { selector: '.mode-grid', yStart: .4, yEnd: .65, fadeStart: .4, fadeEnd: .58, fadeEasing: 'linear' },
   ];
   for (const group of groups) {
     const { selector, yStart, yEnd, fadeStart, fadeEnd, fadeEasing } = group;
@@ -1198,7 +1365,7 @@ function setLanguage(language) {
   try { localStorage.setItem(LANGUAGE_KEY, currentLanguage); } catch { /* The language remains available for this visit. */ }
   updateLanguageMetadata();
   document.querySelectorAll('.language-toggle').forEach(updateLanguageToggle);
-  for (const [tab, label] of Object.entries({ Home: 'Главная', Glossary: 'Библиотека', Rating: 'Достижения', Statistic: 'Статистика', Profile: 'Профиль' })) {
+  for (const [tab, label] of Object.entries({ Home: 'Главная', Glossary: 'Обучение', Rating: 'Достижения', Statistic: 'Статистика', Profile: 'Профиль' })) {
     const button = currentRenderer?.nodeElements.get(`VBoxContainer/Nav-Bar/HBoxContainer/${tab}-Button`);
     if (button) button.setAttribute('aria-label', tr(label));
   }
@@ -1244,7 +1411,7 @@ function refreshHomeDashboard(root = document.querySelector('#scene-host .home-d
   const action = root.querySelector('.daily-action');
   if (action) {
     action.textContent = tr(!questionBankReady && questionBankError ? 'Повторить загрузку'
-      : activeSession ? 'Продолжить: ' + (MODE_LABELS[activeSession.mode] || 'Занятие') : goal.answered >= goal.goal ? 'Закрепить результат' : 'Начать занятие');
+      : activeSession ? 'Продолжить: ' + (MODE_LABELS[activeSession.mode] || (activeSession.mode?.startsWith('lesson:') ? MODE_LABELS.course : 'Занятие')) : goal.answered >= goal.goal ? 'Закрепить результат' : 'Начать занятие');
     action.disabled = (!questionBankReady && !questionBankError) || (questionBankReady && !questionBank.length);
   }
   const metrics = {
@@ -1261,6 +1428,7 @@ function refreshHomeDashboard(root = document.querySelector('#scene-host .home-d
   if (bankFill) bankFill.style.width = (questionBank.length ? Math.round(studied / questionBank.length * 100) : 0) + '%';
   const bankCount = root.querySelector('[data-bank-count]');
   if (bankCount) bankCount.textContent = studied + ' / ' + questionBank.length;
+  refreshHomeCourseCard(root.querySelector('.home-course-card'));
   const newCount = root.querySelector('.mode-card-new .mode-count');
   if (newCount) newCount.textContent = tr(fresh + ' ' + russianPlural(fresh, 'новый вопрос', 'новых вопроса', 'новых вопросов'));
   const reviewCount = root.querySelector('.mode-card-review .mode-count');
@@ -1308,8 +1476,207 @@ function toggleBookmark(question, button) {
   button.setAttribute('aria-label', tr(saved ? 'Убрать из закладок' : 'Добавить в закладки'));
   showToast(saved ? 'Вопрос сохранён.' : 'Вопрос удалён из закладок.');
 }
+function openCourseProgram() {
+  courseViewState = { screen: 'program', lessonId: null, answerRevealed: false };
+  if (currentTab === 'Glossary') showAppTab('Glossary');
+  else navigateToTab('Glossary');
+}
+function openCourseLibrary() {
+  courseViewState = { screen: 'library', lessonId: null, answerRevealed: false };
+  if (currentTab === 'Glossary') showAppTab('Glossary');
+  else navigateToTab('Glossary');
+}
+function openCourseLesson(id) {
+  if (!courseLessonById(id) || !courseLessonUnlocked(id)) return;
+  courseViewState = { screen: 'lesson', lessonId: id, answerRevealed: false };
+  if (currentTab === 'Glossary') showAppTab('Glossary');
+  else navigateToTab('Glossary');
+}
+function courseViewSwitch(active) {
+  const nav = makeElement('div', 'course-view-switch');
+  nav.setAttribute('role', 'tablist');
+  nav.setAttribute('aria-label', courseLabel('title'));
+  for (const [key, label, callback] of [
+    ['program', courseLabel('tabsProgram'), openCourseProgram],
+    ['library', courseLabel('tabsLibrary'), openCourseLibrary],
+  ]) {
+    const button = makeElement('button', 'course-view-tab' + (active === key ? ' is-active' : ''), label);
+    button.type = 'button';
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-selected', String(active === key));
+    button.addEventListener('click', callback);
+    nav.append(button);
+  }
+  return nav;
+}
 function renderGlossary(page) {
-  addViewHeading(page, 'Библиотека вопросов', questionBank.length + ' вопросов и ответов по эпосу «Манас»');
+  if (courseViewState.screen === 'lesson') {
+    const lesson = courseLessonById(courseViewState.lessonId);
+    if (lesson) renderCourseLesson(page, lesson);
+    else { courseViewState = { screen: 'program', lessonId: null, answerRevealed: false }; renderGlossary(page); }
+    return;
+  }
+  if (courseViewState.screen === 'library') {
+    addViewHeading(page, courseLabel('libraryTitle'), questionBank.length + ' вопросов и ответов по эпосу «Манас»');
+    page.append(courseViewSwitch('library'));
+    renderQuestionLibrary(page);
+    return;
+  }
+  addViewHeading(page, courseLabel('title'), lessonsReady ? localized(lessonsData.book.description) : courseLabel(lessonsError ? 'unavailable' : 'loading'));
+  page.append(courseViewSwitch('program'));
+  renderCourseProgram(page);
+}
+function renderCourseProgram(page) {
+  if (!lessonsReady) {
+    page.append(makeElement('p', 'app-empty-state', courseLabel(lessonsError ? 'unavailable' : 'loading')));
+    return;
+  }
+  const progress = courseProgressSummary();
+  const overview = makeElement('section', 'course-overview');
+  const intro = makeElement('div', 'course-overview-copy');
+  intro.append(makeElement('p', 'section-eyebrow', courseLabel('progress')),
+    makeElement('h2', 'course-overview-title', localized(lessonsData.book.title)),
+    makeElement('p', 'course-overview-description', localized(lessonsData.book.method)));
+  const track = makeElement('div', 'course-progress-track');
+  track.setAttribute('role', 'progressbar');
+  track.setAttribute('aria-label', courseLabel('progress'));
+  track.setAttribute('aria-valuemin', '0');
+  track.setAttribute('aria-valuemax', String(progress.total));
+  track.setAttribute('aria-valuenow', String(progress.completed));
+  const fill = makeElement('span', 'course-progress-fill');
+  fill.style.width = progress.percent + '%';
+  track.append(fill);
+  const meta = makeElement('div', 'course-overview-meta');
+  meta.append(makeElement('strong', '', courseProgressText(progress.completed, progress.total)),
+    makeElement('span', '', courseLabel('unlockNote')));
+  overview.append(intro, track, meta);
+  page.append(overview);
+
+  const next = nextCourseLesson();
+  const orientation = lessonsData.orientation;
+  const introRow = courseLessonRow(orientation, true, 0);
+  const introSection = makeElement('section', 'course-orientation');
+  introSection.append(makeElement('p', 'section-eyebrow', courseLabel('intro')), introRow);
+  page.append(introSection);
+
+  const completed = completedCourseLessons();
+  const stageContainer = makeElement('div', 'course-stages');
+  lessonsData.stages.forEach((stage, stageIndex) => {
+    const details = document.createElement('details');
+    details.className = 'course-stage';
+    const stageDone = stage.lessons.filter(lesson => completed.has(lesson.id)).length;
+    const stageNext = stage.lessons.some(lesson => lesson.id === next?.id);
+    details.open = stageNext;
+    const summary = document.createElement('summary');
+    summary.className = 'course-stage-summary';
+    summary.append(makeElement('span', 'course-stage-number', String(stageIndex + 1).padStart(2, '0')));
+    const titleWrap = makeElement('span', 'course-stage-copy');
+    titleWrap.append(makeElement('strong', 'course-stage-title', localized(stage.title)),
+      makeElement('span', 'course-stage-description', localized(stage.summary)));
+    summary.append(titleWrap, makeElement('span', 'course-stage-count', `${stageDone} / ${stage.lessons.length}`));
+    details.append(summary);
+    const list = makeElement('div', 'course-lesson-list');
+    stage.lessons.forEach(lesson => list.append(courseLessonRow(lesson, courseLessonUnlocked(lesson.id), courseLessonOrdinal(lesson.id))));
+    details.append(list);
+    stageContainer.append(details);
+  });
+  page.append(stageContainer);
+  if (!next) page.append(makeElement('p', 'course-complete-note', courseLabel('courseComplete')));
+}
+function courseLessonRow(lesson, unlocked, ordinal) {
+  const completed = completedCourseLessons().has(lesson.id);
+    const button = makeElement('button', 'course-lesson-row' + (completed ? ' is-complete' : '') + (!unlocked ? ' is-locked' : ''));
+  button.type = 'button';
+  button.disabled = !unlocked;
+  const stateLabel = completed ? currentLanguage === 'ky' ? 'Аяктады' : 'Завершён'
+    : unlocked ? currentLanguage === 'ky' ? 'Ачык' : 'Доступен'
+      : currentLanguage === 'ky' ? 'Жабык' : 'Закрыт';
+  button.setAttribute('aria-label', `${courseLabel('lesson')} ${ordinal === 0 ? '00' : String(ordinal).padStart(2, '0')}: ${localized(lesson.title)}. ${stateLabel}`);
+  const index = makeElement('span', 'course-lesson-index', ordinal === 0 ? '00' : String(ordinal).padStart(2, '0'));
+  const copy = makeElement('span', 'course-lesson-copy');
+  const questionCount = courseLessonQuestions(lesson).length;
+  const detail = coursePageText(lesson.pages) + (questionCount ? ` · ${courseQuestionCountText(questionCount)}` : '');
+  copy.append(makeElement('strong', 'course-lesson-title', localized(lesson.title)),
+    makeElement('span', 'course-lesson-pages', detail));
+  const status = makeElement('span', 'course-lesson-status', completed ? '✓' : unlocked ? '→' : '•');
+  button.append(index, copy, status);
+  if (unlocked) button.addEventListener('click', () => openCourseLesson(lesson.id));
+  return button;
+}
+function completeCourseLesson(id) {
+  const lesson = courseLessonById(id);
+  if (!lesson || !courseLessonUnlocked(id)) return;
+  const progress = readProgress();
+  const completed = new Set(progress.courseProgress.completed);
+  completed.add(id);
+  progress.courseProgress.completed = [...completed];
+  progress.courseProgress.completedAt[id] = new Date().toISOString();
+  writeProgress(progress);
+  courseViewState.answerRevealed = true;
+  showAppTab('Glossary');
+  refreshHomeDashboard();
+}
+function renderCourseLesson(page, lesson) {
+  if (!courseLessonUnlocked(lesson.id)) { courseViewState = { screen: 'program', lessonId: null, answerRevealed: false }; renderGlossary(page); return; }
+  const ordinal = courseLessonOrdinal(lesson.id);
+  const stage = courseStageForLesson(lesson.id);
+  const context = lesson.id === 'intro' ? courseLabel('orientation')
+    : `${courseLabel('stage')} ${lessonsData.stages.indexOf(stage) + 1} / ${lessonsData.stages.length}`;
+  addViewHeading(page, localized(lesson.title), `${courseLabel('lesson')} ${String(ordinal).padStart(2, '0')} / ${courseLessons().length} · ${context}`);
+  const back = makeElement('button', 'course-back-button', '← ' + courseLabel('back'));
+  back.type = 'button';
+  back.addEventListener('click', openCourseProgram);
+  page.append(back);
+
+  const reading = makeElement('section', 'course-reading-card');
+  reading.append(makeElement('p', 'course-reading-pages', coursePageText(lesson.pages)),
+    makeElement('p', 'course-reading-copy', localized(lesson.text)));
+  page.append(reading);
+
+  const recall = makeElement('section', 'course-recall-card');
+  const recallData = lesson.recall[currentLanguage] || lesson.recall.ru;
+  recall.append(makeElement('p', 'section-eyebrow', courseLabel('recall')),
+    makeElement('h2', 'course-recall-question', recallData.prompt));
+  const answer = makeElement('p', 'course-recall-answer', recallData.answer);
+  answer.hidden = !courseViewState.answerRevealed;
+  const reveal = makeElement('button', 'app-secondary-action course-reveal-answer', courseLabel(courseViewState.answerRevealed ? 'hideAnswer' : 'showAnswer'));
+  reveal.type = 'button';
+  reveal.setAttribute('aria-expanded', String(courseViewState.answerRevealed));
+  reveal.addEventListener('click', () => {
+    courseViewState.answerRevealed = !courseViewState.answerRevealed;
+    showAppTab('Glossary');
+  });
+  recall.append(answer, reveal);
+  page.append(recall);
+
+  const actions = makeElement('div', 'course-lesson-actions');
+  const questionCount = courseLessonQuestions(lesson).length;
+  if (questionCount) {
+    const practice = makeElement('button', 'app-secondary-action course-practice-action', `${courseLabel('practice')} · ${courseQuestionCountText(questionCount)}`);
+    practice.type = 'button';
+    practice.addEventListener('click', () => startQuiz(`lesson:${lesson.id}`, true));
+    actions.append(practice);
+  } else actions.append(makeElement('p', 'course-no-quiz', courseLabel('noQuestions')));
+
+  const completed = completedCourseLessons().has(lesson.id);
+  if (completed) {
+    actions.append(makeElement('p', 'course-completed-status', '✓ ' + courseLabel('lessonCompleted')));
+    const next = nextCourseLesson();
+    const nextButton = makeElement('button', 'app-primary-action course-next-action', next ? courseLabel('next') : courseLabel('reviewCourse'));
+    nextButton.type = 'button';
+    nextButton.addEventListener('click', () => next ? openCourseLesson(next.id) : openCourseProgram());
+    actions.append(nextButton);
+  } else {
+    const hint = makeElement('p', 'course-completion-hint', courseViewState.answerRevealed ? '' : courseLabel('finishRecall'));
+    const complete = makeElement('button', 'app-primary-action course-complete-action', courseLabel('completeLesson'));
+    complete.type = 'button';
+    complete.disabled = !courseViewState.answerRevealed;
+    complete.addEventListener('click', () => completeCourseLesson(lesson.id));
+    actions.append(hint, complete);
+  }
+  page.append(actions);
+}
+function renderQuestionLibrary(page) {
   const controls = makeElement('div', 'library-controls');
   const search = makeElement('input', 'app-search');
   search.type = 'search';
@@ -1430,7 +1797,7 @@ function renderAchievements(page, progress) {
     const row = makeElement('li', 'app-attempt');
     const date = attempt.completedAt ? new Date(attempt.completedAt) : null;
     const dateLabel = date && !Number.isNaN(date.valueOf()) ? formatShortDate(date) : tr('Дата не указана');
-    const mode = tr(MODE_LABELS[attempt.mode] || 'Занятие');
+    const mode = attempt.mode?.startsWith('lesson:') ? displayQuizMode(attempt.mode) : tr(MODE_LABELS[attempt.mode] || 'Занятие');
     row.append(makeElement('span', 'app-attempt-rank', String(index + 1).padStart(2, '0')),
       makeElement('span', 'app-attempt-date', dateLabel + ' · ' + mode),
       makeElement('strong', 'app-attempt-score', attempt.score + ' / ' + attempt.total + ' · ' + attempt.percent + '%'));
@@ -1863,7 +2230,9 @@ function showAppTab(tab) {
   }
   page.replaceChildren();
   const progress = readProgress();
-  if (!questionBankReady) {
+  const courseScreenCanRender = tab === 'Glossary' && courseViewState.screen !== 'library';
+  if (courseScreenCanRender) renderGlossary(page);
+  else if (!questionBankReady) {
     addViewHeading(page, 'Загрузка библиотеки', 'Подготавливаем вопросы и сохранённый прогресс.');
     page.append(makeElement('p', 'app-empty-state', questionBankError ? 'Не удалось загрузить базу. Перезагрузи страницу, чтобы повторить попытку.' : 'Загрузка вопросов…'));
   } else if (tab === 'Glossary') renderGlossary(page);
@@ -1968,6 +2337,7 @@ async function loadScene(file, supplementalFile = null, transition = null) {
 async function boot() {
   updateLanguageMetadata();
   const questions=loadQuestionBank();
+  const course=loadCourseProgram();
   let splashSeen = false;
   try { splashSeen = localStorage.getItem(SPLASH_SEEN_KEY) === '1'; } catch { /* Treat blocked storage as a fresh visit. */ }
   if (!splashSeen) {
@@ -1977,11 +2347,45 @@ async function boot() {
     document.querySelector('#splash-host').hidden = true;
     await loadScene('./scenes/main-menu.json', './styles/panel-bg-style.json');
   }
-  await questions;
+  await Promise.all([questions, course]);
   updateHomeProgress();
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
   }
+}
+async function loadCourseProgram() {
+  lessonsReady = false;
+  lessonsError = false;
+  try {
+    const response = await fetch(versionedUrl('./lessons.json'));
+    if (!response.ok) throw new Error(`lessons.json: ${response.status}`);
+    const data = await response.json();
+    if (!data?.orientation || !Array.isArray(data.stages) || !data.stages.length || !data.book?.description) throw new Error('Invalid course structure');
+    const all = [data.orientation, ...data.stages.flatMap(stage => {
+      if (!Array.isArray(stage.lessons) || !stage.lessons.length || !stage.title?.ru || !stage.title?.ky) throw new Error(`Invalid course stage: ${stage.id}`);
+      return stage.lessons;
+    })];
+    const ids = new Set();
+    for (const lesson of all) {
+      if (!lesson.id || ids.has(lesson.id) || !Array.isArray(lesson.pages) || lesson.pages.length !== 2 ||
+          !Number.isInteger(lesson.pages[0]) || !Number.isInteger(lesson.pages[1]) || lesson.pages[0] > lesson.pages[1] ||
+          !lesson.title?.ru || !lesson.title?.ky || !lesson.text?.ru || !lesson.text?.ky ||
+          !lesson.recall?.ru?.prompt || !lesson.recall?.ru?.answer || !lesson.recall?.ky?.prompt || !lesson.recall?.ky?.answer) {
+        throw new Error(`Invalid course lesson: ${lesson.id || 'unknown'}`);
+      }
+      ids.add(lesson.id);
+    }
+    for (let i = 1; i < all.length; i++) {
+      if (all[i].pages[0] !== all[i - 1].pages[1] + 1) throw new Error(`Course reading ranges do not join at ${all[i].id}`);
+    }
+    lessonsData = data;
+    lessonsReady = true;
+  } catch (error) {
+    lessonsError = true;
+    console.error('Course data could not be loaded', error);
+  }
+  refreshHomeCourseCard();
+  if (currentRenderer && currentTab === 'Glossary') showAppTab('Glossary');
 }
 async function loadQuestionBank() {
   questionBankReady=false;questionBankError=false;updateHomeProgress();
@@ -2003,10 +2407,11 @@ async function loadQuestionBank() {
       const correct=stripSourcePages(override.quiz_answer||override.answer||item.answer);
       const cleanChoices=Array.isArray(choices)?choices.map(stripSourcePages):[];
       if(cleanChoices.length!==3||new Set([correct,...cleanChoices]).size!==4||cleanChoices.includes(correct))throw new Error(`Question ${index+1} must have one answer and three distinct distractors`);
-      return {...item, ...(override.answer?{answer:override.answer}:{}), ...(override.quiz_answer?{quiz_answer:override.quiz_answer}:{}), distractors:choices};
+      return {...item, sourcePage: questionSourcePage(item), ...(override.answer?{answer:override.answer}:{}), ...(override.quiz_answer?{quiz_answer:override.quiz_answer}:{}), distractors:choices};
     });
     questionBankReady=true;
   }catch(error){questionBankError=true;console.error('Question data could not be loaded',error);}
   updateHomeProgress();
+  if (currentRenderer && currentTab === 'Glossary' && courseViewState.screen !== 'library') showAppTab('Glossary');
 }
 boot().catch(error=>{console.error(error);document.querySelector('#splash-host').hidden=true;document.querySelector('#scene-host').textContent=tr('Не удалось загрузить сцену Godot.')});
