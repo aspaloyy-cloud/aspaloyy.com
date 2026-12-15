@@ -1,4 +1,4 @@
-const APP_VERSION = '20261215-01';
+const APP_VERSION = '20261216-02';
 const LANGUAGE_KEY = 'manas-quiz-language';
 const USER_KEY = 'manas-quiz-user';
 const SPLASH_SEEN_KEY = 'manas-quiz-splash-seen';
@@ -96,13 +96,13 @@ const KY_UI = {
   'Аватар обрезается до квадрата 1:1. Имя и фото хранятся только в этом браузере.': 'Аватар 1:1 квадрат кылып кесилет. Атың менен сүрөтүң ушул браузерде гана сакталат.',
 };
 const COURSE_LABELS = {
-  title: { ru: 'Обучение по книге', ky: 'Китеп боюнча окуу' },
+  title: { ru: 'Путь по эпосу', ky: 'Эпос боюнча жол' },
   courseKicker: { ru: 'Курс по книге', ky: 'Китеп боюнча курс' },
   tabsProgram: { ru: 'Программа', ky: 'Программа' },
   tabsLibrary: { ru: 'Вопросы', ky: 'Суроолор' },
   progress: { ru: 'Прогресс курса', ky: 'Курстун жүрүшү' },
   done: { ru: 'завершено', ky: 'аяктады' },
-  nextLesson: { ru: 'Следующий урок', ky: 'Кийинки сабак' },
+  nextLesson: { ru: 'К следующему уроку', ky: 'Кийинки сабакка' },
   continue: { ru: 'Продолжить обучение', ky: 'Окууну улантуу' },
   start: { ru: 'Начать курс', ky: 'Курсту баштоо' },
   courseComplete: { ru: 'Курс завершён', ky: 'Курс аяктады' },
@@ -129,6 +129,55 @@ const COURSE_LABELS = {
   finishRecall: { ru: 'Сначала ответь на вопрос и открой ответ, затем заверши урок.', ky: 'Адегенде суроого жооп берип, жоопту ач; андан кийин сабакты аякта.' },
   orientation: { ru: 'Вводный урок', ky: 'Киришүү сабагы' },
   libraryTitle: { ru: 'Библиотека вопросов', ky: 'Суроолор китепканасы' },
+  todayLesson: { ru: 'Сегодняшний урок', ky: 'Бүгүнкү сабак' },
+  lessonNumber: { ru: 'Урок', ky: 'Сабак' },
+  notPassed: { ru: 'Не пройден', ky: 'Өтүлө элек' },
+  passedToday: { ru: 'Пройден сегодня', ky: 'Бүгүн өтүлдү' },
+  courseFinished: { ru: 'Все уроки пройдены', ky: 'Бардык сабактар өтүлдү' },
+  startLesson: { ru: 'Начать урок', ky: 'Сабакты баштоо' },
+  continueLesson: { ru: 'Продолжить урок', ky: 'Сабакты улантуу' },
+  mapTitle: { ru: 'Карта уровней', ky: 'Деңгээлдер картасы' },
+  level: { ru: 'Уровень', ky: 'Деңгээл' },
+  locked: { ru: 'Закрыт', ky: 'Жабык' },
+  currentLevel: { ru: 'Текущий', ky: 'Учурдагы' },
+  levelComplete: { ru: 'Пройден', ky: 'Өтүлдү' },
+  streakTitle: { ru: 'Твоя серия', ky: 'Сенин серияң' },
+  daysInRow: { ru: 'дней подряд', ky: 'күн катары менен' },
+  weeklyActivity: { ru: 'На этой неделе', ky: 'Бул аптада' },
+  testSection: { ru: 'Тематические тесты', ky: 'Тематикалык тесттер' },
+  testSectionDescription: { ru: 'Смешанные тесты по уже пройденным темам. Новый открывается через каждые пять уроков.', ky: 'Өтүлгөн темалар боюнча аралаш тесттер. Ар беш сабактан кийин жаңысы ачылат.' },
+  recommendedTest: { ru: 'Рекомендуемый тест', ky: 'Сунушталган тест' },
+  testLockedUntil: { ru: 'Откроется после прохождения урока', ky: 'Сабак өтүлгөндөн кийин ачылат' },
+  finalUnlock: { ru: 'Откроется после завершения курса', ky: 'Курс аяктаганда ачылат' },
+  testUnlockLesson: { ru: 'Откроется после прохождения урока', ky: 'Сабак өтүлгөндөн кийин ачылат' },
+  testReady: { ru: 'Доступен', ky: 'Жеткиликтүү' },
+  testPassed: { ru: 'Сдан', ky: 'Өттү' },
+  testRetry: { ru: 'Попробовать ещё раз', ky: 'Кайра тапшыруу' },
+  startTest: { ru: 'Начать тест', ky: 'Тестти баштоо' },
+  testQuestions: { ru: 'вопросов', ky: 'суроо' },
+  testThreshold: { ru: 'для зачёта', ky: 'өтүү үчүн' },
+  miniQuiz: { ru: 'Мини-викторина по теме', ky: 'Тема боюнча мини-викторина' },
+  miniQuizPassed: { ru: 'Тема пройдена', ky: 'Тема өтүлдү' },
+  miniQuizFailed: { ru: 'Тема пока не пройдена', ky: 'Тема азырынча өтүлгөн жок' },
+  miniQuizThreshold: { ru: 'Нужно ответить верно минимум на', ky: 'Туура жооптордун саны кеминде' },
+  stageMastery: { ru: 'Освоение тем', ky: 'Темаларды өздөштүрүү' },
+  topic: { ru: 'Тема', ky: 'Тема' },
+  lessonsPassed: { ru: 'Уроки пройдены', ky: 'Сабактар өтүлдү' },
+  bestTest: { ru: 'Лучший тест', ky: 'Мыкты тест' },
+  mastery: { ru: 'Освоение', ky: 'Өздөштүрүү' },
+  noAttempts: { ru: 'Пока нет', ky: 'Азырынча жок' },
+  returnTests: { ru: 'К тестам', ky: 'Тесттерге кайтуу' },
+  progressChart: { ru: 'Пройдено уроков по уровням', ky: 'Деңгээлдер боюнча өткөн сабактар' },
+  correctAnswers: { ru: 'верных', ky: 'туура' },
+  testPassedTitle: { ru: 'Тест сдан!', ky: 'Тест тапшырылды!' },
+  testFailedTitle: { ru: 'Тест пока не сдан', ky: 'Тест азырынча тапшырылган жок' },
+  passed: { ru: 'Пройден', ky: 'Өтүлдү' },
+  goalMet: { ru: 'Цель выполнена', ky: 'Максат аткарылды' },
+  goalNotMet: { ru: 'Цель не выполнена', ky: 'Максат аткарыла элек' },
+  lessonsLabel: { ru: 'уроков', ky: 'сабак' },
+  testUnlockAfter: { ru: 'Сдай уровень', ky: 'Деңгээлди аякта' },
+  notEnoughQuestions: { ru: 'Вопросов пока недостаточно', ky: 'Суроолор азырынча жетишсиз' },
+  masteryEmpty: { ru: 'Пройди уроки, чтобы увидеть освоение тем.', ky: 'Темаларды өздөштүрүүнү көрүү үчүн сабактарды өт.' },
 };
 function courseLabel(key) { return COURSE_LABELS[key]?.[currentLanguage] || COURSE_LABELS[key]?.ru || key; }
 function localized(value) { return value?.[currentLanguage] ?? value?.ru ?? ''; }
@@ -646,14 +695,25 @@ const DAILY_GOAL_DEFAULT = 10;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const REVIEW_INTERVAL_DAYS = [1, 3, 7, 14, 30];
 const MODE_LABELS = {
-  daily: 'План на сегодня',
-  quick: 'Короткий раунд',
+  daily: 'Повторение вопросов',
+  quick: 'Тематический тест',
   new: 'Новые вопросы',
   review: 'Повторение',
   marathon: 'Вся база',
   course: 'Практика по уроку',
 };
+const TEST_QUESTION_LIMIT = 10;
+const FINAL_TEST_QUESTION_LIMIT = 20;
+const STAGE_ACCENTS = ['#E5A448', '#D56B45', '#C78670', '#E6C27A', '#E5A448', '#D56B45', '#C78670', '#E6C27A'];
 function displayQuizMode(mode) {
+  if (typeof mode === 'string' && mode.startsWith('lesson:')) {
+    const lesson = courseLessonById(mode.slice('lesson:'.length));
+    return lesson ? `${courseLabel('miniQuiz')} · ${localized(lesson.title)}` : courseLabel('miniQuiz');
+  }
+  if (typeof mode === 'string' && mode.startsWith('test:')) {
+    const test = courseTestDefinitions().find(item => item.id === mode.slice(5));
+    return test ? localized(test.title) : tr('Тематический тест');
+  }
   return tr(MODE_LABELS[typeof mode === 'string' && mode.startsWith('lesson:') ? 'course' : mode] || MODE_LABELS.daily);
 }
 let currentRenderer;
@@ -662,6 +722,7 @@ let questionBank = [];
 let questionBankReady = false;
 let questionBankError = false;
 let lessonsData = null;
+let lessonQuizDistractors = {};
 let lessonsReady = false;
 let lessonsError = false;
 let courseViewState = { screen: 'program', lessonId: null, answerRevealed: false };
@@ -673,6 +734,7 @@ let locked = false;
 let selectedAnswer = null;
 let quizOptions = [];
 let memoryProgress = {};
+let homeParticleCleanup = null;
 
 function dayKey(date = new Date()) {
   return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
@@ -717,6 +779,8 @@ function readProgress() {
   if (!progress.courseProgress || typeof progress.courseProgress !== 'object' || Array.isArray(progress.courseProgress)) progress.courseProgress = {};
   if (!Array.isArray(progress.courseProgress.completed)) progress.courseProgress.completed = [];
   if (!progress.courseProgress.completedAt || typeof progress.courseProgress.completedAt !== 'object') progress.courseProgress.completedAt = {};
+  if (!progress.courseProgress.quizResults || typeof progress.courseProgress.quizResults !== 'object') progress.courseProgress.quizResults = {};
+  if (!progress.testResults || typeof progress.testResults !== 'object') progress.testResults = {};
   if (![5, 10, 15].includes(Number(progress.dailyGoal))) progress.dailyGoal = DAILY_GOAL_DEFAULT;
   const legacy = validSession(progress.session) ? progress.session : null;
   if (legacy) {
@@ -742,6 +806,9 @@ function writeProgress(progress) {
 function courseLessons() {
   return lessonsData ? [lessonsData.orientation, ...lessonsData.stages.flatMap(stage => stage.lessons)] : [];
 }
+function coursePathLessons() {
+  return lessonsData ? lessonsData.stages.flatMap(stage => stage.lessons) : [];
+}
 function courseLessonById(id) { return courseLessons().find(lesson => lesson.id === id) || null; }
 function courseStageForLesson(id) { return lessonsData?.stages.find(stage => stage.lessons.some(lesson => lesson.id === id)) || null; }
 function completedCourseLessons(progress = readProgress()) {
@@ -749,21 +816,89 @@ function completedCourseLessons(progress = readProgress()) {
 }
 function courseProgressSummary(progress = readProgress()) {
   const completed = completedCourseLessons(progress);
-  const total = courseLessons().length;
-  return { completed: completed.size, total, percent: total ? Math.round(completed.size / total * 100) : 0 };
+  const pathLessons = coursePathLessons();
+  const completedPath = pathLessons.filter(lesson => completed.has(lesson.id)).length;
+  const total = pathLessons.length;
+  return { completed: completedPath, total, percent: total ? Math.round(completedPath / total * 100) : 0 };
 }
 function nextCourseLesson(progress = readProgress()) {
   const completed = completedCourseLessons(progress);
-  return courseLessons().find(lesson => !completed.has(lesson.id)) || null;
+  return coursePathLessons().find(lesson => !completed.has(lesson.id)) || null;
 }
 function courseLessonUnlocked(id, progress = readProgress()) {
+  if (id === 'intro') return true;
   const all = courseLessons();
-  const index = all.findIndex(lesson => lesson.id === id);
+  const path = coursePathLessons();
+  const index = path.findIndex(lesson => lesson.id === id);
   if (index < 0) return false;
   const completed = completedCourseLessons(progress);
-  return all.slice(0, index).every(lesson => completed.has(lesson.id));
+  return path.slice(0, index).every(lesson => completed.has(lesson.id));
 }
-function courseLessonOrdinal(id) { return courseLessons().findIndex(lesson => lesson.id === id); }
+function courseLessonOrdinal(id) { return id === 'intro' ? 0 : coursePathLessons().findIndex(lesson => lesson.id === id) + 1; }
+function courseTestDefinitions() {
+  if (!lessonsData) return [];
+  const total = coursePathLessons().length;
+  const checkpoints = [];
+  for (let end = 5; end < total; end += 5) {
+    const start = end - 4;
+    checkpoints.push({
+      id: `checkpoint-${end}`,
+      lessonCount: end,
+      title: { ru: `Проверка · уроки ${String(start).padStart(2, '0')}–${String(end).padStart(2, '0')}`, ky: `Тест · ${String(start).padStart(2, '0')}–${String(end).padStart(2, '0')}-сабактар` },
+      description: { ru: `Смешанный тест по темам первых ${end} пройденных уроков.`, ky: `Өтүлгөн алгачкы ${end} сабактын темалары боюнча аралаш тест.` },
+    });
+  }
+  checkpoints.push({
+    id: 'final', lessonCount: total,
+    title: { ru: 'Итоговый тест по эпосу', ky: 'Эпос боюнча жыйынтык тест' },
+    description: { ru: 'Большая смешанная проверка по всем пройденным темам.', ky: 'Өтүлгөн бардык темалар боюнча чоң аралаш текшерүү.' },
+    final: true,
+  });
+  return checkpoints;
+}
+function courseTestUnlocked(test, progress = readProgress()) {
+  if (!test || !lessonsData) return false;
+  const completed = completedCourseLessons(progress);
+  return coursePathLessons().slice(0, test.lessonCount).every(lesson => completed.has(lesson.id));
+}
+function courseLevelCompleted(stageIndex, progress = readProgress()) {
+  const completed = completedCourseLessons(progress);
+  return lessonsData.stages.slice(0, stageIndex + 1).every(stage => stage.lessons.every(lesson => completed.has(lesson.id)));
+}
+function courseLevelProgress(stageIndex, progress = readProgress()) {
+  const lessons = lessonsData?.stages.slice(0, stageIndex + 1).flatMap(stage => stage.lessons) || [];
+  const completed = completedCourseLessons(progress);
+  return { done: lessons.filter(lesson => completed.has(lesson.id)).length, total: lessons.length };
+}
+function courseTestQuestions(lessonCount, progress = readProgress()) {
+  if (!lessonsData) return [];
+  const lessons = coursePathLessons().slice(0, lessonCount);
+  const pool = [];
+  for (const lesson of lessons) {
+    pool.push(makeCourseRecallQuestion(lesson));
+    if (questionBankReady) pool.push(...courseLessonQuestions(lesson));
+  }
+  return uniqueQuestions(pool.filter(Boolean));
+}
+function makeCourseRecallQuestion(lesson) {
+  if (!lesson) return null;
+  const recall = lesson.recall[currentLanguage] || lesson.recall.ru;
+  const distractors = lessonQuizDistractors[lesson.id]?.[currentLanguage] || [];
+  if (distractors.length !== 3 || new Set([recall.answer, ...distractors]).size !== 4) return null;
+  return {
+    question: recall.prompt,
+    answer: recall.answer,
+    quiz_answer: recall.answer,
+    distractors,
+    sourcePage: null,
+  };
+}
+function courseQuizRound(lesson) {
+  const recallQuestion = makeCourseRecallQuestion(lesson);
+  const matched = shuffle(courseLessonQuestions(lesson)).slice(0, 2);
+  return [recallQuestion, ...matched].filter(Boolean);
+}
+function quizPassThreshold(total) { return Math.max(1, Math.ceil(total * 2 / 3)); }
 function courseQuestionCountText(count) {
   return currentLanguage === 'ky' ? `${count} суроо` : `${count} ${russianPlural(count, 'вопрос', 'вопроса', 'вопросов')}`;
 }
@@ -778,10 +913,6 @@ function courseLessonQuestions(lesson) {
   if (!lesson) return [];
   const [from, to] = lesson.pages;
   return questionBank.filter(item => Number(item.sourcePage) >= from && Number(item.sourcePage) <= to);
-}
-function courseQuizRound(lesson) {
-  const candidates = shuffle(courseLessonQuestions(lesson));
-  return candidates.slice(0, Math.min(8, candidates.length));
 }
 function validSession(session) {
   const options = session?.options;
@@ -841,17 +972,23 @@ function buildRound(mode, progress = readProgress()) {
   const unseen = shuffle(unseenQuestions(progress));
   const due = dueQuestions(progress);
   const reviews = reviewQuestions(progress);
+  const test = typeof mode === 'string' && mode.startsWith('test:')
+    ? courseTestDefinitions().find(item => item.id === mode.slice(5)) : null;
   const weak = all.filter(item => questionRecord(item, progress).seen)
     .sort((a, b) => (Number(questionRecord(a, progress).mastery) - Number(questionRecord(b, progress).mastery)) ||
       (Number(questionRecord(a, progress).dueAt) - Number(questionRecord(b, progress).dueAt)));
   let pool;
-  if (mode === 'new') pool = unseen;
+  if (test) pool = shuffle(courseTestQuestions(test.lessonCount, progress));
+  else if (mode.startsWith('lesson:')) pool = courseQuizRound(courseLessonById(mode.slice('lesson:'.length)));
+  else if (mode === 'new') pool = unseen;
   else if (mode === 'review') pool = shuffle(reviews);
   else if (mode === 'marathon') pool = shuffle(all);
   else if (mode === 'quick') pool = shuffle(all);
   else pool = uniqueQuestions([...due, ...unseen, ...shuffle(weak), ...shuffle(all)]);
   const goal = Number(progress.dailyGoal) || DAILY_GOAL_DEFAULT;
-  const size = mode === 'marathon' ? pool.length : mode === 'quick' ? Math.min(10, pool.length) : Math.min(goal, pool.length);
+  const size = test ? Math.min(test.final ? FINAL_TEST_QUESTION_LIMIT : TEST_QUESTION_LIMIT, pool.length)
+    : mode.startsWith('lesson:') ? pool.length
+      : mode === 'marathon' ? pool.length : mode === 'quick' ? Math.min(10, pool.length) : Math.min(goal, pool.length);
   return pool.slice(0, size);
 }
 function todayActivity(progress = readProgress()) {
@@ -1049,14 +1186,19 @@ function chooseAnswer(button, isCorrect, rightAnswer) {
   saveSession();
 }
 function startQuiz(mode = 'daily', resume = true) {
-  if (!questionBankReady) {
+  const customQuiz = typeof mode === 'string' && (mode.startsWith('lesson:') || mode.startsWith('test:'));
+  if (!questionBankReady && !customQuiz) {
     loadQuestionBank().then(() => { if (questionBankReady) startQuiz(mode, resume); });
     return;
   }
-  if (!questionBank.length) { showToast('База вопросов пока недоступна.'); return; }
+  if (!questionBank.length && !customQuiz) { showToast('База вопросов пока недоступна.'); return; }
   const lessonId = typeof mode === 'string' && mode.startsWith('lesson:') ? mode.slice('lesson:'.length) : '';
   const courseLesson = lessonId ? courseLessonById(lessonId) : null;
-  quizMode = courseLesson ? mode : MODE_LABELS[mode] ? mode : 'daily';
+  const testId = typeof mode === 'string' && mode.startsWith('test:') ? mode.slice('test:'.length) : '';
+  const courseTest = testId ? courseTestDefinitions().find(item => item.id === testId) : null;
+  if (courseLesson && !courseLessonUnlocked(lessonId)) { showToast('Урок пока закрыт.'); return; }
+  if (courseTest && !courseTestUnlocked(courseTest)) { showToast(courseLabel('testLockedUntil')); return; }
+  quizMode = courseLesson ? mode : courseTest ? mode : MODE_LABELS[mode] ? mode : 'daily';
   const saved = resume ? roundSession(quizMode) : null;
   if (saved) {
     quizRound = saved.round;
@@ -1072,7 +1214,7 @@ function startQuiz(mode = 'daily', resume = true) {
     quizOptions = [];
   }
   if (!quizRound.length) {
-    showToast(quizMode === 'new' ? 'Новые вопросы закончились. Запусти повторение.' : courseLesson ? courseLabel('noQuestions') : 'Сейчас нет вопросов для этого режима.');
+    showToast(quizMode === 'new' ? 'Новые вопросы закончились. Запусти повторение.' : courseLesson ? courseLabel('noQuestions') : courseTest ? courseLabel('unavailable') : 'Сейчас нет вопросов для этого режима.');
     return;
   }
   document.querySelector('#quizCard').hidden = false;
@@ -1086,19 +1228,62 @@ function startQuiz(mode = 'daily', resume = true) {
 }
 function finishQuiz() {
   saveProgress(quizRound.length, correctCount);
+  const finishedProgress = readProgress();
+  delete finishedProgress.roundSessions[quizMode];
+  if (finishedProgress.session?.mode === quizMode) finishedProgress.session = null;
+  writeProgress(finishedProgress);
+  const passed = correctCount >= quizPassThreshold(quizRound.length);
+  if (quizMode.startsWith('lesson:')) {
+    const lessonId = quizMode.slice('lesson:'.length);
+    const progress = readProgress();
+    progress.courseProgress.quizResults[lessonId] = { score: correctCount, total: quizRound.length, passed, completedAt: new Date().toISOString() };
+    writeProgress(progress);
+    if (passed) completeCourseLesson(lessonId);
+  } else if (quizMode.startsWith('test:')) {
+    const testId = quizMode.slice('test:'.length);
+    const progress = readProgress();
+    const previous = progress.testResults[testId];
+    const percent = Math.round(correctCount / quizRound.length * 100);
+    const bestPercent = Number(previous?.bestPercent) || 0;
+    const bestScore = percent >= bestPercent ? correctCount : Number(previous?.bestScore ?? previous?.score) || 0;
+    const bestTotal = percent >= bestPercent ? quizRound.length : Number(previous?.bestTotal ?? previous?.total) || quizRound.length;
+    progress.testResults[testId] = {
+      score: correctCount, total: quizRound.length, passed: passed || Boolean(previous?.passed),
+      bestPercent: Math.max(bestPercent, percent), bestScore, bestTotal,
+      completedAt: new Date().toISOString(),
+    };
+    writeProgress(progress);
+  }
   document.querySelector('#quizCard').hidden = true;
   document.querySelector('#quizResult').hidden = false;
   renderQuizResult();
 }
 function renderQuizResult() {
   const percent = Math.round(correctCount / quizRound.length * 100);
+  const required = quizPassThreshold(quizRound.length);
+  const passed = correctCount >= required;
   document.querySelector('#resultMedal').textContent = percent >= 80 ? '🏆' : percent >= 50 ? '🥇' : '📖';
-  document.querySelector('#resultTitle').textContent = tr(percent >= 80 ? 'Отличный результат!' : percent >= 50 ? 'Хорошая работа!' : 'Продолжай учиться');
-  document.querySelector('#resultText').textContent = currentLanguage === 'ky'
-    ? `${quizRound.length} суроо · ${correctCount} туура · ${percent}%. Кыйын суроолор кайталоодо чыгат.`
-    : `${quizRound.length} вопросов · ${correctCount} правильных · ${percent}%. Сложные вопросы появятся в повторении.`;
-  document.querySelector('#playAgain').textContent = quizMode.startsWith('lesson:') ? courseLabel('repeatQuiz') : currentLanguage === 'ky' ? 'Дагы ойноо →' : 'Сыграть ещё →';
-  document.querySelector('#returnHome').textContent = quizMode.startsWith('lesson:') ? courseLabel('returnLesson') : currentLanguage === 'ky' ? 'Башкы бетке' : 'На главную';
+  if (quizMode.startsWith('lesson:')) {
+    document.querySelector('#resultTitle').textContent = courseLabel(passed ? 'miniQuizPassed' : 'miniQuizFailed');
+    document.querySelector('#resultText').textContent = currentLanguage === 'ky'
+      ? `${correctCount} / ${quizRound.length} туура · өтүү үчүн ${required} туура жооп керек.`
+      : `${correctCount} / ${quizRound.length} верно · для зачёта нужно ${required} правильных ответа.`;
+  } else if (quizMode.startsWith('test:')) {
+    document.querySelector('#resultTitle').textContent = courseLabel(passed ? 'testPassedTitle' : 'testFailedTitle');
+    document.querySelector('#resultText').textContent = currentLanguage === 'ky'
+      ? `${correctCount} / ${quizRound.length} туура · өтүү үчүн ${required} туура жооп керек.`
+      : `${correctCount} / ${quizRound.length} верно · для зачёта нужно ${required} правильных ответа.`;
+  } else {
+    document.querySelector('#resultTitle').textContent = tr(percent >= 80 ? 'Отличный результат!' : percent >= 50 ? 'Хорошая работа!' : 'Продолжай учиться');
+    document.querySelector('#resultText').textContent = currentLanguage === 'ky'
+      ? `${quizRound.length} суроо · ${correctCount} туура · ${percent}%. Кыйын суроолор кайталоодо чыгат.`
+      : `${quizRound.length} вопросов · ${correctCount} правильных · ${percent}%. Сложные вопросы появятся в повторении.`;
+  }
+  document.querySelector('#playAgain').textContent = quizMode.startsWith('lesson:') || quizMode.startsWith('test:')
+    ? courseLabel('testRetry') : currentLanguage === 'ky' ? 'Дагы ойноо →' : 'Сыграть ещё →';
+  document.querySelector('#returnHome').textContent = quizMode.startsWith('lesson:')
+    ? courseLabel(passed ? nextCourseLesson() ? 'next' : 'reviewCourse' : 'returnLesson')
+    : quizMode.startsWith('test:') ? courseLabel('returnTests') : currentLanguage === 'ky' ? 'Башкы бетке' : 'На главную';
 }
 function showToast(message) {
   let toast = document.querySelector('.app-toast');
@@ -1128,7 +1313,15 @@ updateLanguageToggle(document.querySelector('#quizLanguage'));
 document.documentElement.lang = currentLanguage;
 document.querySelector('#returnHome').addEventListener('click', () => {
   document.querySelector('#quizScreen').hidden = true;
-  if (quizMode.startsWith('lesson:')) { courseViewState = { ...courseViewState, screen: 'lesson', lessonId: quizMode.slice('lesson:'.length) }; showAppTab('Glossary'); }
+  if (quizMode.startsWith('lesson:')) {
+    const lessonId = quizMode.slice('lesson:'.length);
+    const passed = Boolean(readProgress().courseProgress.quizResults[lessonId]?.passed);
+    const next = passed ? nextCourseLesson() : null;
+    if (next) openCourseLesson(next.id);
+    else if (passed) openCourseProgram();
+    else { courseViewState = { ...courseViewState, screen: 'lesson', lessonId, answerRevealed: true }; showAppTab('Glossary'); }
+  }
+  else if (quizMode.startsWith('test:')) navigateToTab('Home');
   else navigateToTab('Home');
 });
 document.querySelector('#playAgain').addEventListener('click', () => startQuiz(quizMode, false));
@@ -1169,15 +1362,35 @@ function modeButton(mode, title, description, countText, index) {
   button.addEventListener('click', () => startQuiz(mode, true));
   return button;
 }
+function todayCourseTarget(progress = readProgress()) {
+  const lastId = progress.courseProgress.lastLessonId;
+  const lastAt = progress.courseProgress.lastLessonCompletedAt;
+  const lastLesson = lastId ? courseLessonById(lastId) : null;
+  const completedToday = lastLesson && lastId !== 'intro' && typeof lastAt === 'string' && dayKey(new Date(lastAt)) === dayKey();
+  if (completedToday) return { lesson: lastLesson, completed: true, next: nextCourseLesson(progress) };
+  const next = nextCourseLesson(progress);
+  if (next) return { lesson: next, completed: false, next };
+  const lastPathLesson = coursePathLessons().at(-1) || null;
+  return { lesson: lastPathLesson, completed: true, next: null };
+}
 function makeHomeCourseCard() {
-  const card = makeElement('section', 'home-course-card');
+  const card = makeElement('section', 'home-course-card today-lesson-card');
+  const heading = makeElement('div', 'today-lesson-heading');
   const copy = makeElement('div', 'home-course-copy');
-  copy.append(makeElement('p', 'section-eyebrow', courseLabel('courseKicker')));
+  copy.append(makeElement('p', 'section-eyebrow', courseLabel('todayLesson')));
+  const courseNumber = makeElement('span', 'today-lesson-number');
+  courseNumber.dataset.courseNumber = '';
+  heading.append(copy, courseNumber);
   const title = makeElement('h2', 'home-course-title');
   title.dataset.courseTitle = '';
   const stage = makeElement('p', 'home-course-stage');
   stage.dataset.courseStage = '';
-  copy.append(title, stage);
+  const status = makeElement('span', 'today-lesson-status');
+  status.dataset.courseStatus = '';
+  const lessonMeta = makeElement('div', 'today-lesson-meta');
+  lessonMeta.append(stage, status);
+  const body = makeElement('div', 'today-lesson-body');
+  body.append(title, lessonMeta);
   const progressArea = makeElement('div', 'home-course-progress');
   const track = makeElement('div', 'course-progress-track');
   track.setAttribute('role', 'progressbar');
@@ -1193,11 +1406,15 @@ function makeHomeCourseCard() {
   const action = makeElement('button', 'home-course-action');
   action.type = 'button';
   action.addEventListener('click', () => {
-    const next = nextCourseLesson();
-    if (next) openCourseLesson(next.id);
+    const target = todayCourseTarget();
+    if (target.completed && target.next) openCourseLesson(target.next.id);
+    else if (target.lesson) openCourseLesson(target.lesson.id);
     else openCourseProgram();
   });
-  card.append(copy, progressArea, action);
+  const programLink = makeElement('button', 'today-program-link', courseLabel('tabsProgram'));
+  programLink.type = 'button';
+  programLink.addEventListener('click', openCourseProgram);
+  card.append(heading, body, progressArea, action, programLink);
   refreshHomeCourseCard(card);
   return card;
 }
@@ -1207,6 +1424,8 @@ function refreshHomeCourseCard(card = document.querySelector('#scene-host .home-
   const stageLine = card.querySelector('[data-course-stage]');
   const fill = card.querySelector('[data-course-fill]');
   const meta = card.querySelector('[data-course-meta]');
+  const number = card.querySelector('[data-course-number]');
+  const status = card.querySelector('[data-course-status]');
   const action = card.querySelector('.home-course-action');
   if (!lessonsReady) {
     if (title) title.textContent = courseLabel(lessonsError ? 'unavailable' : 'loading');
@@ -1216,28 +1435,316 @@ function refreshHomeCourseCard(card = document.querySelector('#scene-host .home-
     return;
   }
   const summary = courseProgressSummary();
-  const next = nextCourseLesson();
-  if (title) title.textContent = next ? localized(next.title) : courseLabel('courseComplete');
-  const stage = next?.id === 'intro' ? null : next ? courseStageForLesson(next.id) : null;
-  if (stageLine) stageLine.textContent = next
-    ? `${next.id === 'intro' ? courseLabel('orientation') : localized(stage?.title)} · ${coursePageText(next.pages)}`
+  const target = todayCourseTarget();
+  const lesson = target.lesson;
+  const stage = lesson ? courseStageForLesson(lesson.id) : null;
+  if (title) title.textContent = lesson ? localized(lesson.title) : courseLabel('courseComplete');
+  if (number) number.textContent = lesson
+    ? `${courseLabel('lessonNumber')} ${String(courseLessonOrdinal(lesson.id)).padStart(2, '0')} / ${coursePathLessons().length}`
+    : `${summary.completed} / ${summary.total}`;
+  if (stageLine) stageLine.textContent = lesson
+    ? `${stage ? localized(stage.title) : courseLabel('orientation')} · ${coursePageText(lesson.pages)}`
     : localized(lessonsData.book.title);
+  if (status) {
+    status.textContent = courseLabel(lesson ? target.completed ? 'passedToday' : 'notPassed' : 'courseFinished');
+    status.classList.toggle('is-complete', target.completed);
+  }
   if (fill) fill.style.width = summary.percent + '%';
   const track = card.querySelector('.course-progress-track');
   if (track) track.setAttribute('aria-valuenow', String(summary.percent));
-  if (meta) meta.textContent = courseProgressText(summary.completed, summary.total);
+  if (meta) {
+    const stageProgress = stage ? courseLevelProgress(lessonsData.stages.indexOf(stage)) : summary;
+    meta.textContent = `${courseProgressText(summary.completed, summary.total)}${stage ? ` · ${stageProgress.done} / ${stage.lessons.length} ${courseLabel('stage')}` : ''}`;
+  }
   if (action) {
-    action.textContent = !summary.completed ? courseLabel('start') : next ? courseLabel('continue') : courseLabel('reviewCourse');
+    action.textContent = target.completed && target.next ? courseLabel('nextLesson') : target.lesson ? courseLabel(summary.completed ? 'continueLesson' : 'startLesson') : courseLabel('reviewCourse');
     action.disabled = false;
   }
+}
+function makeStreakCard() {
+  const card = makeElement('aside', 'streak-card');
+  const heading = makeElement('div', 'streak-heading');
+  const flame = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  flame.setAttribute('viewBox', '0 0 48 56');
+  flame.setAttribute('aria-hidden', 'true');
+  flame.classList.add('streak-flame');
+  flame.innerHTML = '<defs><linearGradient id="streakFlameOuter" x1="8" y1="2" x2="40" y2="54" gradientUnits="userSpaceOnUse"><stop stop-color="#F6D57A"/><stop offset=".48" stop-color="#F39B45"/><stop offset="1" stop-color="#D95D3F"/></linearGradient><linearGradient id="streakFlameInner" x1="18" y1="26" x2="33" y2="51" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF1B3"/><stop offset="1" stop-color="#F7BC55"/></linearGradient></defs><path d="M26.7 2.8c1.9 10.9-2.1 16.7-6.5 22.4-3.6 4.7-6.4 9-6.4 15.1 0 8.2 5.4 13.9 12.3 13.9 8.1 0 13.4-6.3 13.4-15.2 0-8.5-4.5-17.1-13.7-25.7.1 5-1.1 8.6-3.5 11.3-.2-8.5-2.8-15.5-7.9-21.1 4.6 1.1 8.7.9 12.3-.7Z" fill="url(#streakFlameOuter)"/><path d="M26.1 30.5c-4.8 5.5-7.1 9.1-7.1 13.1 0 4.3 2.9 7.4 6.8 7.4 4.3 0 7.1-3.4 7.1-7.8 0-4.1-2.1-8.1-6.8-12.7Z" fill="url(#streakFlameInner)"/></svg>';
+  const title = makeElement('h2', 'streak-title', courseLabel('streakTitle'));
+  heading.append(flame, title);
+  const number = makeElement('strong', 'streak-count', '0');
+  number.dataset.streakCount = '';
+  const unit = makeElement('span', 'streak-unit', courseLabel('daysInRow'));
+  const total = makeElement('div', 'streak-total');
+  total.append(number, unit);
+  const weekTitle = makeElement('p', 'streak-week-title', courseLabel('weeklyActivity'));
+  const week = makeElement('div', 'streak-week');
+  week.dataset.streakWeek = '';
+  card.append(heading, total, weekTitle, week);
+  refreshStreakCard(card);
+  return card;
+}
+function refreshStreakCard(card = document.querySelector('#scene-host .streak-card')) {
+  if (!card) return;
+  const progress = readProgress();
+  const count = card.querySelector('[data-streak-count]');
+  if (count) count.textContent = String(completedStreak(progress));
+  const week = card.querySelector('[data-streak-week]');
+  if (!week) return;
+  const today = new Date();
+  const mondayOffset = (today.getDay() + 6) % 7;
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - mondayOffset);
+  week.replaceChildren();
+  for (let offset = 0; offset < 7; offset++) {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + offset);
+    const key = dayKey(date);
+    const metGoal = Number(progress.dailyActivity[key]?.answered || 0) >= (Number(progress.dailyGoal) || DAILY_GOAL_DEFAULT);
+    const future = date > new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const day = makeElement('div', 'streak-day' + (metGoal ? ' is-complete' : '') + (key === dayKey() ? ' is-today' : '') + (future ? ' is-future' : ''));
+    day.setAttribute('aria-label', `${formatShortWeekday(date)}: ${metGoal ? courseLabel('levelComplete') : future ? courseLabel('locked') : courseLabel('notPassed')}`);
+    const mark = makeElement('span', 'streak-day-mark', metGoal ? '✓' : future ? '·' : '');
+    mark.setAttribute('aria-hidden', 'true');
+    day.append(mark, makeElement('span', 'streak-day-label', formatShortWeekday(date)));
+    week.append(day);
+  }
+}
+function makeHomeLevelMap() {
+  const card = makeElement('aside', 'home-level-map');
+  const heading = makeElement('div', 'level-map-heading');
+  heading.append(makeElement('div', 'level-map-header', courseLabel('mapTitle')));
+  const falcon = document.createElement('img');
+  falcon.className = 'level-map-falcon';
+  falcon.src = './assets/Ak-Shoomkar-Silhouette.svg';
+  falcon.alt = '';
+  falcon.setAttribute('aria-hidden', 'true');
+  heading.append(falcon);
+  const route = makeElement('div', 'level-map-route');
+  route.dataset.levelRoute = '';
+  card.append(heading, route);
+  refreshHomeLevelMap(card);
+  return card;
+}
+function refreshHomeLevelMap(card = document.querySelector('#scene-host .home-level-map')) {
+  if (!card) return;
+  const route = card.querySelector('[data-level-route]');
+  if (!route) return;
+  route.replaceChildren();
+  if (!lessonsReady) return;
+  const progress = readProgress();
+  const next = nextCourseLesson(progress);
+  const width = 320;
+  const stepY = 78;
+  const points = lessonsData.stages.map((_, index) => ({ x: [160, 222, 160, 98, 160, 222, 160, 98][index % 8], y: 36 + index * stepY }));
+  const height = points.at(-1).y + 38;
+  const routeArt = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  routeArt.classList.add('level-map-art');
+  routeArt.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  routeArt.setAttribute('preserveAspectRatio', 'none');
+  routeArt.setAttribute('aria-hidden', 'true');
+  const completed = completedCourseLessons(progress);
+  for (let index = 0; index < points.length - 1; index++) {
+    const a = points[index], b = points[index + 1];
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const bend = Math.max(24, Math.abs(b.x - a.x) * .58);
+    const direction = Math.sign(b.x - a.x) || (index % 2 ? -1 : 1);
+    path.setAttribute('d', `M ${a.x} ${a.y} C ${a.x + direction * bend} ${a.y + 26}, ${b.x - direction * bend} ${b.y - 26}, ${b.x} ${b.y}`);
+    path.setAttribute('class', 'level-map-link' + (completed.has(lessonsData.stages[index].lessons.at(-1).id) ? ' is-travelled' : ''));
+    routeArt.append(path);
+  }
+  routeArt.style.height = `${height}px`;
+  route.append(routeArt);
+  route.style.height = `${height}px`;
+  lessonsData.stages.forEach((stage, index) => {
+    const stageLessons = stage.lessons;
+    const completed = completedCourseLessons(progress);
+    const done = stageLessons.filter(lesson => completed.has(lesson.id)).length;
+    const unlocked = courseLessonUnlocked(stageLessons[0].id, progress);
+    const current = stageLessons.some(lesson => lesson.id === next?.id);
+    const passed = done === stageLessons.length;
+    const point = points[index];
+    const leftLabel = point.x > width * .58 || (point.x === width * .5 && index % 2 === 0);
+    const item = makeElement('button', 'level-map-step' + (passed ? ' is-complete' : current ? ' is-current' : !unlocked ? ' is-locked' : '') + (leftLabel ? ' is-label-left' : ''));
+    item.type = 'button';
+    item.disabled = !unlocked;
+    item.style.setProperty('--map-x', `${point.x / width * 100}%`);
+    item.style.setProperty('--map-y', `${point.y}px`);
+    item.style.setProperty('--stage-accent', STAGE_ACCENTS[index % STAGE_ACCENTS.length]);
+    item.setAttribute('aria-label', `${courseLabel('level')} ${index + 1}: ${localized(stage.title)} · ${done} / ${stageLessons.length}`);
+    const node = makeElement('span', 'level-map-node', passed ? '✓' : String(index + 1).padStart(2, '0'));
+    const copy = makeElement('span', 'level-map-copy');
+    const stateText = passed ? courseLabel('levelComplete') : current ? courseLabel('currentLevel') : !unlocked ? courseLabel('locked') : courseLabel('stage');
+    copy.append(makeElement('strong', 'level-map-title', localized(stage.title)), makeElement('span', 'level-map-count', `${done} / ${stageLessons.length} · ${stateText}`));
+    item.append(node, copy);
+    if (unlocked) item.addEventListener('click', () => openCourseStage(stage.id));
+    route.append(item);
+  });
+}
+function renderHomeTests() {
+  const section = makeElement('section', 'tests-section');
+  const heading = makeElement('header', 'tests-heading');
+  const copy = makeElement('div', 'tests-heading-copy');
+  copy.append(makeElement('h2', 'section-title', courseLabel('testSection')),
+    makeElement('p', 'tests-section-description', courseLabel('testSectionDescription')));
+  heading.append(copy);
+  const grid = makeElement('div', 'test-grid');
+  grid.dataset.testGrid = '';
+  section.append(heading, grid);
+  refreshHomeTests(section);
+  return section;
+}
+function refreshHomeTests(section = document.querySelector('#scene-host .tests-section')) {
+  const grid = section?.querySelector('[data-test-grid]');
+  if (!grid) return;
+  grid.replaceChildren();
+  if (!lessonsReady) {
+    grid.append(makeElement('p', 'tests-loading', courseLabel(lessonsError ? 'unavailable' : 'loading')));
+    return;
+  }
+  const tests = courseTestDefinitions();
+  const progress = readProgress();
+  const recommended = tests.find(test => courseTestUnlocked(test, progress) && !progress.testResults[test.id]?.passed) || null;
+  tests.forEach((test, index) => {
+    const unlocked = courseTestUnlocked(test, progress);
+    const testPool = courseTestQuestions(test.lessonCount, progress);
+    const questionCount = Math.min(test.final ? FINAL_TEST_QUESTION_LIMIT : TEST_QUESTION_LIMIT, testPool.length);
+    const result = progress.testResults[test.id];
+    const card = makeElement('button', 'home-test-card' + (recommended?.id === test.id ? ' is-recommended' : '') + (unlocked ? '' : ' is-locked') + (result?.passed ? ' is-passed' : ''));
+    card.type = 'button';
+    card.disabled = !unlocked || questionCount === 0;
+    card.style.setProperty('--test-accent', STAGE_ACCENTS[index % STAGE_ACCENTS.length]);
+    card.dataset.testId = test.id;
+    if (recommended?.id === test.id) card.append(makeElement('span', 'test-recommend-badge', courseLabel('recommendedTest')));
+    const instrument = document.createElement('img');
+    instrument.className = 'test-card-instrument';
+    instrument.src = ['./assets/Komuz-Silhouette.svg', './assets/Horse-Silhouette.svg', './assets/Ak-Shoomkar-Silhouette.svg'][index % 3];
+    instrument.alt = '';
+    const top = makeElement('span', 'test-card-top');
+    top.append(makeElement('span', 'test-card-number', test.final ? '★' : String(index + 1).padStart(2, '0')),
+      makeElement('span', 'test-card-state', result?.passed ? `${courseLabel('testPassed')} · ${result.bestScore ?? result.score}/${result.bestTotal ?? result.total}` : unlocked ? courseLabel('testReady') : courseLabel('locked')));
+    const title = localized(test.title);
+    const details = localized(test.description);
+    const countText = currentLanguage === 'ky' ? `${questionCount} суроо` : `${questionCount} ${russianPlural(questionCount, 'вопрос', 'вопроса', 'вопросов')}`;
+    const threshold = quizPassThreshold(questionCount);
+    const thresholdText = currentLanguage === 'ky' ? `${threshold} туура жооп керек` : `Зачёт от ${threshold} правильных`;
+    const bottom = makeElement('span', 'test-card-bottom');
+    const lockDescription = test.final ? courseLabel('finalUnlock') : `${courseLabel('testUnlockLesson')} ${test.lessonCount}`;
+    bottom.append(makeElement('span', 'test-card-count', `${countText} · ${thresholdText}`),
+      makeElement('span', 'test-card-action', result?.passed ? courseLabel('testRetry') : unlocked ? courseLabel('startTest') : lockDescription));
+    card.append(instrument, top, makeElement('strong', 'test-card-title', title), makeElement('span', 'test-card-description', details), bottom);
+    if (unlocked && questionCount) card.addEventListener('click', () => startQuiz(`test:${test.id}`, true));
+    grid.append(card);
+  });
+}
+function mountHomeParticles(root) {
+  homeParticleCleanup?.();
+  homeParticleCleanup = null;
+  if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'home-particle-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  root.prepend(canvas);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const pointer = { x: -1000, y: -1000, active: false };
+  const particles = Array.from({ length: 30 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - .5) * .22,
+    vy: (Math.random() - .5) * .22,
+    radius: 1 + Math.random() * 1.6,
+    tone: Math.random() > .48 ? '230,161,92' : '213,107,69',
+  }));
+  let frame = 0;
+  let disposed = false;
+  const resize = () => {
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const onPointerMove = event => { pointer.x = event.clientX; pointer.y = event.clientY; pointer.active = true; };
+  const onPointerLeave = event => { if (!event.relatedTarget) pointer.active = false; };
+  const draw = () => {
+    if (disposed) return;
+    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    const width = window.innerWidth, height = window.innerHeight;
+    for (const particle of particles) {
+      if (pointer.active) {
+        const dx = particle.x - pointer.x, dy = particle.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance < 120 && distance > 0) {
+          const force = (1 - distance / 120) * .018;
+          particle.vx += dx / distance * force;
+          particle.vy += dy / distance * force;
+        }
+      }
+      particle.vx *= .992;
+      particle.vy *= .992;
+      particle.x = (particle.x + particle.vx + width) % width;
+      particle.y = (particle.y + particle.vy + height) % height;
+      context.beginPath();
+      context.fillStyle = `rgba(${particle.tone},.42)`;
+      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+      context.fill();
+    }
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const a = particles[i], b = particles[j];
+        const distance = Math.hypot(a.x - b.x, a.y - b.y);
+        if (distance > 92) continue;
+        context.beginPath();
+        context.strokeStyle = `rgba(196,169,155,${(1 - distance / 92) * .12})`;
+        context.lineWidth = .7;
+        context.moveTo(a.x, a.y);
+        context.lineTo(b.x, b.y);
+        context.stroke();
+      }
+    }
+    if (pointer.active) {
+      for (const particle of particles) {
+        const distance = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
+        if (distance > 140) continue;
+        context.beginPath();
+        context.strokeStyle = `rgba(230,161,92,${(1 - distance / 140) * .22})`;
+        context.lineWidth = .8;
+        context.moveTo(particle.x, particle.y);
+        context.lineTo(pointer.x, pointer.y);
+        context.stroke();
+      }
+    }
+    frame = requestAnimationFrame(draw);
+  };
+  resize();
+  const onVisibility = () => {
+    if (document.hidden) cancelAnimationFrame(frame);
+    else if (!disposed) frame = requestAnimationFrame(draw);
+  };
+  const onResize = () => resize();
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerdown', onPointerMove, { passive: true });
+  window.addEventListener('pointerout', onPointerLeave, { passive: true });
+  window.addEventListener('resize', onResize, { passive: true });
+  document.addEventListener('visibilitychange', onVisibility);
+  frame = requestAnimationFrame(draw);
+  homeParticleCleanup = () => {
+    disposed = true;
+    cancelAnimationFrame(frame);
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerdown', onPointerMove);
+    window.removeEventListener('pointerout', onPointerLeave);
+    window.removeEventListener('resize', onResize);
+    document.removeEventListener('visibilitychange', onVisibility);
+    canvas.remove();
+  };
 }
 function renderHomeDashboard(animate = true) {
   const scroll = currentRenderer?.nodeElements.get('VBoxContainer/ScrollContainer');
   if (!scroll) return;
-  const progress = readProgress();
+  homeParticleCleanup?.();
+  homeParticleCleanup = null;
   const dashboard = makeElement('main', 'home-dashboard');
   dashboard.setAttribute('aria-labelledby', 'homeTitle');
-
   const header = makeElement('header', 'home-header');
   const identity = makeElement('div', 'home-identity');
   const homeTitle = makeElement('h1', 'home-title');
@@ -1256,92 +1763,25 @@ function renderHomeDashboard(animate = true) {
   headerActions.append(makeLanguageToggle(), profile);
   header.append(identity, headerActions);
   dashboard.append(header);
-
-  const overview = makeElement('section', 'home-overview');
-  overview.setAttribute('aria-label', tr('План обучения'));
-  const daily = makeElement('article', 'daily-card');
-  daily.append(makeElement('p', 'section-eyebrow', 'ТВОЙ ПЛАН'),
-    makeElement('h2', 'daily-title', 'Занятие на сегодня'),
-    makeElement('p', 'daily-description', 'Повтори то, что уже изучал, и добавь в память новые вопросы.'));
-  const dailyTrack = makeElement('div', 'daily-progress-track');
-  const dailyFill = makeElement('span', 'daily-progress-fill');
-  dailyFill.dataset.dailyFill = '';
-  dailyTrack.append(dailyFill);
-  dailyTrack.setAttribute('role', 'progressbar');
-  dailyTrack.setAttribute('aria-label', tr('Выполнение дневной цели'));
-  dailyTrack.setAttribute('aria-valuemin', '0');
-  dailyTrack.setAttribute('aria-valuemax', String(progress.dailyGoal || DAILY_GOAL_DEFAULT));
-  const dailyMeta = makeElement('div', 'daily-progress-meta');
-  dailyMeta.append(makeElement('strong', 'daily-progress-count'), makeElement('span', 'daily-progress-note'));
-  const dailyAction = makeElement('button', 'daily-action', 'Начать занятие');
-  dailyAction.type = 'button';
-  dailyAction.addEventListener('click', () => startQuiz(latestSession()?.mode || 'daily', true));
-  const lessonRule = makeElement('p', 'daily-rule', 'Ошибки возвращаются раньше. Верные ответы повторяются через 1, 3, 7, 14 и 30 дней.');
-  daily.append(dailyTrack, dailyMeta, dailyAction, lessonRule);
-  overview.append(daily);
-
-  const snapshot = makeElement('aside', 'learning-snapshot');
-  snapshot.append(makeElement('p', 'section-eyebrow', 'ТВОЙ ПРОГРЕСС'),
-    makeElement('h2', 'snapshot-title', 'Память строится постепенно'),
-    makeElement('p', 'snapshot-description', 'Здесь только твои ответы на этом устройстве.'));
-  const snapshotStats = makeElement('div', 'snapshot-stats');
-  [['home-streak', 'Серия дней'], ['home-studied', 'Изучено вопросов'], ['home-due', 'На повторение'], ['home-mastery', 'Усвоено']].forEach(([key, label]) => {
-    const stat = makeElement('div', 'snapshot-stat');
-    stat.dataset.metric = key;
-    stat.append(makeElement('strong', 'snapshot-value', '0'), makeElement('span', 'snapshot-label', label));
-    snapshotStats.append(stat);
-  });
-  const bankProgress = makeElement('div', 'bank-progress');
-  bankProgress.append(makeElement('div', 'bank-progress-label', 'Пройдено вопросов'),
-    makeElement('div', 'bank-progress-track', ''));
-  const bankFill = makeElement('span', 'bank-progress-fill');
-  bankFill.dataset.bankFill = '';
-  bankProgress.querySelector('.bank-progress-track').append(bankFill);
-  const bankCount = makeElement('span', 'bank-progress-count', '0 / 0');
-  bankCount.dataset.bankCount = '';
-  bankProgress.querySelector('.bank-progress-label').append(bankCount);
-  snapshot.append(snapshotStats, bankProgress);
-  overview.append(snapshot);
-  dashboard.append(overview);
-
-  dashboard.append(makeHomeCourseCard());
-
-  const modesSection = makeElement('section', 'modes-section');
-  const modesHeading = makeElement('div', 'section-heading');
-  modesHeading.append(makeElement('div', '', ''));
-  modesHeading.firstElementChild.append(makeElement('p', 'section-eyebrow', 'ВЫБЕРИ СВОЙ ТЕМП'),
-    makeElement('h2', 'section-title', 'Другие занятия'));
-  modesSection.append(modesHeading);
-  const modes = makeElement('div', 'mode-grid');
-  modes.append(
-    modeButton('quick', 'Короткий раунд', 'Случайная подборка из всей базы.', '10 вопросов', 1),
-    modeButton('new', 'Изучить новое', 'Только вопросы, на которые ты ещё не отвечал.', '0 новых', 2),
-    modeButton('review', 'Повторить сложное', 'Ошибки и вопросы, которым пора вернуться.', '0 к повторению', 3),
-    modeButton('marathon', 'Вся база', 'Большой раунд по всем вопросам о Манасе.', questionBank.length + ' вопросов', 4),
-  );
-  dashboard.append(modesSection);
-  modesSection.append(modes);
-
-  const method = makeElement('section', 'learning-method');
-  method.append(makeElement('div', 'method-mark', '↻'));
-  const methodCopy = makeElement('div', 'method-copy');
-  methodCopy.append(makeElement('h2', '', 'Как устроено повторение'),
-    makeElement('p', '', 'Каждый ответ меняет расписание следующего занятия. Незнакомые и сложные вопросы возвращаются чаще, освоенные — реже.'));
-  method.append(methodCopy);
-  dashboard.append(method);
-
+  const learningGrid = makeElement('section', 'home-learning-grid');
+  learningGrid.setAttribute('aria-label', courseLabel('todayLesson'));
+  const sidebar = makeElement('div', 'home-sidebar');
+  sidebar.append(makeStreakCard(), makeHomeLevelMap());
+  learningGrid.append(makeHomeCourseCard(), sidebar);
+  dashboard.append(learningGrid, renderHomeTests());
   scroll.replaceChildren(dashboard);
   refreshHomeDashboard(dashboard);
+  mountHomeParticles(dashboard);
   if (animate) animateDashboardIntro(dashboard);
 }
 function animateDashboardIntro(root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || typeof Element.prototype.animate !== 'function') return;
   const groups = [
     { selector: '.home-header', yStart: 0, yEnd: .3, fadeStart: 0, fadeEnd: .2, fadeEasing: 'linear' },
-    { selector: '.daily-card', yStart: .1, yEnd: .4, fadeStart: .1, fadeEnd: .3, fadeEasing: easingFor(.5) },
-    { selector: '.learning-snapshot', yStart: .2, yEnd: .5, fadeStart: .2, fadeEnd: .4, fadeEasing: easingFor(.5) },
-    { selector: '.home-course-card', yStart: .3, yEnd: .5, fadeStart: .3, fadeEnd: .48, fadeEasing: 'linear' },
-    { selector: '.mode-grid', yStart: .4, yEnd: .65, fadeStart: .4, fadeEnd: .58, fadeEasing: 'linear' },
+    { selector: '.today-lesson-card', yStart: .08, yEnd: .35, fadeStart: .08, fadeEnd: .3, fadeEasing: easingFor(.5) },
+    { selector: '.streak-card', yStart: .16, yEnd: .42, fadeStart: .16, fadeEnd: .36, fadeEasing: easingFor(.5) },
+    { selector: '.home-level-map', yStart: .22, yEnd: .5, fadeStart: .22, fadeEnd: .42, fadeEasing: 'linear' },
+    { selector: '.test-grid', yStart: .34, yEnd: .58, fadeStart: .34, fadeEnd: .55, fadeEasing: 'linear' },
   ];
   for (const group of groups) {
     const { selector, yStart, yEnd, fadeStart, fadeEnd, fadeEasing } = group;
@@ -1387,67 +1827,13 @@ function setLanguage(language) {
 }
 function refreshHomeDashboard(root = document.querySelector('#scene-host .home-dashboard')) {
   if (!root) return;
-  const progress = readProgress();
-  const goal = goalProgress(progress);
-  const activeSession = latestSession(progress);
-  const due = reviewQuestions(progress).length;
-  const fresh = unseenQuestions(progress).length;
-  const studied = Object.values(progress.questionProgress).filter(record => record.seen).length;
-  const learned = masteryCount(progress);
-  const streak = completedStreak(progress);
   const dayLabel = formatHomeDate(new Date());
   const date = root.querySelector('.home-kicker');
   if (date) date.textContent = dayLabel.toLocaleUpperCase(uiLocale());
-  const fill = root.querySelector('[data-daily-fill]');
-  if (fill) fill.style.width = goal.percent + '%';
-  const track = root.querySelector('.daily-progress-track');
-  if (track) track.setAttribute('aria-valuenow', String(Math.min(goal.answered, goal.goal)));
-  const count = root.querySelector('.daily-progress-count');
-  if (count) count.textContent = tr(Math.min(goal.answered, goal.goal) + ' / ' + goal.goal + ' ' + questionWord(goal.goal));
-  const note = root.querySelector('.daily-progress-note');
-  if (note) note.textContent = !questionBankReady
-    ? tr(questionBankError ? 'Не удалось загрузить базу' : 'Загружаем вопросы…')
-    : goal.answered >= goal.goal ? tr('Цель выполнена') : tr(goal.goal - goal.answered + ' до дневной цели');
-  const action = root.querySelector('.daily-action');
-  if (action) {
-    action.textContent = tr(!questionBankReady && questionBankError ? 'Повторить загрузку'
-      : activeSession ? 'Продолжить: ' + (MODE_LABELS[activeSession.mode] || (activeSession.mode?.startsWith('lesson:') ? MODE_LABELS.course : 'Занятие')) : goal.answered >= goal.goal ? 'Закрепить результат' : 'Начать занятие');
-    action.disabled = (!questionBankReady && !questionBankError) || (questionBankReady && !questionBank.length);
-  }
-  const metrics = {
-    'home-streak': streak,
-    'home-studied': studied,
-    'home-due': due,
-    'home-mastery': learned,
-  };
-  for (const [key, value] of Object.entries(metrics)) {
-    const element = root.querySelector('[data-metric="' + key + '"] .snapshot-value');
-    if (element) element.textContent = String(value);
-  }
-  const bankFill = root.querySelector('[data-bank-fill]');
-  if (bankFill) bankFill.style.width = (questionBank.length ? Math.round(studied / questionBank.length * 100) : 0) + '%';
-  const bankCount = root.querySelector('[data-bank-count]');
-  if (bankCount) bankCount.textContent = studied + ' / ' + questionBank.length;
   refreshHomeCourseCard(root.querySelector('.home-course-card'));
-  const newCount = root.querySelector('.mode-card-new .mode-count');
-  if (newCount) newCount.textContent = tr(fresh + ' ' + russianPlural(fresh, 'новый вопрос', 'новых вопроса', 'новых вопросов'));
-  const reviewCount = root.querySelector('.mode-card-review .mode-count');
-  if (reviewCount) reviewCount.textContent = tr(due + ' ' + russianPlural(due, 'вопрос к повторению', 'вопроса к повторению', 'вопросов к повторению'));
-  const marathonCount = root.querySelector('.mode-card-marathon .mode-count');
-  if (marathonCount) marathonCount.textContent = tr(questionBank.length + ' вопросов');
-  root.querySelectorAll('[data-start-mode]').forEach(button => {
-    const mode = button.dataset.startMode;
-    const available = mode === 'new' ? fresh : mode === 'review' ? due : questionBank.length;
-    const saved = roundSession(mode, progress);
-    const count = button.querySelector('.mode-count');
-    if (saved && count) {
-      const answered = Math.min(saved.index + (typeof saved.selectedAnswer === 'string' ? 1 : 0), saved.round.length);
-      count.textContent = tr('Продолжить · ' + answered + ' / ' + saved.round.length);
-    } else if (mode === 'new' && count) count.textContent = tr(fresh + ' ' + russianPlural(fresh, 'новый вопрос', 'новых вопроса', 'новых вопросов'));
-    else if (mode === 'review' && count) count.textContent = tr(due + ' ' + russianPlural(due, 'вопрос к повторению', 'вопроса к повторению', 'вопросов к повторению'));
-    if (count) button.setAttribute('aria-label', `${tr(button.dataset.labelTitle)}. ${tr(button.dataset.labelDescription)} ${count.textContent}`);
-    button.disabled = !questionBankReady || (available === 0 && !saved);
-  });
+  refreshStreakCard(root.querySelector('.streak-card'));
+  refreshHomeLevelMap(root.querySelector('.home-level-map'));
+  refreshHomeTests(root.querySelector('.tests-section'));
 }
 function navigateToTab(tab) {
   const path = 'VBoxContainer/Nav-Bar/HBoxContainer/' + tab + '-Button';
@@ -1477,7 +1863,12 @@ function toggleBookmark(question, button) {
   showToast(saved ? 'Вопрос сохранён.' : 'Вопрос удалён из закладок.');
 }
 function openCourseProgram() {
-  courseViewState = { screen: 'program', lessonId: null, answerRevealed: false };
+  courseViewState = { screen: 'program', lessonId: null, answerRevealed: false, expandedStageId: null };
+  if (currentTab === 'Glossary') showAppTab('Glossary');
+  else navigateToTab('Glossary');
+}
+function openCourseStage(stageId) {
+  courseViewState = { screen: 'program', lessonId: null, answerRevealed: false, expandedStageId: stageId };
   if (currentTab === 'Glossary') showAppTab('Glossary');
   else navigateToTab('Glossary');
 }
@@ -1564,9 +1955,11 @@ function renderCourseProgram(page) {
   lessonsData.stages.forEach((stage, stageIndex) => {
     const details = document.createElement('details');
     details.className = 'course-stage';
+    details.style.setProperty('--stage-accent', STAGE_ACCENTS[stageIndex % STAGE_ACCENTS.length]);
     const stageDone = stage.lessons.filter(lesson => completed.has(lesson.id)).length;
     const stageNext = stage.lessons.some(lesson => lesson.id === next?.id);
-    details.open = stageNext;
+    details.dataset.stageId = stage.id;
+    details.open = stageNext || courseViewState.expandedStageId === stage.id;
     const summary = document.createElement('summary');
     summary.className = 'course-stage-summary';
     summary.append(makeElement('span', 'course-stage-number', String(stageIndex + 1).padStart(2, '0')));
@@ -1611,6 +2004,8 @@ function completeCourseLesson(id) {
   completed.add(id);
   progress.courseProgress.completed = [...completed];
   progress.courseProgress.completedAt[id] = new Date().toISOString();
+  progress.courseProgress.lastLessonId = id;
+  progress.courseProgress.lastLessonCompletedAt = new Date().toISOString();
   writeProgress(progress);
   courseViewState.answerRevealed = true;
   showAppTab('Glossary');
@@ -1622,7 +2017,7 @@ function renderCourseLesson(page, lesson) {
   const stage = courseStageForLesson(lesson.id);
   const context = lesson.id === 'intro' ? courseLabel('orientation')
     : `${courseLabel('stage')} ${lessonsData.stages.indexOf(stage) + 1} / ${lessonsData.stages.length}`;
-  addViewHeading(page, localized(lesson.title), `${courseLabel('lesson')} ${String(ordinal).padStart(2, '0')} / ${courseLessons().length} · ${context}`);
+  addViewHeading(page, localized(lesson.title), lesson.id === 'intro' ? context : `${courseLabel('lesson')} ${String(ordinal).padStart(2, '0')} / ${coursePathLessons().length} · ${context}`);
   const back = makeElement('button', 'course-back-button', '← ' + courseLabel('back'));
   back.type = 'button';
   back.addEventListener('click', openCourseProgram);
@@ -1650,29 +2045,25 @@ function renderCourseLesson(page, lesson) {
   page.append(recall);
 
   const actions = makeElement('div', 'course-lesson-actions');
-  const questionCount = courseLessonQuestions(lesson).length;
-  if (questionCount) {
-    const practice = makeElement('button', 'app-secondary-action course-practice-action', `${courseLabel('practice')} · ${courseQuestionCountText(questionCount)}`);
-    practice.type = 'button';
-    practice.addEventListener('click', () => startQuiz(`lesson:${lesson.id}`, true));
-    actions.append(practice);
-  } else actions.append(makeElement('p', 'course-no-quiz', courseLabel('noQuestions')));
-
   const completed = completedCourseLessons().has(lesson.id);
+  const quizCount = courseQuizRound(lesson).length;
+  const quizAction = makeElement('button', 'app-primary-action course-practice-action', `${courseLabel('miniQuiz')} · ${courseQuestionCountText(quizCount)}`);
+  quizAction.type = 'button';
+  quizAction.addEventListener('click', () => startQuiz(`lesson:${lesson.id}`, true));
   if (completed) {
     actions.append(makeElement('p', 'course-completed-status', '✓ ' + courseLabel('lessonCompleted')));
+    actions.append(quizAction);
     const next = nextCourseLesson();
     const nextButton = makeElement('button', 'app-primary-action course-next-action', next ? courseLabel('next') : courseLabel('reviewCourse'));
     nextButton.type = 'button';
     nextButton.addEventListener('click', () => next ? openCourseLesson(next.id) : openCourseProgram());
     actions.append(nextButton);
   } else {
-    const hint = makeElement('p', 'course-completion-hint', courseViewState.answerRevealed ? '' : courseLabel('finishRecall'));
-    const complete = makeElement('button', 'app-primary-action course-complete-action', courseLabel('completeLesson'));
-    complete.type = 'button';
-    complete.disabled = !courseViewState.answerRevealed;
-    complete.addEventListener('click', () => completeCourseLesson(lesson.id));
-    actions.append(hint, complete);
+    const lastResult = readProgress().courseProgress.quizResults[lesson.id];
+    const hintText = lastResult && !lastResult.passed
+      ? `${courseLabel('miniQuizFailed')}: ${lastResult.score} / ${lastResult.total}. ${courseLabel('testRetry')}.`
+      : courseViewState.answerRevealed ? courseLabel('miniQuiz') : courseLabel('finishRecall');
+    actions.append(makeElement('p', 'course-completion-hint', hintText), quizAction);
   }
   page.append(actions);
 }
@@ -1847,6 +2238,68 @@ function renderStatistics(page, progress) {
   }
   chart.append(bars);
   page.append(chart);
+  addSectionHeading(page, 'КУРС ПО УРОВНЯМ', courseLabel('stageMastery'), courseLabel('progressChart'));
+  if (!lessonsReady) {
+    page.append(makeElement('p', 'app-empty-state', courseLabel(lessonsError ? 'unavailable' : 'loading')));
+  } else {
+    const completedLessons = completedCourseLessons(progress);
+    const stageChart = makeElement('div', 'mastery-stage-chart');
+    stageChart.setAttribute('role', 'img');
+    stageChart.setAttribute('aria-label', courseLabel('progressChart'));
+    const tableWrap = makeElement('div', 'mastery-table-wrap');
+    const table = document.createElement('table');
+    table.className = 'mastery-table';
+    const head = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    [courseLabel('topic'), courseLabel('lessonsPassed'), courseLabel('mastery'), courseLabel('bestTest')].forEach(label => {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = label;
+      headerRow.append(cell);
+    });
+    head.append(headerRow);
+    const body = document.createElement('tbody');
+    let courseLessonsThroughStage = 0;
+    const tests = courseTestDefinitions();
+    lessonsData.stages.forEach((stage, index) => {
+      const done = stage.lessons.filter(lesson => completedLessons.has(lesson.id)).length;
+      const percent = Math.round(done / stage.lessons.length * 100);
+      courseLessonsThroughStage += stage.lessons.length;
+      const testDefinition = tests.filter(item => item.lessonCount <= courseLessonsThroughStage).at(-1);
+      const test = testDefinition ? progress.testResults[testDefinition.id] : null;
+      const chartRow = makeElement('div', 'mastery-stage-row');
+      chartRow.style.setProperty('--stage-accent', STAGE_ACCENTS[index % STAGE_ACCENTS.length]);
+      chartRow.append(makeElement('span', 'mastery-stage-name', `${String(index + 1).padStart(2, '0')} · ${localized(stage.title)}`));
+      const chartTrack = makeElement('span', 'mastery-stage-track');
+      const chartFill = makeElement('span', 'mastery-stage-fill');
+      chartFill.style.width = `${percent}%`;
+      chartTrack.append(chartFill);
+      chartRow.append(chartTrack, makeElement('span', 'mastery-stage-count', `${done} / ${stage.lessons.length}`));
+      stageChart.append(chartRow);
+
+      const row = document.createElement('tr');
+      const topic = makeElement('td', 'mastery-topic', localized(stage.title));
+      const lessonCount = document.createElement('td');
+      lessonCount.textContent = `${done} / ${stage.lessons.length}`;
+      const masteryCell = document.createElement('td');
+      const meter = makeElement('div', 'mastery-meter');
+      meter.setAttribute('role', 'img');
+      meter.setAttribute('aria-label', `${courseLabel('mastery')}: ${percent}%`);
+      const meterTrack = makeElement('span', 'mastery-meter-track');
+      const meterFill = makeElement('span', 'mastery-meter-fill');
+      meterFill.style.width = `${percent}%`;
+      meterTrack.append(meterFill);
+      meter.append(meterTrack, makeElement('span', 'mastery-meter-value', `${percent}%`));
+      masteryCell.append(meter);
+      const testCell = document.createElement('td');
+      testCell.textContent = test ? `${test.bestPercent ?? Math.round(test.score / test.total * 100)}% · ${test.passed ? courseLabel('passed') : courseLabel('testFailedTitle')}` : courseLabel('noAttempts');
+      row.append(topic, lessonCount, masteryCell, testCell);
+      body.append(row);
+    });
+    table.append(head, body);
+    tableWrap.append(table);
+    page.append(stageChart, tableWrap);
+  }
   addSectionHeading(page, 'СОСТОЯНИЕ БАЗЫ', 'Что учить дальше');
   const next = makeElement('div', 'learning-queue');
   [['Новые вопросы', newCount], ['На повторение', due], ['В процессе усвоения', Math.max(0, seen - learned)], ['Завершённые занятия', Number(progress.rounds) || 0]].forEach(([label, value]) => {
@@ -2218,16 +2671,19 @@ function showAppTab(tab) {
   if (tab === 'Home') {
     if (page) page.remove();
     if (!home) renderHomeDashboard();
-    else { home.hidden = false; refreshHomeDashboard(home); }
+    else { home.hidden = false; refreshHomeDashboard(home); if (!homeParticleCleanup) mountHomeParticles(home); }
     scroll.scrollTop = 0;
     return;
   }
+  homeParticleCleanup?.();
+  homeParticleCleanup = null;
   if (home) home.hidden = true;
   if (!page) {
     page = makeElement('main', 'app-tab-view');
     page.tabIndex = -1;
     scroll.append(page);
   }
+  page.dataset.tab = tab;
   page.replaceChildren();
   const progress = readProgress();
   const courseScreenCanRender = tab === 'Glossary' && courseViewState.screen !== 'library';
@@ -2357,9 +2813,13 @@ async function loadCourseProgram() {
   lessonsReady = false;
   lessonsError = false;
   try {
-    const response = await fetch(versionedUrl('./lessons.json'));
+    const [response, distractorsResponse] = await Promise.all([
+      fetch(versionedUrl('./lessons.json')),
+      fetch(versionedUrl('./lesson-quiz-distractors.json')),
+    ]);
     if (!response.ok) throw new Error(`lessons.json: ${response.status}`);
-    const data = await response.json();
+    if (!distractorsResponse.ok) throw new Error(`lesson-quiz-distractors.json: ${distractorsResponse.status}`);
+    const [data, distractors] = await Promise.all([response.json(), distractorsResponse.json()]);
     if (!data?.orientation || !Array.isArray(data.stages) || !data.stages.length || !data.book?.description) throw new Error('Invalid course structure');
     const all = [data.orientation, ...data.stages.flatMap(stage => {
       if (!Array.isArray(stage.lessons) || !stage.lessons.length || !stage.title?.ru || !stage.title?.ky) throw new Error(`Invalid course stage: ${stage.id}`);
@@ -2375,16 +2835,27 @@ async function loadCourseProgram() {
       }
       ids.add(lesson.id);
     }
+    for (const lesson of all) {
+      for (const language of ['ru', 'ky']) {
+        const choices = distractors?.[lesson.id]?.[language];
+        const answer = stripSourcePages(lesson.recall[language].answer);
+        const cleanChoices = Array.isArray(choices) ? choices.map(stripSourcePages) : [];
+        if (cleanChoices.length !== 3 || cleanChoices.some(choice => !choice) || new Set([answer, ...cleanChoices]).size !== 4) {
+          throw new Error(`Lesson ${lesson.id} needs three distinct ${language} distractors`);
+        }
+      }
+    }
     for (let i = 1; i < all.length; i++) {
       if (all[i].pages[0] !== all[i - 1].pages[1] + 1) throw new Error(`Course reading ranges do not join at ${all[i].id}`);
     }
     lessonsData = data;
+    lessonQuizDistractors = distractors;
     lessonsReady = true;
   } catch (error) {
     lessonsError = true;
     console.error('Course data could not be loaded', error);
   }
-  refreshHomeCourseCard();
+  refreshHomeDashboard();
   if (currentRenderer && currentTab === 'Glossary') showAppTab('Glossary');
 }
 async function loadQuestionBank() {

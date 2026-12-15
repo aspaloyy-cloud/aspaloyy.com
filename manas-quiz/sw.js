@@ -1,9 +1,9 @@
-const VERSION = '20261215-01';
+const VERSION = '20261216-02';
 const CACHE = `manas-quiz-native-${VERSION}`;
 const ASSETS = [
-  './', './index.html', './app.js', './style.css', './questions.json', './question-distractors.json', './question-answer-overrides.json', './lessons.json', './manifest.webmanifest',
+  './', './index.html', './app.js', './style.css', './questions.json', './question-distractors.json', './question-answer-overrides.json', './lessons.json', './lesson-quiz-distractors.json', './manifest.webmanifest',
   './scenes/main-menu.json', './scenes/splash-screen.json', './styles/panel-bg-style.json',
-  './icon-180.png', './icon-512.png', './assets/Aspalloy LLC logo.png', './assets/Manas-Quiz-icon.png', './assets/BG-Card-Engraving.png',
+  './icon-180.png', './icon-512.png', './assets/Aspalloy LLC logo.png', './assets/Manas-Quiz-icon.png', './assets/BG-Card-Engraving.png', './assets/Oimo-Pattern.svg', './assets/Komuz-Silhouette.svg', './assets/Horse-Silhouette.svg', './assets/Ak-Shoomkar-Silhouette.svg', './assets/Sayakbay-Karalaev-Silhouette.svg', './assets/Jusup-Mamay-Silhouette.svg',
   './assets/Home.png', './assets/Home-Pressed.png', './assets/Glossary.png', './assets/Glossary-Pressed.png',
   './assets/Rating.png', './assets/Rating-Pressed.png', './assets/Statistic.png', './assets/Statistic-Pressed.png',
   './assets/icon.png', './assets/Icon-Pressed.png', './assets/fonts/ZeroCool.otf',
